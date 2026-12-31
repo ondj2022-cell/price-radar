@@ -11,7 +11,7 @@ window.PRICE_RADAR_CONFIG = {
   /* ── 사이트 기본 정보 ─────────────────────────────────────────────── */
   SITE_NAME: "가격레이더",
   // 배포 후 실제 주소로 바꾸세요. (canonical·OG·공유 링크에 사용)
-  SITE_URL: "https://priceradar.kr",
+  SITE_URL: "https://ondj2022-cell.github.io/price-radar",
 
   /* ── Google AdSense ───────────────────────────────────────────────── */
   // 예: "ca-pub-1234567890123456"  (비워 두면 '광고 영역' 플레이스홀더 표시)
@@ -43,7 +43,7 @@ window.PRICE_RADAR_CONFIG = {
   GA4_MEASUREMENT_ID: "",
 
   /* ── 운영 · 저장소 설정 ───────────────────────────────────────────── */
-  CONTACT_EMAIL: "contact@priceradar.kr", // contact.html / 푸터에 표시 (실제 주소로 바꾸세요)
+  CONTACT_EMAIL: "ondj2022@gmail.com", // contact.html / 푸터에 표시 (실제 주소로 바꾸세요)
   DATA_PATH: "data/deals.json",           // 자동 수집 스크립트가 갈아끼울 JSON 경로
   BOOKMARK_STORAGE_KEY: "priceRadar.bookmarks.v1",
   THEME_STORAGE_KEY: "priceRadar.theme",

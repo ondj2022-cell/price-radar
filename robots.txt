@@ -9,4 +9,4 @@ Disallow: /tools/
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://priceradar.kr/sitemap.xml
+Sitemap: https://ondj2022-cell.github.io/price-radar/sitemap.xml

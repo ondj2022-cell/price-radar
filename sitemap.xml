@@ -3,34 +3,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://priceradar.kr/</loc>
+    <loc>https://ondj2022-cell.github.io/price-radar/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://priceradar.kr/assets/og-image.png</image:loc>
+      <image:loc>https://ondj2022-cell.github.io/price-radar/assets/og-image.png</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://priceradar.kr/about.html</loc>
+    <loc>https://ondj2022-cell.github.io/price-radar/about.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://priceradar.kr/contact.html</loc>
+    <loc>https://ondj2022-cell.github.io/price-radar/contact.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://priceradar.kr/privacy.html</loc>
+    <loc>https://ondj2022-cell.github.io/price-radar/privacy.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://priceradar.kr/terms.html</loc>
+    <loc>https://ondj2022-cell.github.io/price-radar/terms.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

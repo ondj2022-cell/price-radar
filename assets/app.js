@@ -97,7 +97,16 @@
     return { key: 'always', label: '상시 진행', tone: 'normal', ended: false, endedAt: Infinity };
   }
 
+  /* 역대 최저가: tags뿐 아니라 isAllTimeLow/allTimeLow 필드로도 표시할 수 있다.
+     근거 필드가 없으면 배지를 만들지 않는다(거짓 배지 금지). */
+  function isAllTimeLow(d) {
+    var ph = d.priceHistory || {};
+    return (d.tags || []).indexOf('allTimeLow') !== -1 ||
+      d.isAllTimeLow === true || d.allTimeLow === true || ph.isAllTimeLow === true;
+  }
+
   function primaryTag(d) {
+    if (isAllTimeLow(d)) return 'allTimeLow';
     for (var i = 0; i < TAG_ORDER.length; i++) {
       if (d.tags && d.tags.indexOf(TAG_ORDER[i]) !== -1) return TAG_ORDER[i];
     }
@@ -277,9 +286,62 @@
 
   /* ---------- 렌더: 카드 ---------- */
   function tagsBadges(d, exclude) {
-    return (d.tags || []).filter(function (t) { return t !== exclude && TAG_META[t]; })
+    var html = (d.tags || []).filter(function (t) { return t !== exclude && TAG_META[t]; })
       .map(function (t) { return '<span class="badge ' + TAG_META[t].badge + '">' + esc(TAG_META[t].label) + '</span>'; })
       .join('');
+    // 필드로만 역대 최저가가 표시된 딜도 배지가 보이게 한다 (리본과 중복되는 카드 상단에서는 exclude로 걸러짐)
+    if (exclude !== 'allTimeLow' && isAllTimeLow(d) && (d.tags || []).indexOf('allTimeLow') === -1) {
+      html = '<span class="badge badge-tag--allTimeLow">역대 최저가</span>' + html;
+    }
+    return html;
+  }
+
+  /* 구매 인기 지표: purchaseCount(오늘 구매 건수) / popularity(인기도 점수).
+     데이터 갱신 작업이 이 필드를 채우면 인기 섹션이 그 순서로 정렬된다. */
+  function purchaseCountOf(d) {
+    var n = Number(d.purchaseCount);
+    return isFinite(n) && n > 0 ? Math.round(n) : 0;
+  }
+  function popularityOf(d) {
+    var n = Number(d.popularity);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  /* 가격 배지: 근거 필드가 있을 때만 표시한다.
+     - lowestInMonths(또는 priceHistory.lowestInMonths): "N달 중 최저가"
+     - vsAvgPct / usualDiscountRate: "평소보다 -XX%"
+       (없으면 평소가 avgPrice가 정가와 실제로 다를 때만 계산 — 정가와 같으면 할인율과 중복이라 표시하지 않음)
+     - purchaseCount: "오늘 N건 구매"
+     역대 최저가는 카드 리본·태그 배지로 이미 표시되므로 여기서 중복하지 않는다. */
+  function priceBadgeSpans(d) {
+    var ph = d.priceHistory || {};
+    var out = '';
+    var months = Number(d.lowestInMonths != null ? d.lowestInMonths : ph.lowestInMonths);
+    if (isFinite(months) && months >= 1 && months <= 60 && Math.round(months) === months && !isAllTimeLow(d)) {
+      out += '<span class="badge badge-price--months">' + months + '달 중 최저가</span>';
+    }
+    var vsAvg = Number(d.vsAvgPct != null ? d.vsAvgPct : d.usualDiscountRate);
+    if (!(isFinite(vsAvg) && vsAvg > 0 && vsAvg < 100)) {
+      var avg = Number(ph.avgPrice) || 0;
+      var orig = Number(d.originalPrice) || 0;
+      var price = Number(d.price) || 0;
+      vsAvg = 0;
+      if (avg > price && price > 0 && (!orig || Math.abs(avg - orig) > Math.max(1, orig * 0.01))) {
+        vsAvg = Math.round((1 - price / avg) * 100);
+      }
+    }
+    if (vsAvg > 0 && vsAvg < 100) {
+      out += '<span class="badge badge-price--vsavg">평소보다 -' + Math.round(vsAvg) + '%</span>';
+    }
+    var cnt = purchaseCountOf(d);
+    if (cnt > 0) {
+      out += '<span class="badge badge-price--bought">오늘 ' + cnt.toLocaleString('ko-KR') + '건 구매</span>';
+    }
+    return out;
+  }
+  function priceBadgesHTML(d) {
+    var spans = priceBadgeSpans(d);
+    return spans ? '<div class="price-badges">' + spans + '</div>' : '';
   }
 
   function cardHTML(d) {
@@ -332,6 +394,7 @@
         '<p class="card-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + '</p>' +
         '<div class="price-row">' + priceRow + '</div>' +
         '<div class="price-meta">' + metaRow + '</div>' +
+        priceBadgesHTML(d) +
         priceChartHTML(d, 'mini') +
         '<div class="mini-row">' + minis + '</div>' +
         '<div class="card-actions">' +
@@ -364,6 +427,7 @@
           (d.originalPrice ? '<span class="pick-orig">' + won(d.originalPrice) + '</span>' : '') +
           (d.priceNote ? '<span class="price-note">' + esc(d.priceNote) + '</span>' : '') +
         '</div>' +
+        priceBadgesHTML(d) +
         priceChartHTML(d, 'mini') +
         '<p class="pick-reason">' + esc(d.summary) + '</p>' +
         '<div class="pick-foot">' +
@@ -374,12 +438,74 @@
     }).join('');
   }
 
+  /* ---------- 렌더: 오늘 많이 구매한 딜 ----------
+     purchaseCount/popularity 데이터가 있으면 그 순서, 없으면 할인율 큰 순 +
+     역대 최저가 가산으로 자동 선별한다. 데이터가 없을 때는 섹션 설명에
+     선별 기준을 그대로 밝혀 구매 건수처럼 보이지 않게 한다. */
+  function renderPopular() {
+    var wrap = $('#popularList');
+    var section = $('#popularSection');
+    if (!wrap || !section) return;
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended; });
+    var hasCount = alive.some(function (d) { return purchaseCountOf(d) > 0; });
+    var hasPop = alive.some(function (d) { return popularityOf(d) > 0; });
+    var list;
+    if (hasCount || hasPop) {
+      list = alive.slice().sort(function (a, b) {
+        return (purchaseCountOf(b) - purchaseCountOf(a)) ||
+          (popularityOf(b) - popularityOf(a)) ||
+          ((b.discountRate || 0) - (a.discountRate || 0));
+      }).slice(0, 5);
+    } else {
+      list = alive.filter(function (d) { return (d.tags || []).indexOf('todayPick') === -1; })
+        .sort(function (a, b) {
+          var sa = (a.discountRate || 0) + (isAllTimeLow(a) ? 15 : 0);
+          var sb = (b.discountRate || 0) + (isAllTimeLow(b) ? 15 : 0);
+          return (sb - sa) || ((b.score || 0) - (a.score || 0)) || (saveAmount(b) - saveAmount(a));
+        }).slice(0, 5);
+    }
+    if (!list.length) { section.hidden = true; return; }
+    section.hidden = false;
+
+    var desc = $('#popularDesc');
+    if (desc) {
+      desc.textContent = hasCount
+        ? '오늘 구매 건수가 많은 순서예요. 카드를 누르면 구매 팁과 주의사항이 열립니다.'
+        : hasPop
+          ? '인기도가 높은 순서예요. 카드를 누르면 구매 팁과 주의사항이 열립니다.'
+          : '구매 건수 데이터가 아직 없어, 할인율이 크고 역대 최저가에 가까운 딜부터 골랐어요. 카드를 누르면 구매 팁과 주의사항이 열립니다.';
+    }
+
+    wrap.innerHTML = list.map(function (d, i) {
+      var plat = state.platById[d.platform] || { label: d.platform };
+      var st = getStatus(d);
+      return '<li><article class="popular-item" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 상세 보기">' +
+        '<span class="popular-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="popular-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + esc(d.emoji || '🛍️') + '</span>' +
+        '<div class="popular-main">' +
+          '<h3 class="popular-name">' + esc(d.name) + '</h3>' +
+          '<p class="popular-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + ' · ' + esc(plat.label) + '</p>' +
+          '<div class="popular-badges">' +
+            (isAllTimeLow(d) ? '<span class="badge badge-tag--allTimeLow">역대 최저가</span>' : '') +
+            priceBadgeSpans(d) +
+            '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="popular-price">' +
+          (d.originalPrice ? '<span class="popular-disc">' + d.discountRate + '% ↓</span>' : '') +
+          '<span class="popular-now">' + won(d.price) + '</span>' +
+          (d.originalPrice ? '<s class="popular-orig">' + won(d.originalPrice) + '</s>' : '') +
+        '</div>' +
+      '</article></li>';
+    }).join('');
+  }
+
   /* ---------- 렌더: 통계 ---------- */
   function renderStats() {
     var wrap = $('#heroStats');
     if (!wrap) return;
     var deals = state.deals;
-    var lowCount = deals.filter(function (d) { return (d.tags || []).indexOf('allTimeLow') !== -1; }).length;
+    var lowCount = deals.filter(function (d) { return isAllTimeLow(d); }).length;
     var maxDisc = deals.reduce(function (m, d) { return Math.max(m, Number(d.discountRate) || 0); }, 0);
     var maxDiscDeal = deals.slice().sort(function (a, b) { return (b.discountRate || 0) - (a.discountRate || 0); })[0];
     var maxSave = deals.reduce(function (m, d) { return Math.max(m, saveAmount(d)); }, 0);
@@ -583,6 +709,7 @@
     var trend = '';
     if (pct > 0 && dir === 'up') trend += '<span class="mini mini--up">▲ ' + pct + '% 높음</span>';
     if (pct > 0 && dir !== 'up') trend += '<span class="mini mini--down">▼ ' + pct + '% 하락</span>';
+    trend += priceBadgeSpans(d);
     trend += '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>';
 
     var disclosure;
@@ -743,6 +870,19 @@
       });
     }
 
+    var popular = $('#popularList');
+    if (popular) {
+      popular.addEventListener('click', function (e) {
+        var item = e.target.closest('.popular-item');
+        if (item) openModal(item.getAttribute('data-id'));
+      });
+      popular.addEventListener('keydown', function (e) {
+        if (e.target.classList && e.target.classList.contains('popular-item') && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); openModal(e.target.getAttribute('data-id'));
+        }
+      });
+    }
+
     // 카테고리 / 찜 탭
     var catWrap = $('#categoryChips');
     if (catWrap) {
@@ -874,6 +1014,7 @@
 
     renderStats();
     renderPicks();
+    renderPopular();
     render();
   }
 

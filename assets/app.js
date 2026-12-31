@@ -591,7 +591,7 @@
     } else if (d.platform === 'official') {
       disclosure = '공식 요금 안내 페이지로 이동합니다. 요금·조건은 공식 페이지에서 최종 확인하세요.';
     } else {
-      disclosure = '외부 판매처로 이동합니다. 표시 가격은 스냅샷 기준이며, 결제 전 판매처에서 최종 금액을 확인하세요.';
+      disclosure = '외부 판매처로 이동합니다. 표시 가격은 업데이트 시점 기준이며, 결제 전 판매처에서 최종 금액을 확인하세요.';
     }
     if (isAffiliate(d) && CFG.COUPANG_PARTNERS_ENABLED) disclosure = '쿠팡 파트너스 제휴 링크입니다. ' + disclosure;
 
@@ -637,7 +637,7 @@
         '</ul></div>' +
         '<div class="modal-section"><h4>📊 유사 가격 비교 메모</h4><div class="compare-box">' + esc(d.compare || '') + '</div></div>' +
         '<div class="modal-section ad-slot" data-ad-slot="DETAIL" aria-label="광고"></div>' +
-        '<p class="modal-meta">기준 시각: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' 스냅샷 · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
+        '<p class="modal-meta">기준 시각: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' 업데이트 · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
       '</div>' +
       '<div class="modal-foot">' +
         '<div class="mf-actions">' +
@@ -649,10 +649,12 @@
       '</div>';
   }
 
+  /* meta.updatedAt 은 KST(+09:00) 기준 — 방문자 기기 시간대와 관계없이 KST로 표시 */
   function formatUpdated(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + '.' + pad(k.getUTCMonth() + 1) + '.' + pad(k.getUTCDate()) + ' ' + pad(k.getUTCHours()) + ':' + pad(k.getUTCMinutes());
   }
 
   function openModal(id, opts) {
@@ -868,7 +870,7 @@
     var e2 = $('#dataNoticeText');
     if (e2 && meta.dataNotice) e2.textContent = meta.dataNotice;
     var e3 = $('#footerUpdated');
-    if (e3 && meta.updatedAt) e3.textContent = '데이터 기준: ' + formatUpdated(meta.updatedAt) + ' 스냅샷';
+    if (e3 && meta.updatedAt) e3.textContent = '데이터 기준: ' + formatUpdated(meta.updatedAt) + ' 업데이트';
 
     renderStats();
     renderPicks();

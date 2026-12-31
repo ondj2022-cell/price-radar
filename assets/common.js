@@ -112,6 +112,24 @@
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* 푸터 데이터 기준 시각 — data/deals.json 의 meta.updatedAt 을 KST로 표시 (실패 시 정적 문구 유지) */
+  (function () {
+    var els = document.querySelectorAll('[data-updated-at]');
+    if (!els.length || !window.fetch) return;
+    fetch(CFG.DATA_PATH || 'data/deals.json', { cache: 'no-cache' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var meta = data && data.meta;
+        var d = meta && meta.updatedAt ? new Date(meta.updatedAt) : null;
+        if (!d || isNaN(d.getTime())) return;
+        var k = new Date(d.getTime() + 9 * 3600 * 1000);
+        var p = function (n) { return (n < 10 ? '0' : '') + n; };
+        var text = '데이터 기준: ' + k.getUTCFullYear() + '.' + p(k.getUTCMonth() + 1) + '.' + p(k.getUTCDate()) + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes()) + ' 업데이트';
+        Array.prototype.forEach.call(els, function (el) { el.textContent = text; });
+      })
+      .catch(function () { /* 정적 문구 유지 */ });
+  })();
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-disclosure]'), function (el) {
     if (CFG.COUPANG_DISCLOSURE_TEXT) el.textContent = CFG.COUPANG_DISCLOSURE_TEXT;
   });

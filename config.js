@@ -43,7 +43,8 @@ window.PRICE_RADAR_CONFIG = {
   GA4_MEASUREMENT_ID: "",
 
   /* ── 운영 · 저장소 설정 ───────────────────────────────────────────── */
-  CONTACT_EMAIL: "ondj2022@gmail.com", // contact.html / 푸터에 표시 (실제 주소로 바꾸세요)
+  // 전용 문의 이메일 개설 후 입력 (비워 두면 문의 이메일을 노출하지 않습니다)
+  CONTACT_EMAIL: "",
   DATA_PATH: "data/deals.json",           // 자동 수집 스크립트가 갈아끼울 JSON 경로
   BOOKMARK_STORAGE_KEY: "priceRadar.bookmarks.v1",
   THEME_STORAGE_KEY: "priceRadar.theme",

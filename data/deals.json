@@ -5,9 +5,9 @@
     "updatedAt": "2027-01-01T03:30:00+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
-    "dataNotice": "이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트 등 핫딜·가격추적 공개 정보를 후보로 확인하고, 가격레이더용으로 새로 정리한 스냅샷입니다. 쿠팡 딜은 상품 직링크로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요. 각 딜 설명에 가격 확인 시점을 적었습니다.",
+    "dataNotice": "이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트·커뮤니티 핫딜 공개 정보를 후보로 확인하고, 가격레이더용으로 새로 정리한 스냅샷입니다. 쿠팡 딜은 파트너스 링크, 네이버 딜은 직링크(수수료 없음)로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요. 각 딜 설명에 가격 확인 시점을 적었습니다.",
     "currency": "KRW",
-    "totalDeals": 56,
+    "totalDeals": 72,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -56,6 +56,11 @@
       "id": "coupang",
       "label": "쿠팡",
       "short": "쿠팡"
+    },
+    {
+      "id": "naver",
+      "label": "네이버",
+      "short": "네이버"
     }
   ],
   "deals": [
@@ -2286,6 +2291,614 @@
       ],
       "compare": "유사 콤비 케이스가 3만 원 중반대에 형성된 것과 비교하면 2만 원대 후반은 낮은 구간입니다.",
       "score": 76,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-gorrue-detergent-lavender-2-5lx4",
+      "name": "고르르 액체 세탁 세제 모브퍼플 라벤더향 2.5L × 4개입",
+      "spec": "2.5L × 4개 · 드럼·일반 겸용",
+      "brand": "고르르",
+      "category": "living-food",
+      "platform": "naver",
+      "emoji": "🧺",
+      "price": 12890,
+      "originalPrice": 14900,
+      "discountRate": 13,
+      "priceNote": "스마트스토어 할인가",
+      "unitPrice": "1L당 약 1,289원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 13,
+        "note": "네이버 스마트스토어·커뮤니티 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 14900,
+        "lowPrice": 12890
+      },
+      "url": "https://smartstore.naver.com/main/products/13956997683",
+      "productKey": "",
+      "summary": "고르르 세탁세제 2.5L 4개입이 12,890원입니다. 총 10L 구성이라 1L당 약 1,289원입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 12,890원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 82,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-medisorb-cleanser-150ml",
+      "name": "메디솝 소프트 버블 포밍 클렌저 150ml",
+      "spec": "150ml × 1개 · 약산성 저자극",
+      "brand": "메디솝",
+      "category": "beauty-health",
+      "platform": "naver",
+      "emoji": "🫧",
+      "price": 22500,
+      "originalPrice": 28000,
+      "discountRate": 20,
+      "priceNote": "스마트스토어 할인가",
+      "unitPrice": "10ml당 1,500원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 20,
+        "note": "네이버 스마트스토어·커뮤니티 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 28000,
+        "lowPrice": 22500
+      },
+      "url": "https://smartstore.naver.com/wonbiogen/products/8351566382",
+      "productKey": "",
+      "summary": "메디솝 포밍 클렌저 150ml가 22,500원입니다. 정가 28,000원 대비 20% 할인입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 22,500원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 78,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-royallife-tissue-30rolls",
+      "name": "로얄라이프 프리미엄 화장지 숲결 3겹 30m 30롤",
+      "spec": "30m × 30롤 · 쿠폰 적용가",
+      "brand": "로얄라이프",
+      "category": "living-food",
+      "platform": "naver",
+      "emoji": "🧻",
+      "price": 8900,
+      "originalPrice": 8900,
+      "discountRate": 0,
+      "priceNote": "알림 동의 쿠폰 적용 시 · 무료배송",
+      "unitPrice": "1롤당 약 297원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 8900,
+        "lowPrice": 8900
+      },
+      "url": "https://m.smartstore.naver.com/kddns/products/13915703303",
+      "productKey": "",
+      "summary": "로얄라이프 3겹 화장지 30롤이 쿠폰 적용 시 8,900원 무료배송입니다. 1롤당 약 297원입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 8,900원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 85,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-freshwell-water-2lx24",
+      "name": "프레시웰 생수 2L × 24병",
+      "spec": "2L × 24병 · 특가 행사 무료배송",
+      "brand": "프레시웰",
+      "category": "living-food",
+      "platform": "naver",
+      "emoji": "💧",
+      "price": 9900,
+      "originalPrice": 9900,
+      "discountRate": 0,
+      "priceNote": "특가 행사 · 무료배송",
+      "unitPrice": "1병당 약 413원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 9900,
+        "lowPrice": 9900
+      },
+      "url": "https://m.smartstore.naver.com/mulhana/products/11162879968",
+      "productKey": "",
+      "summary": "프레시웰 생수 2L 24병이 9,900원 무료배송입니다. 1병당 약 413원입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 9,900원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 84,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-knee-brace-airshort",
+      "name": "슬림 에어숏 슬개골 무릎보호대",
+      "spec": "체험딜 · 무료배송",
+      "brand": "스마트하다",
+      "category": "beauty-health",
+      "platform": "naver",
+      "emoji": "🦵",
+      "price": 3000,
+      "originalPrice": 3000,
+      "discountRate": 0,
+      "priceNote": "체험딜 · 무료배송",
+      "unitPrice": "1개 3,000원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 3000,
+        "lowPrice": 3000
+      },
+      "url": "https://smartstore.naver.com/smart_hada/products/13532381219",
+      "productKey": "",
+      "summary": "슬림 에어숏 무릎보호대가 체험딜 3,000원 무료배송입니다. 좌우 짝을 맞추려면 수량을 확인하세요. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 3,000원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 80,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-light-padding-vest",
+      "name": "경량패딩 조끼",
+      "spec": "겨울 경량 패딩 조끼",
+      "brand": "삼일플러스",
+      "category": "fashion-life",
+      "platform": "naver",
+      "emoji": "🧥",
+      "price": 5500,
+      "originalPrice": 5500,
+      "discountRate": 0,
+      "priceNote": "스마트스토어 특가",
+      "unitPrice": "1개 5,500원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 5500,
+        "lowPrice": 5500
+      },
+      "url": "https://smartstore.naver.com/samilplus/products/11228154659",
+      "productKey": "",
+      "summary": "경량패딩 조끼가 5,500원입니다. 사이즈와 색상 옵션을 확인하세요. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 5,500원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 79,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-mens-cleanser-150ml",
+      "name": "남성 청결제 150ml",
+      "spec": "150ml · 무료배송",
+      "brand": "지맘",
+      "category": "beauty-health",
+      "platform": "naver",
+      "emoji": "🧴",
+      "price": 8500,
+      "originalPrice": 8500,
+      "discountRate": 0,
+      "priceNote": "무료배송",
+      "unitPrice": "100ml당 약 5,667원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 8500,
+        "lowPrice": 8500
+      },
+      "url": "https://smartstore.naver.com/gmom/products/5523496157",
+      "productKey": "",
+      "summary": "남성 청결제 150ml가 8,500원 무료배송입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 8,500원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 76,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-hotpack-150gx20",
+      "name": "국산 알레 핫팩 150g 20개",
+      "spec": "150g × 20개 · 멤버십 무료배송",
+      "brand": "알레",
+      "category": "living-food",
+      "platform": "naver",
+      "emoji": "🔥",
+      "price": 6900,
+      "originalPrice": 6900,
+      "discountRate": 0,
+      "priceNote": "멤버십 무료배송",
+      "unitPrice": "1개당 345원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 6900,
+        "lowPrice": 6900
+      },
+      "url": "https://smartstore.naver.com/aprk/products/12629041510",
+      "productKey": "",
+      "summary": "국산 핫팩 150g 20개가 6,900원입니다. 1개당 345원입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 6,900원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 83,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-sukdduck-tteokbokki-4pack",
+      "name": "석관동떡볶이 9종 골라담기 4팩",
+      "spec": "9종 중 골라담기 4팩 · 쿠폰 적용가",
+      "brand": "석관동떡볶이",
+      "category": "living-food",
+      "platform": "naver",
+      "emoji": "🍢",
+      "price": 12110,
+      "originalPrice": 12110,
+      "discountRate": 0,
+      "priceNote": "쿠폰 적용가",
+      "unitPrice": "1팩당 약 3,028원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 12110,
+        "lowPrice": 12110
+      },
+      "url": "https://m.brand.naver.com/sukdduck/products/8940911102",
+      "productKey": "",
+      "summary": "석관동떡볶이 골라담기 4팩이 쿠폰 적용 시 12,110원입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 12,110원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 81,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-8seconds-shirt",
+      "name": "에잇세컨즈 워시드 포플린 셔츠",
+      "spec": "워시드 포플린 셔츠",
+      "brand": "에잇세컨즈",
+      "category": "fashion-life",
+      "platform": "naver",
+      "emoji": "👔",
+      "price": 11000,
+      "originalPrice": 11000,
+      "discountRate": 0,
+      "priceNote": "브랜드스토어 특가",
+      "unitPrice": "1개 약 11,000원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 11000,
+        "lowPrice": 11000
+      },
+      "url": "https://brand.naver.com/eighthseconds/products/13198056121",
+      "productKey": "",
+      "summary": "에잇세컨즈 워시드 포플린 셔츠가 약 11,000원입니다. 사이즈 재고를 확인하세요. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 11,000원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 77,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-k300-keyboard",
+      "name": "104키 풀사이즈 키보드 K300",
+      "spec": "104키 멤브레인 · 키스킨 포함 · 무료배송",
+      "brand": "지데빌",
+      "category": "electronics",
+      "platform": "naver",
+      "emoji": "⌨️",
+      "price": 8300,
+      "originalPrice": 19700,
+      "discountRate": 58,
+      "priceNote": "알림받기 쿠폰 적용가 · 58% 할인 표기",
+      "unitPrice": "1개 8,300원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 58,
+        "note": "퀘이사존 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 19700,
+        "lowPrice": 8300
+      },
+      "url": "https://smartstore.naver.com/gdevil/products/10775633218",
+      "productKey": "",
+      "summary": "K300 풀사이즈 키보드가 쿠폰 적용 시 8,300원 무료배송입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 8,300원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 86,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-nillkin-cubepocket-keyboard",
+      "name": "NILLKIN 큐브포켓 3단 접이식 블루투스 키보드",
+      "spec": "3단 접이식 · 터치패드 · 무료배송",
+      "brand": "닐킨",
+      "category": "electronics",
+      "platform": "naver",
+      "emoji": "⌨️",
+      "price": 43650,
+      "originalPrice": 43650,
+      "discountRate": 0,
+      "priceNote": "스마트스토어 특가 · 무료배송",
+      "unitPrice": "1개 43,650원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "퀘이사존 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 43650,
+        "lowPrice": 43650
+      },
+      "url": "https://smartstore.naver.com/fixxo/products/13673659695",
+      "productKey": "",
+      "summary": "닐킨 큐브포켓 접이식 블루투스 키보드가 43,650원 무료배송입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 43,650원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 80,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-worx-wx242-driver",
+      "name": "웍스 WX242 충전 전동 드라이버 2세대",
+      "spec": "충전드릴 · 무료배송",
+      "brand": "웍스",
+      "category": "electronics",
+      "platform": "naver",
+      "emoji": "🔩",
+      "price": 24120,
+      "originalPrice": 24120,
+      "discountRate": 0,
+      "priceNote": "스마트스토어 특가 · 무료배송",
+      "unitPrice": "1개 24,120원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "퀘이사존 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 24120,
+        "lowPrice": 24120
+      },
+      "url": "https://smartstore.naver.com/youchenkorea/products/13845515961",
+      "productKey": "",
+      "summary": "웍스 WX242 충전 전동 드라이버가 24,120원 무료배송입니다. 배터리 포함 여부를 확인하세요. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 24,120원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 81,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-enc-chair-en100",
+      "name": "이앤씨 EN-100 블랙 국내생산 좌식 의자",
+      "spec": "좌식 의자 · 쿠폰 적용가 · 무료배송",
+      "brand": "이앤씨",
+      "category": "fashion-life",
+      "platform": "naver",
+      "emoji": "🪑",
+      "price": 25110,
+      "originalPrice": 25110,
+      "discountRate": 0,
+      "priceNote": "쿠폰 적용가 · 무료배송",
+      "unitPrice": "1개 25,110원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "퀘이사존 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 25110,
+        "lowPrice": 25110
+      },
+      "url": "https://smartstore.naver.com/2-nc/products/5926821309",
+      "productKey": "",
+      "summary": "이앤씨 EN-100 좌식 의자가 쿠폰 적용 시 25,110원 무료배송입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 25,110원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 78,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-bristik-trial-pack",
+      "name": "브리스틱 유아·어린이 치약 칫솔 체험팩",
+      "spec": "유아칫솔 1개+치약 1개 · 알림받기 전용",
+      "brand": "브리스틱",
+      "category": "beauty-health",
+      "platform": "naver",
+      "emoji": "🪥",
+      "price": 4900,
+      "originalPrice": 18800,
+      "discountRate": 74,
+      "priceNote": "알림받기 전용 · 배송비 3,000원 별도",
+      "unitPrice": "1세트 4,900원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 74,
+        "note": "네이버 스마트스토어·커뮤니티 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 18800,
+        "lowPrice": 4900
+      },
+      "url": "https://brand.naver.com/bristik/products/8520310924",
+      "productKey": "",
+      "summary": "브리스틱 체험팩이 4,900원입니다. 알림받기 전용 상품이고 배송비는 별도입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 4,900원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 82,
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "naver-crnk-skadi-visor",
+      "name": "CRNK 스카디 바이저 헬멧",
+      "spec": "일체형 미러 렌즈 · M 55~58cm",
+      "brand": "CRNK",
+      "category": "fashion-life",
+      "platform": "naver",
+      "emoji": "⛑️",
+      "price": 88360,
+      "originalPrice": 88360,
+      "discountRate": 0,
+      "priceNote": "브랜드스토어 · 무료배송",
+      "unitPrice": "1개 88,360원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "네이버 스마트스토어·커뮤니티 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
+        "avgPrice": 88360,
+        "lowPrice": 88360
+      },
+      "url": "https://brand.naver.com/crnk/products/13845171548",
+      "productKey": "",
+      "summary": "CRNK 스카디 바이저 헬멧이 88,360원 무료배송입니다. 고글 일체형이라 따로 챙길 필요가 없습니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
+      "tips": [
+        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
+      ],
+      "compare": "표시 가격 88,360원 기준입니다. 옵션·배송비를 함께 비교하세요.",
+      "score": 84,
       "addedAt": "2027-01-01"
     }
   ]

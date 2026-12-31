@@ -104,21 +104,35 @@
     return null;
   }
 
+  /* productKey가 비어 있어도 상품 직링크(/vp/products/숫자)에서 자동 추출한다.
+     검색 링크(/np/search)만 있는 딜은 태그를 넣어도 변환되지 않으므로,
+     갱신 시 productKey 또는 상품 직링크를 채워야 파트너스 링크가 켜진다. */
+  function productKeyOf(d) {
+    if (d.productKey) return String(d.productKey);
+    var m = /\/vp\/products\/(\d+)/.exec(d.url || '');
+    return m ? m[1] : null;
+  }
+
   function isAffiliate(d) {
     var map = CFG.AFFILIATE_URL_MAP || {};
     if (map[d.id]) return true;
-    return d.platform === 'coupang' && !!CFG.COUPANG_PARTNERS_ENABLED && !!CFG.COUPANG_PARTNERS_TAG && !!d.productKey;
+    return d.platform === 'coupang' && !!CFG.COUPANG_PARTNERS_ENABLED && !!CFG.COUPANG_PARTNERS_TAG && !!productKeyOf(d);
   }
 
   function resolveUrl(d) {
     var map = CFG.AFFILIATE_URL_MAP || {};
     if (map[d.id]) return map[d.id];
-    if (d.platform === 'coupang' && CFG.COUPANG_PARTNERS_ENABLED && CFG.COUPANG_PARTNERS_TAG && d.productKey && CFG.COUPANG_DEEPLINK_TEMPLATE) {
+    var key = productKeyOf(d);
+    if (d.platform === 'coupang' && CFG.COUPANG_PARTNERS_ENABLED && CFG.COUPANG_PARTNERS_TAG && key && CFG.COUPANG_DEEPLINK_TEMPLATE) {
       return CFG.COUPANG_DEEPLINK_TEMPLATE
         .replace('{tag}', encodeURIComponent(CFG.COUPANG_PARTNERS_TAG))
-        .replace('{productKey}', encodeURIComponent(d.productKey));
+        .replace('{productKey}', encodeURIComponent(key));
     }
     return d.url;
+  }
+
+  function relOf(d) {
+    return isAffiliate(d) ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
   }
 
   function saveAmount(d) {
@@ -256,7 +270,7 @@
         '<div class="mini-row">' + minis + '</div>' +
         '<div class="card-actions">' +
           '<button type="button" class="btn btn-sm btn-outline btn-icon js-share" data-id="' + esc(d.id) + '" aria-label="링크 공유" title="링크 공유">' + I.share + '</button>' +
-          '<a class="btn btn-sm btn-hot js-go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer sponsored" data-id="' + esc(d.id) + '">딜 보러가기 ' + I.arrow + '</a>' +
+          '<a class="btn btn-sm btn-hot js-go" href="' + esc(url) + '" target="_blank" rel="' + relOf(d) + '" data-id="' + esc(d.id) + '">딜 보러가기 ' + I.arrow + '</a>' +
         '</div>' +
       '</article>';
   }
@@ -559,7 +573,7 @@
       '</div>' +
       '<div class="modal-foot">' +
         '<div class="mf-actions">' +
-          '<a class="btn btn-primary js-go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer sponsored" data-id="' + esc(d.id) + '">딜 보러가기 ' + I.arrow + '</a>' +
+          '<a class="btn btn-primary js-go" href="' + esc(url) + '" target="_blank" rel="' + relOf(d) + '" data-id="' + esc(d.id) + '">딜 보러가기 ' + I.arrow + '</a>' +
           '<button type="button" class="btn btn-outline btn-icon js-share" data-id="' + esc(d.id) + '" aria-label="링크 공유" title="링크 공유">' + I.shareFill + '</button>' +
           '<button type="button" class="btn btn-outline btn-icon' + (isBm ? ' is-on' : '') + '" id="modalBookmark" data-id="' + esc(d.id) + '" aria-pressed="' + isBm + '" aria-label="' + (isBm ? '찜 해제' : '찜하기') + '">' + (isBm ? I.heartFill.replace('class="ico-fill"', '') : I.heartLine.replace('class="ico-line"', '')) + '</button>' +
         '</div>' +

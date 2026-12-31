@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>가격레이더 — 오늘의 쿠팡 핫딜·최저가 레이더</title>
-  <meta name="description" content="쿠팡의 오늘의 핫딜과 역대 최저가를 한곳에서. 매일 2회(09:15 · 19:15) 주요 핫딜을 선별·검증해 업데이트하고, 할인율, 마감·재고, 단위가격, 구매 팁과 카드·쿠폰 할인 체크포인트까지 한눈에 확인하세요.">
+  <meta name="description" content="쿠팡의 오늘의 핫딜과 역대 최저가를 한곳에서. 60분마다 주요 핫딜을 선별·검증해 업데이트하고, 할인율, 마감·재고, 단위가격, 구매 팁과 카드·쿠폰 할인 체크포인트까지 한눈에 확인하세요.">
   <meta name="keywords" content="핫딜, 최저가, 역대 최저가, 오늘의 특가, 쿠팡 핫딜, 쿠팡 특가, 골드박스, 가격 추적, 가격레이더">
   <meta name="author" content="가격레이더">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -23,7 +23,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="가격레이더 — 오늘의 핫딜·역대 최저가 레이더">
-  <meta name="twitter:description" content="쿠팡의 오늘의 핫딜과 역대 최저가를 한곳에서. 매일 2회(09:15 · 19:15) 주요 핫딜을 선별·검증해 업데이트합니다.">
+  <meta name="twitter:description" content="쿠팡의 오늘의 핫딜과 역대 최저가를 한곳에서. 60분마다 주요 핫딜을 선별·검증해 업데이트합니다.">
   <meta name="twitter:image" content="https://ondj2022-cell.github.io/price-radar/assets/og-image.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -58,7 +58,7 @@
         "alternateName": "Price Radar",
         "url": "https://ondj2022-cell.github.io/price-radar/",
         "inLanguage": "ko-KR",
-        "description": "쿠팡의 오늘의 핫딜과 역대 최저가를 매일 2회(09:15 · 19:15) 선별·검증해 모아 보여주는 가격 레이더.",
+        "description": "쿠팡의 오늘의 핫딜과 역대 최저가를 60분마다 선별·검증해 모아 보여주는 가격 레이더.",
         "publisher": { "@id": "https://ondj2022-cell.github.io/price-radar/#organization" },
         "potentialAction": {
           "@type": "SearchAction",
@@ -81,7 +81,7 @@
           {
             "@type": "Question",
             "name": "가격레이더의 가격은 실시간인가요?",
-            "acceptedAnswer": { "@type": "Answer", "text": "실시간 가격은 아닙니다. 매일 2회(09:15 · 19:15) 주요 핫딜을 선별·검증해 업데이트하며, 가격·재고는 수시로 바뀔 수 있으므로 결제 전 판매처에서 최종 금액을 반드시 확인하세요." }
+            "acceptedAnswer": { "@type": "Answer", "text": "실시간 가격은 아닙니다. 60분마다 주요 핫딜을 선별·검증해 업데이트하며, 가격·재고는 수시로 바뀔 수 있으므로 결제 전 판매처에서 최종 금액을 반드시 확인하세요." }
           },
           {
             "@type": "Question",
@@ -177,7 +177,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> <span id="heroEyebrowText">2027년 1월 1일 금요일 · 00:55 기준 업데이트</span></p>
           <h1 id="heroTitle">오늘 가장 싼 것만,<br><span class="hl">레이더처럼 골라드립니다</span></h1>
-          <p class="hero-desc">쿠팡 핫딜과 최저가를 한곳에서. 정가·평소가 대비 현재가를 막대로 비교해 얼마나 싼지 한눈에 보고, 마감·재고, 구매 팁까지 확인하세요.</p>
+          <p class="hero-desc">60분마다 갱신되는 쿠팡 핫딜과 최저가를 한곳에서. 정가·평소가 대비 현재가를 막대로 비교해 얼마나 싼지 한눈에 보고, 마감·재고, 구매 팁까지 확인하세요.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#deals">오늘의 딜 보기</a>
             <a class="btn btn-ghost" href="#guide">최저가 판별법 보기</a>
@@ -206,6 +206,17 @@
       <div class="picks" id="topPicks">
         <!-- JS로 채워짐 -->
       </div>
+    </section>
+
+    <!-- ================= 오늘 많이 구매한 딜 ================= -->
+    <section class="container popular-section" id="popularSection" aria-labelledby="popularTitle">
+      <div class="section-head">
+        <h2 id="popularTitle">🔥 오늘 많이 구매한 딜</h2>
+        <p id="popularDesc">구매 건수 데이터가 아직 없어, 할인율이 크고 역대 최저가에 가까운 딜부터 골랐어요. 카드를 누르면 구매 팁과 주의사항이 열립니다.</p>
+      </div>
+      <ol class="popular-list" id="popularList">
+        <!-- JS로 채워짐: purchaseCount/popularity가 있으면 그 순, 없으면 할인율·역대 최저가 기준 -->
+      </ol>
     </section>
 
     <!-- ================= 광고: 상단 배너 ================= -->
@@ -247,6 +258,8 @@
         </div>
       </div>
 
+      <p class="price-notice" role="note">💡 판매처 가격이 표시 가격과 다르게 보이면 마감됐거나 옵션이 다른 딜일 수 있어요. 수량·용량과 쿠폰·카드할인 조건을 확인하세요.</p>
+
       <div class="deal-grid" id="dealGrid" aria-live="polite"></div>
 
       <div class="empty-state" id="emptyState" hidden>
@@ -280,7 +293,7 @@
               <li><strong>정가가 아니라 '평소가'와 비교하기</strong> — 할인율은 판매자가 적은 정가 기준이라 커 보일 수 있습니다. 카드의 '평소가·시세'와 '역대 최저가'를 함께 보고, 과거 최저가보다 비싸면 '지켜보기'로 분류합니다.</li>
               <li><strong>단위가격 계산하기</strong> — 100g당·1개당·1개입당 가격을 표시한 딜은 단위가격으로 비교하세요. 10개입이 1개입보다 비싼 경우도 있습니다.</li>
               <li><strong>쿠폰·카드 할인까지 얹기</strong> — 상품가만 보고 결제하면 손해입니다. 결제창에서 와우회원·중복쿠폰·카드 청구할인을 차례로 확인하세요.</li>
-              <li><strong>결제 직전 금액 다시 확인</strong> — 이 사이트의 가격은 매일 09:15 · 19:15 업데이트 시점 기준입니다. '딜 보러가기'로 이동한 쿠팡 상품 페이지에서 최종 결제 금액과 옵션을 반드시 확인하세요.</li>
+              <li><strong>결제 직전 금액 다시 확인</strong> — 이 사이트의 가격은 가장 최근 갱신 시점 기준입니다. '딜 보러가기'로 이동한 쿠팡 상품 페이지에서 최종 결제 금액과 옵션을 반드시 확인하세요.</li>
             </ol>
             <div class="example">예: 정가 16,500원 → <b>9,970원(40% 할인)</b>이어도 과거 최저가가 4,900원이었다면 '지켜보기' 배지가 붙습니다. 할인율만 보고 사지 않는 것이 핵심입니다.</div>
           </article>
@@ -332,7 +345,7 @@
         <div class="data-notice" role="note">
           <span class="dn-ico" aria-hidden="true">📌</span>
           <div>
-            <b>데이터 안내</b> — 매일 2회(09:15 · 19:15) 주요 핫딜을 선별·검증해 업데이트합니다. <span id="dataNoticeText">이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트에 공개된 쿠팡 핫딜 정보를 참고해 정리한 것입니다. 모든 딜은 쿠팡 상품 직링크로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 쿠팡에서 최종 금액을 꼭 확인하세요.</span>
+            <b>데이터 안내</b> — 60분마다 주요 핫딜을 선별·검증해 업데이트합니다. <span id="dataNoticeText">이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트에 공개된 쿠팡 핫딜 정보를 참고해 정리한 것입니다. 모든 딜은 쿠팡 상품 직링크로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 쿠팡에서 최종 금액을 꼭 확인하세요.</span>
             <br>가격레이더는 판매자가 아니며, 모든 거래는 각 판매처에서 이루어집니다. 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
           </div>
         </div>
@@ -343,7 +356,7 @@
 
           <details>
             <summary>가격레이더의 가격은 실시간인가요?</summary>
-            <div class="faq-a">실시간 가격은 아닙니다. 매일 2회(09:15 · 19:15) 주요 핫딜을 선별·검증해 업데이트하며, 가격·재고는 수시로 바뀔 수 있으므로 결제 전 판매처에서 최종 금액을 반드시 확인하세요.</div>
+            <div class="faq-a">실시간 가격은 아닙니다. 60분마다 주요 핫딜을 선별·검증해 업데이트하며, 가격·재고는 수시로 바뀔 수 있으므로 결제 전 판매처에서 최종 금액을 반드시 확인하세요.</div>
           </details>
           <details>
             <summary>역대 최저가와 핫딜은 어떻게 다른가요?</summary>
@@ -383,7 +396,7 @@
             <span class="brand-name">가격레이더</span>
             <span class="brand-en">PRICE RADAR</span>
           </a>
-          <p class="footer-desc">오늘 가장 싼 것만 골라주는 핫딜·최저가 레이더. 매일 2회(09:15 · 19:15) 선별·검증한 쿠팡 핫딜을 할인율, 역대 최저가, 마감·재고, 구매 팁과 함께 정리합니다.</p>
+          <p class="footer-desc">오늘 가장 싼 것만 골라주는 핫딜·최저가 레이더. 60분마다 선별·검증한 쿠팡 핫딜을 할인율, 역대 최저가, 마감·재고, 구매 팁과 함께 정리합니다.</p>
         </div>
         <div class="footer-col">
           <h4>서비스</h4>

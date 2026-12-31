@@ -1592,7 +1592,7 @@
       },
       "url": "https://www.coupang.com/vp/products/8114968257?itemId=24911032190&vendorItemId=96004976714",
       "productKey": "8114968257",
-      "summary": "코카콜라 오리지널 1.8L 8병이 14,900원입니다. 최근 60일 평균가 20,280원보다 5,380원 낮은 역대 최저 구간으로, 와우회원가 기준입니다.",
+      "summary": "코카콜라 오리지널 1.8L 8병이 14,900원입니다. 최근 60일 평균가 20,280원보다 5,380원 낮은 와우회원가입니다.",
       "tips": [
         "와우회원가는 14,900원, 일반회원가는 17,120원입니다.",
         "1.8L 페트 8병은 부피가 크니 보관 공간을 확인하세요."
@@ -1600,7 +1600,7 @@
       "cautions": [
         "가격은 수시로 변동될 수 있으니 결제 직전 금액을 확인하세요."
       ],
-      "compare": "최근 60일 평균가 20,280원보다 26% 저렴한 역대 최저가입니다.",
+      "compare": "최근 60일 평균가 20,280원보다 약 27% 저렴합니다.",
       "score": 93,
       "addedAt": "2027-01-01"
     },
@@ -1632,7 +1632,7 @@
       },
       "url": "https://www.coupang.com/vp/products/6659185865?itemId=19565689776&vendorItemId=86673563213",
       "productKey": "6659185865",
-      "summary": "보르니에르 홀그레인 머스타드 210g 두 개가 5,880원입니다. 최근 60일 평균가 10,298원에서 약 43% 내려간 역대 최저가로, 스테이크·샌드위치 소스로 쓰기 좋습니다.",
+      "summary": "보르니에르 홀그레인 머스타드 210g 두 개가 5,880원입니다. 최근 60일 평균가 10,298원에서 약 43% 내려간 가격으로, 스테이크·샌드위치 소스로 쓰기 좋습니다.",
       "tips": [
         "로켓프레시 상품이라 냉장 상태로 배송됩니다.",
         "개봉 후에는 냉장 보관하고 마른 숟가락으로 덜어내세요."
@@ -1673,7 +1673,7 @@
       },
       "url": "https://www.coupang.com/vp/products/9558143262?itemId=28671792306&vendorItemId=95613695230",
       "productKey": "9558143262",
-      "summary": "이니스프리 데일리 유브이 수분장벽 선세럼 SPF50+ PA++++ 40ml 두 개가 8,970원입니다. 최근 60일 평균가 16,381원보다 45% 저렴한 역대 최저가 구간입니다.",
+      "summary": "이니스프리 데일리 유브이 수분장벽 선세럼 SPF50+ PA++++ 40ml 두 개가 8,970원입니다. 최근 60일 평균가 16,381원보다 약 45% 저렴합니다.",
       "tips": [
         "와우회원가는 8,970원, 일반회원가는 10,400원입니다.",
         "자외선 차단제는 2~3시간마다 덧발라야 효과가 유지됩니다."
@@ -2380,6 +2380,7 @@
       "price": 8900,
       "originalPrice": 8900,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "알림 동의 쿠폰 적용 시 · 무료배송",
       "unitPrice": "1롤당 약 297원",
       "tags": [
@@ -2418,6 +2419,7 @@
       "price": 9900,
       "originalPrice": 9900,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "특가 행사 · 무료배송",
       "unitPrice": "1병당 약 413원",
       "tags": [
@@ -2456,6 +2458,7 @@
       "price": 3000,
       "originalPrice": 3000,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "체험딜 · 무료배송",
       "unitPrice": "1개 3,000원",
       "tags": [
@@ -2532,6 +2535,7 @@
       "price": 8500,
       "originalPrice": 8500,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "무료배송",
       "unitPrice": "100ml당 약 5,667원",
       "tags": [
@@ -2722,6 +2726,7 @@
       "price": 43650,
       "originalPrice": 43650,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "스마트스토어 특가 · 무료배송",
       "unitPrice": "1개 43,650원",
       "tags": [
@@ -2760,6 +2765,7 @@
       "price": 24120,
       "originalPrice": 24120,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "스마트스토어 특가 · 무료배송",
       "unitPrice": "1개 24,120원",
       "tags": [
@@ -2798,6 +2804,7 @@
       "price": 25110,
       "originalPrice": 25110,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "쿠폰 적용가 · 무료배송",
       "unitPrice": "1개 25,110원",
       "tags": [
@@ -2836,7 +2843,8 @@
       "price": 4900,
       "originalPrice": 18800,
       "discountRate": 74,
-      "priceNote": "알림받기 전용 · 배송비 3,000원 별도",
+      "shippingFee": 3000,
+      "priceNote": "알림받기 전용",
       "unitPrice": "1세트 4,900원",
       "tags": [
         "hot"
@@ -2874,6 +2882,7 @@
       "price": 88360,
       "originalPrice": 88360,
       "discountRate": 0,
+      "shippingFee": 0,
       "priceNote": "브랜드스토어 · 무료배송",
       "unitPrice": "1개 88,360원",
       "tags": [

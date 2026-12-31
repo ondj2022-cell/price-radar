@@ -55,7 +55,7 @@
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
   }
   function safeStorageSet(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
   }
 
   /* ---------- 아이콘 ---------- */
@@ -69,7 +69,7 @@
   };
 
   var TAG_META = {
-    allTimeLow: { label: '역대 최저가', badge: 'badge-tag--allTimeLow', ribbon: '🔥 역대 최저가', ribbonCls: 'ribbon' },
+    allTimeLow: { label: '기록 최저가', badge: 'badge-tag--allTimeLow', ribbon: '🔥 기록 최저가', ribbonCls: 'ribbon' },
     hot: { label: '핫딜', badge: 'badge-tag--hot', ribbon: '오늘의 핫딜', ribbonCls: 'ribbon ribbon--hot' },
     todayPick: { label: '오늘의 픽', badge: 'badge-tag--todayPick', ribbon: '오늘의 픽', ribbonCls: 'ribbon ribbon--pick' },
     watch: { label: '지켜보기', badge: 'badge-tag--watch', ribbon: '지켜보기', ribbonCls: 'ribbon ribbon--watch' },
@@ -79,6 +79,160 @@
   var TAG_ORDER = ['allTimeLow', 'todayPick', 'watch', 'hot', 'tip', 'coupon'];
 
   /* ---------- 상태 계산 ---------- */
+  var goalKey = 'priceRadar.goals.v1';
+  var goals = new Map();
+  var recent = [];
+  function readGoals() {
+    var rows = safeStorageGet(goalKey, []);
+    if (Array.isArray(rows)) goals = new Map(rows.filter(function (r) {
+      return Array.isArray(r) && typeof r[0] === 'string' && Number.isSafeInteger(r[1]) && r[1] > 0;
+    }));
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('priceRadar.recent') || '[]');
+      if (Array.isArray(saved)) recent = saved.filter(function (id) {return typeof id === 'string';}).slice(0,12);
+    } catch (e) { /* session storage unavailable */ }
+  }
+  function remember(d) {
+    recent = [d.id].concat(recent.filter(function (id) { return id !== d.id; })).slice(0,12);
+    try { sessionStorage.setItem('priceRadar.recent',JSON.stringify(recent)); } catch (e) { /* memory only */ }
+    personalCounts();
+  }
+  function reached(d) {
+    return goals.has(d.id) && !getStatus(d).ended && payable(d) <= goals.get(d.id);
+  }
+  function personalCounts() {
+    var matches = state.deals.filter(reached).length;
+    $('#myGoals').textContent = '목표가 ' + state.deals.filter(function (d) {return goals.has(d.id);}).length + (matches ? ' · 도달 ' + matches : '');
+    $('#myGoals').classList.toggle('reached', matches > 0);
+    $('#myRecent').textContent = '최근 본 상품 ' + recent.filter(byId).length;
+    $('#myGoals').setAttribute('aria-pressed',String(state.view === 'goals'));
+    $('#myRecent').setAttribute('aria-pressed',String(state.view === 'recent'));
+  }
+  function goalForm(d) {
+    var value = goals.get(d.id);
+    return '<form id="goalForm" class="records"><label for="goalPrice"><b>희망 구매가 설정</b></label>' +
+      '<p>확인된 배송비를 더한 가격으로 비교합니다. 이 브라우저에서 사이트를 열 때 도달 여부를 확인하세요.</p>' +
+      '<div class="goal-row"><input type="number" inputmode="numeric" id="goalPrice" min="1" max="999999999" step="1" required placeholder="목표 금액(원)" value="' + (value || '') + '">' +
+      '<button type="submit" class="btn btn-primary btn-sm">저장</button><button type="button" id="goalRemove" class="text-btn"' + (value ? '' : ' hidden') + '>해제</button></div>' +
+      '<p role="status" id="goalStatus">' + (value ? goalMessage(d) : '') + '</p></form>';
+  }
+  function goalMessage(d) {
+    if (!goals.has(d.id)) return '목표가를 해제했습니다.';
+    return '목표 ' + won(goals.get(d.id)) + ' · ' + (getStatus(d).ended ? '판매 종료' :
+      reached(d) ? '목표가 도달' : won(payable(d) - goals.get(d.id)) + ' 더 내려가면 도달');
+  }
+  function changeGoal(remove) {
+    var d = byId(state.modalId);
+    var input = $('#goalPrice');
+    if (!d || !input) return;
+    if (remove) { goals.delete(d.id); input.value = ''; }
+    else {
+      if (!input.reportValidity()) return;
+      goals.set(d.id, input.valueAsNumber);
+    }
+    var ok = safeStorageSet(goalKey, Array.from(goals.entries()));
+    $('#goalRemove').hidden = remove;
+    $('#goalStatus').textContent = goalMessage(d) + (ok ? '' : ' 저장이 제한되어 이번 화면에만 반영됩니다.');
+    render();
+  }
+  function personalView(view) {
+    var off = state.view === view;
+    resetAll();
+    state.view = off ? 'all' : view;
+    render();
+    $('#deals').scrollIntoView();
+  }
+
+
+  var archive = {};
+  var closingTimer;
+  // Category illustrations are intentionally generic, not seller photos.
+  function artwork(d) {
+    var shapes = [
+      [/헤드폰|이어폰/, 'M10 34V26a22 22 0 0 1 44 0v8M14 29h7v24h-7q-7 0-7-8v-8q0-8 7-8ZM50 29h-7v24h7q7 0 7-8v-8q0-8-7-8Z'],
+      [/노트북|키보드/, 'M10 42V12h44v30ZM4 44h56l-5 7H9ZM22 23h20M22 30h12'],
+      [/세럼|워시|세제|청결제|클렌저|유연제/, 'M20 24q0-6 8-6h8q8 0 8 6v32H20ZM28 18v-7h8v7M32 11V5h13M20 29h24v17H20ZM29 37h6'],
+      [/콜라|라떼|생수|에이드|토레타|주스|닥터페퍼|워터/, 'M26 5h12v8H26ZM27 13v5l-8 10v25q0 5 5 5h16q5 0 5-5V28l-8-10v-5M19 31h26v17H19ZM28 41l8-4'],
+      [/우유|두유/, 'M13 23l9-12h23l6 12v32H13ZM22 11V6h23v5M13 23h38M37 55V23l8-12M20 34h10M20 41h6'],
+      [/장갑|점퍼|패딩|셔츠/, 'M22 9l10 7 10-7 16 11-8 12-7-4v27H21V28l-7 4-8-12ZM32 16v39'],
+      [/화장지/, 'M7 21a20 12 0 1 0 40 0a20 12 0 1 0-40 0M21 21a6 3 0 1 0 12 0a6 3 0 1 0-12 0M7 21v22q0 14 27 12V32M47 21v11l10 14-23 7'],
+      [/만두|라면|떡|쌀/, 'M6 30h52Q54 51 32 51T6 30ZM21 55h22M19 23q5-5 0-9M30 23q6-7 0-15M41 23q5-5 0-9'],
+      [/시계/, 'M22 17l2-12h16l2 12M22 47l2 12h16l2-12M14 32a18 18 0 1 0 36 0a18 18 0 1 0-36 0M32 21v12l8 4'],
+      [/./, 'M7 18l25-12 25 12v28L32 58 7 46ZM7 18l25 12 25-12M32 30v28M20 12l25 12v10']
+    ];
+    var path = shapes.find(function (entry) { return entry[0].test(d.name); });
+    var photo = /^assets\/products\/[\w-]+\.(webp|png|jpe?g)$/i.test(d.image || '') ?
+      '<img src="' + esc(d.image) + '" loading="lazy" alt="">' : '';
+    return '<span class="product-art" aria-hidden="true"><svg viewBox="0 0 64 64" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="' +
+      (path ? path[1] : '') + '"/></svg>' + photo + '</span>';
+  }
+
+
+  function shipping(d) {
+    return Number.isFinite(d.shippingFee) && d.shippingFee >= 0 ? d.shippingFee : null;
+  }
+  function payable(d) { return Number(d.price) + (shipping(d) || 0); }
+  function comparable(d) { return d.originalPrice > d.price || (d.priceHistory || {}).avgPrice > d.price; }
+  function condition(d) {
+    var note = d.priceNote || '';
+    if (!note && /와우/.test(d.summary)) note = /쿠폰/.test(d.summary) ? '와우 쿠폰 조건 확인' : '와우회원 기준';
+    if (!note && /쿠폰/.test(d.summary)) note = '쿠폰 조건 확인';
+    if (shipping(d) > 0) return '상품 ' + won(d.price) + ' + 배송 ' + won(shipping(d)) + (note ? ' · ' + note : '');
+    return note || (shipping(d) === 0 ? '무료배송' : '');
+  }
+  function usualDrop(d) {
+    var avg = Number((d.priceHistory || {}).avgPrice);
+    return avg > d.price && (avg !== d.originalPrice || /평균가/.test(d.priceHistory.note || '')) ? Math.round(100 * (1 - d.price / avg)) : 0;
+  }
+  function dealLabel(d) {
+    if (shipping(d)) return '배송비 포함';
+    var drop = usualDrop(d);
+    if (drop) return '평소보다 ' + drop + '% ↓';
+    return d.discountRate > 0 && d.originalPrice > d.price ? '비교가 대비 ' + d.discountRate + '% ↓' : '비교 자료 부족';
+  }
+  function showHistory(d) {
+    var item = archive[d.id];
+    var updated = state.data.meta.updatedAt;
+    var points = item && Array.isArray(item[2]) && item[0] === d.url && item[1] === d.spec ? item[2].filter(function (p) {
+      var age = Date.parse(updated) - Date.parse(p[0]);
+      return age > 0 && age <= 90 * 86400000 && Number.isFinite(p[1]) && p[1] > 0;
+    }) : [];
+    points.push([updated, d.price]);
+    var heading = '<section class="records"><h4>가격레이더 게시가 기록</h4>';
+    if (points.length < 2) return heading + '<p>비교할 이전 게시 기록이 없습니다.</p></section>';
+    var values = points.map(function (p) { return p[1]; });
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    var first = Date.parse(points[0][0]), span = Date.parse(updated) - first;
+    var line = points.map(function (p) {
+      return (6 + 288 * (Date.parse(p[0]) - first) / span) + ',' + (max === min ? 28 : 49 - 42 * (p[1] - min) / (max - min));
+    });
+    return heading + '<p>' + formatUpdated(points[0][0]).slice(5) + ' – ' + formatUpdated(updated).slice(5) +
+      ' · ' + (max === min ? '변동 없음' : '최저 ' + won(min) + ' / 최고 ' + won(max)) + '</p>' +
+      '<svg viewBox="0 0 300 56" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" points="' + line.join(' ') + '"/>' +
+      line.map(function (xy) { return '<circle fill="currentColor" cx="' + xy.split(',')[0] + '" cy="' + xy.split(',')[1] + '" r="3"/>'; }).join('') +
+      '</svg><details><summary>기록 ' + points.length + '건 보기 · 배송비 제외</summary>' +
+      points.slice().reverse().map(function (p) { return '<p>' + formatUpdated(p[0]) + '　' + won(p[1]) + '</p>'; }).join('') + '</details></section>';
+  }
+  function reportLink(d) {
+    var body = '상품명 ' + d.name + '\n표시가 ' + won(d.price) + '\n판매처 ' + d.url + '\n확인한 가격 또는 품절 여부 \n\n공개 게시물입니다. 개인정보를 적지 마세요.';
+    return '<a class="report" target="_blank" rel="noopener noreferrer" href="https://github.com/ondj2022-cell/price-radar/issues/new?title=' +
+      encodeURIComponent('[가격 신고] ' + d.name) + '&amp;body=' + encodeURIComponent(body) + '">가격·품절 신고 ↗</a> <small>GitHub 공개 글 · 로그인 필요 · 개인정보 입력 금지</small>';
+  }
+  function freshness() {
+    var stamp = state.data.meta.updatedAt;
+    var mins = Math.floor((Date.now() - Date.parse(stamp)) / 60000);
+    var el = $('#heroEyebrowText');
+    el.textContent = formatUpdated(stamp) + ' KST · ' + (mins < 0 ? '기준 시각 확인 필요' : mins < 60 ? mins + '분 전 갱신' : mins < 180 ? Math.floor(mins/60) + '시간 전 갱신' : '가격 재확인 필요');
+    el.parentElement.classList.toggle('stale', mins >= 180 || mins < 0);
+  }
+  function applyQuickFilters(d, st) {
+    return (!$('#under10').checked || payable(d) <= 10000) &&
+      (!$('#freeOnly').checked || shipping(d) === 0) &&
+      (!$('#lowOnly').checked || isAllTimeLow(d)) &&
+      (!$('#todayOnly').checked || st.key === 'today');
+  }
+
+
   function getStatus(d) {
     var now = new Date();
     if (d.stock === 'soldout') return { key: 'soldout', label: '품절', tone: 'muted', ended: true, endedAt: Infinity };
@@ -87,17 +241,17 @@
       var t = dl.getTime();
       if (!isNaN(t)) {
         if (t < now.getTime()) return { key: 'ended', label: '종료됨', tone: 'muted', ended: true, endedAt: t };
-        if (sameDay(dl, now)) return { key: 'today', label: '오늘 마감', tone: 'urgent', ended: false, endedAt: t };
+        if (formatUpdated(dl).slice(0,10) === formatUpdated(now).slice(0,10)) return { key: 'today', label: '오늘 ' + formatUpdated(dl).slice(-5) + ' 마감', tone: 'urgent', ended: false, endedAt: t };
         var days = Math.ceil((t - now.getTime()) / 86400000);
         if (days <= 3) return { key: 'soon', label: 'D-' + days + ' 마감임박', tone: 'warn', ended: false, endedAt: t };
         return { key: 'open', label: 'D-' + days + ' 마감', tone: 'normal', ended: false, endedAt: t };
       }
     }
     if (d.stock === 'low' || d.stock === 'limited') return { key: 'stock', label: '재고 임박', tone: 'warn', ended: false, endedAt: Infinity };
-    return { key: 'always', label: '상시 진행', tone: 'normal', ended: false, endedAt: Infinity };
+    return { key: 'always', label: '마감 미정', tone: 'normal', ended: false, endedAt: Infinity };
   }
 
-  /* 역대 최저가: tags뿐 아니라 isAllTimeLow/allTimeLow 필드로도 표시할 수 있다.
+  /* 기록 최저가: tags뿐 아니라 isAllTimeLow/allTimeLow 필드로도 표시할 수 있다.
      근거 필드가 없으면 배지를 만들지 않는다(거짓 배지 금지). */
   function isAllTimeLow(d) {
     var ph = d.priceHistory || {};
@@ -105,7 +259,14 @@
       d.isAllTimeLow === true || d.allTimeLow === true || ph.isAllTimeLow === true;
   }
 
+  function lowLabel(d) {
+    var ph = d.priceHistory || {};
+    var period = /([0-9]+)일(?: 내)?(?: 와우)? 최저가/.exec((d.summary || '') + ' ' + (ph.note || ''));
+    return period ? period[1] + '일 최저가' : '기록 최저가';
+  }
+
   function primaryTag(d) {
+    if (!comparable(d)) return null;
     if (isAllTimeLow(d)) return 'allTimeLow';
     for (var i = 0; i < TAG_ORDER.length; i++) {
       if (d.tags && d.tags.indexOf(TAG_ORDER[i]) !== -1) return TAG_ORDER[i];
@@ -169,7 +330,7 @@
       }
     } else if (orig || avg) {
       var v = orig || avg;
-      var lbl = (orig && avg) ? '평균·정가' : (avg ? '평소가' : '정가');
+      var lbl = (orig && avg) ? '비교가' : (avg ? '평소가' : '정가');
       bases.push({ key: 'base', label: lbl, value: v });
     }
     if (!bases.length) return null;
@@ -183,6 +344,7 @@
   }
 
   function priceChartHTML(d, variant) {
+    if (!comparable(d) || shipping(d)) return '';
     var c = priceCompare(d);
     if (!c) return '';
     var isModal = variant === 'modal';
@@ -222,10 +384,7 @@
       return '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(client) + '" data-ad-slot="' + esc(slotId) +
         '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
     }
-    return '<div class="ad-ph"><b>광고 영역</b><span>' +
-      (client ? '이 슬롯의 ID(ADSENSE_SLOTS.' + key + ')를 config.js에 입력하면 광고가 표시됩니다.' :
-        'config.js에 ADSENSE_CLIENT_ID와 광고 슬롯 ID를 입력하면 이 자리에 실제 광고가 표시됩니다.') +
-      '</span></div>';
+    return '';
   }
 
   function fillAdSlot(el) {
@@ -233,6 +392,7 @@
     var key = el.getAttribute('data-ad-slot');
     var slots = CFG.ADSENSE_SLOTS || {};
     var live = !!(CFG.ADSENSE_CLIENT_ID && slots[key]);
+    el.hidden = !live;
     el.innerHTML = adSlotHTML(key, el.className);
     if (live) {
       PR.ensureAdsense();
@@ -256,7 +416,7 @@
   function renderChips() {
     var catWrap = $('#categoryChips');
     var platWrap = $('#platformChips');
-    if (!catWrap || !platWrap) return;
+    if (!catWrap || !platWrap || !state.data) return;
 
     var countAll = state.deals.length;
     var catCounts = {};
@@ -264,7 +424,7 @@
 
     var catHtml = '';
     catHtml += '<button type="button" class="chip chip--bookmark' + (state.view === 'bookmarks' ? ' is-active' : '') + '" data-view="bookmarks" role="tab" aria-selected="' + (state.view === 'bookmarks') + '">' +
-      '<span class="heart-ico" aria-hidden="true">♥</span> 찜한 딜 <span class="chip-count">' + state.bookmarks.size + '</span></button>';
+      '<span class="heart-ico" aria-hidden="true">♥</span> 찜한 딜 <span class="chip-count">' + state.deals.filter(function (item) { return state.bookmarks.has(item.id); }).length + '</span></button>';
 
     state.data.categories.forEach(function (c) {
       var active = state.view === 'all' && state.cat === c.id;
@@ -286,12 +446,13 @@
 
   /* ---------- 렌더: 카드 ---------- */
   function tagsBadges(d, exclude) {
+    if (!comparable(d)) return '';
     var html = (d.tags || []).filter(function (t) { return t !== exclude && TAG_META[t]; })
-      .map(function (t) { return '<span class="badge ' + TAG_META[t].badge + '">' + esc(TAG_META[t].label) + '</span>'; })
+      .map(function (t) { return '<span class="badge ' + TAG_META[t].badge + '">' + esc(t === 'allTimeLow' ? lowLabel(d) : TAG_META[t].label) + '</span>'; })
       .join('');
-    // 필드로만 역대 최저가가 표시된 딜도 배지가 보이게 한다 (리본과 중복되는 카드 상단에서는 exclude로 걸러짐)
+    // 필드로만 기록 최저가가 표시된 딜도 배지가 보이게 한다 (리본과 중복되는 카드 상단에서는 exclude로 걸러짐)
     if (exclude !== 'allTimeLow' && isAllTimeLow(d) && (d.tags || []).indexOf('allTimeLow') === -1) {
-      html = '<span class="badge badge-tag--allTimeLow">역대 최저가</span>' + html;
+      html = '<span class="badge badge-tag--allTimeLow">' + esc(lowLabel(d)) + '</span>' + html;
     }
     return html;
   }
@@ -312,7 +473,7 @@
      - vsAvgPct / usualDiscountRate: "평소보다 -XX%"
        (없으면 평소가 avgPrice가 정가와 실제로 다를 때만 계산 — 정가와 같으면 할인율과 중복이라 표시하지 않음)
      - purchaseCount: "오늘 N건 구매"
-     역대 최저가는 카드 리본·태그 배지로 이미 표시되므로 여기서 중복하지 않는다. */
+     기록 최저가는 카드 리본·태그 배지로 이미 표시되므로 여기서 중복하지 않는다. */
   function priceBadgeSpans(d) {
     var ph = d.priceHistory || {};
     var out = '';
@@ -330,7 +491,7 @@
         vsAvg = Math.round((1 - price / avg) * 100);
       }
     }
-    if (vsAvg > 0 && vsAvg < 100) {
+    if (vsAvg > 0 && vsAvg < 100 && !usualDrop(d)) {
       out += '<span class="badge badge-price--vsavg">평소보다 -' + Math.round(vsAvg) + '%</span>';
     }
     var cnt = purchaseCountOf(d);
@@ -353,31 +514,19 @@
     var isBm = state.bookmarks.has(d.id);
     var save = saveAmount(d);
     var url = resolveUrl(d);
-    var ph = d.priceHistory || {};
-    var pct = Number(ph.changePct) || 0;
-    var dir = ph.direction || 'flat';
-
     var minis = '';
-    if (pct > 0 && dir === 'up') minis += '<span class="mini mini--up" title="' + esc(ph.note || '') + '">▲ ' + pct + '% 높음</span>';
-    if (pct > 0 && dir !== 'up') minis += '<span class="mini mini--down" title="' + esc(ph.note || '') + '">▼ ' + pct + '% 하락</span>';
+    if (goals.has(d.id)) minis += '<span class="mini mini--down">' + (reached(d) ? '목표가 도달' : '목표 ' + won(goals.get(d.id))) + '</span>';
+    var checked = /\d{4}-\d{2}-\d{2}/.exec((d.priceHistory || {}).note || '');
+    if (checked) minis += '<span class="mini">' + checked[0].slice(5).replace('-', '/') + ' 확인</span>';
     if (d.unitPrice) minis += '<span class="mini">' + esc(d.unitPrice) + '</span>';
     minis += '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>';
 
-    var priceRow = '';
-    if (d.originalPrice) {
-      priceRow += '<span class="discount">' + d.discountRate + '%</span>';
-    }
-    priceRow += '<span class="price">' + won(d.price) + '</span>';
-    if (d.priceNote) priceRow += '<span class="price-note">' + esc(d.priceNote) + '</span>';
+    var priceRow = '<span class="basis">' + dealLabel(d) + '</span>';
+    priceRow += '<span class="price">' + won(payable(d)) + '</span>';
+    if (condition(d)) priceRow += '<span class="price-note">' + esc(condition(d)) + '</span>';
 
     var metaRow = '';
-    if (d.originalPrice) {
-      metaRow += '<s>' + won(d.originalPrice) + '</s>';
-      if (save > 0) metaRow += '<span class="save">' + won(save) + ' 절약</span>';
-    } else {
-      metaRow += '<span class="price-note">정가 정보 없음 · 판매처 최종가 확인</span>';
-    }
-
+    if (save > 0 && !shipping(d)) metaRow = '비교가 <s>' + won(d.originalPrice) + '</s> · 상품가 ' + won(save) + ' 절약';
     return '' +
       '<article class="deal-card' + (isBm ? ' is-bookmarked' : '') + (st.ended ? ' is-ended' : '') + '" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 상세 보기">' +
         '<div class="card-top">' +
@@ -387,8 +536,8 @@
         '</div>' +
         '<button type="button" class="bookmark-btn js-bookmark' + (isBm ? ' is-on' : '') + '" data-id="' + esc(d.id) + '" aria-pressed="' + isBm + '" aria-label="' + (isBm ? '찜 해제' : '찜하기') + '" title="' + (isBm ? '찜 해제' : '찜하기') + '">' + I.heartLine + I.heartFill + '</button>' +
         '<div class="card-thumb" data-cat="' + esc(d.category) + '">' +
-          '<span class="thumb-emoji" aria-hidden="true">' + esc(d.emoji || '🛍️') + '</span>' +
-          (tm ? '<span class="' + tm.ribbonCls + '">' + esc(tm.ribbon) + '</span>' : '') +
+          artwork(d) +
+          (tm ? '<span class="' + tm.ribbonCls + '">' + esc(ptag === 'allTimeLow' ? lowLabel(d) : tm.ribbon) + '</span>' : '') +
         '</div>' +
         '<h3 class="card-title">' + esc(d.name) + '</h3>' +
         '<p class="card-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + '</p>' +
@@ -408,24 +557,25 @@
   function renderPicks() {
     var wrap = $('#topPicks');
     if (!wrap) return;
-    var picks = state.deals.filter(function (d) { return (d.tags || []).indexOf('todayPick') !== -1; })
+    var picks = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && (d.tags || []).indexOf('todayPick') !== -1; })
       .sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    wrap.closest('section').hidden = !picks.length;
     wrap.innerHTML = picks.map(function (d, i) {
       var plat = state.platById[d.platform] || { label: d.platform };
       var st = getStatus(d);
       return '<article class="pick" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 오늘의 픽 상세 보기">' +
         '<span class="pick-rank">#' + (i + 1) + ' 오늘의 픽</span>' +
         '<div class="pick-top">' +
-          '<span class="pick-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + esc(d.emoji || '🛍️') + '</span>' +
+          '<span class="pick-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
           '<div><span class="badge badge-platform" style="--plat: var(--' + esc(d.platform) + ')">' + esc(plat.label) + '</span>' +
-          (d.originalPrice ? ' <span class="pick-disc">' + d.discountRate + '% ↓</span>' : '') +
+          (d.originalPrice ? ' <span class="pick-disc">' + dealLabel(d) + '</span>' : '') +
           '<div class="pick-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + '</div></div>' +
         '</div>' +
         '<h3 class="pick-name">' + esc(d.name) + '</h3>' +
         '<div class="pick-price-row">' +
-          '<span class="pick-price">' + won(d.price) + '</span>' +
+          '<span class="pick-price">' + won(payable(d)) + '</span>' +
           (d.originalPrice ? '<span class="pick-orig">' + won(d.originalPrice) + '</span>' : '') +
-          (d.priceNote ? '<span class="price-note">' + esc(d.priceNote) + '</span>' : '') +
+          (condition(d) ? '<span class="price-note">' + esc(condition(d)) + '</span>' : '') +
         '</div>' +
         priceBadgesHTML(d) +
         priceChartHTML(d, 'mini') +
@@ -440,13 +590,13 @@
 
   /* ---------- 렌더: 오늘 많이 구매한 딜 ----------
      purchaseCount/popularity 데이터가 있으면 그 순서, 없으면 할인율 큰 순 +
-     역대 최저가 가산으로 자동 선별한다. 데이터가 없을 때는 섹션 설명에
+     기록 최저가 가산으로 자동 선별한다. 데이터가 없을 때는 섹션 설명에
      선별 기준을 그대로 밝혀 구매 건수처럼 보이지 않게 한다. */
   function renderPopular() {
     var wrap = $('#popularList');
     var section = $('#popularSection');
     if (!wrap || !section) return;
-    var alive = state.deals.filter(function (d) { return !getStatus(d).ended; });
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d); });
     var hasCount = alive.some(function (d) { return purchaseCountOf(d) > 0; });
     var hasPop = alive.some(function (d) { return popularityOf(d) > 0; });
     var list;
@@ -457,7 +607,7 @@
           ((b.discountRate || 0) - (a.discountRate || 0));
       }).slice(0, 5);
     } else {
-      list = alive.filter(function (d) { return (d.tags || []).indexOf('todayPick') === -1; })
+      list = alive.filter(function (d) { return !getStatus(d).ended && comparable(d) && (d.tags || []).indexOf('todayPick') === -1; })
         .sort(function (a, b) {
           var sa = (a.discountRate || 0) + (isAllTimeLow(a) ? 15 : 0);
           var sb = (b.discountRate || 0) + (isAllTimeLow(b) ? 15 : 0);
@@ -467,13 +617,14 @@
     if (!list.length) { section.hidden = true; return; }
     section.hidden = false;
 
+    $('#popularTitle').textContent = hasCount ? '오늘 많이 구매한 딜' : hasPop ? '인기 추천 상품' : '눈여겨볼 특가';
     var desc = $('#popularDesc');
     if (desc) {
       desc.textContent = hasCount
         ? '오늘 구매 건수가 많은 순서예요. 카드를 누르면 구매 팁과 주의사항이 열립니다.'
         : hasPop
           ? '인기도가 높은 순서예요. 카드를 누르면 구매 팁과 주의사항이 열립니다.'
-          : '구매 건수 데이터가 아직 없어, 할인율이 크고 역대 최저가에 가까운 딜부터 골랐어요. 카드를 누르면 구매 팁과 주의사항이 열립니다.';
+          : '할인율과 최저가 기록을 참고해 골랐어요.';
     }
 
     wrap.innerHTML = list.map(function (d, i) {
@@ -481,20 +632,21 @@
       var st = getStatus(d);
       return '<li><article class="popular-item" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 상세 보기">' +
         '<span class="popular-rank" aria-hidden="true">' + (i + 1) + '</span>' +
-        '<span class="popular-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + esc(d.emoji || '🛍️') + '</span>' +
+        '<span class="popular-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
         '<div class="popular-main">' +
           '<h3 class="popular-name">' + esc(d.name) + '</h3>' +
           '<p class="popular-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + ' · ' + esc(plat.label) + '</p>' +
           '<div class="popular-badges">' +
-            (isAllTimeLow(d) ? '<span class="badge badge-tag--allTimeLow">역대 최저가</span>' : '') +
+            (isAllTimeLow(d) ? '<span class="badge badge-tag--allTimeLow">' + esc(lowLabel(d)) + '</span>' : '') +
             priceBadgeSpans(d) +
             '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="popular-price">' +
-          (d.originalPrice ? '<span class="popular-disc">' + d.discountRate + '% ↓</span>' : '') +
-          '<span class="popular-now">' + won(d.price) + '</span>' +
-          (d.originalPrice ? '<s class="popular-orig">' + won(d.originalPrice) + '</s>' : '') +
+
+          (d.originalPrice ? '<span class="popular-disc">' + dealLabel(d) + '</span>' : '') +
+          '<span class="popular-now">' + won(payable(d)) + '</span>' +
+          (!shipping(d) && d.originalPrice ? '<s class="popular-orig">' + won(d.originalPrice) + '</s>' : '') +
         '</div>' +
       '</article></li>';
     }).join('');
@@ -504,21 +656,20 @@
   function renderStats() {
     var wrap = $('#heroStats');
     if (!wrap) return;
-    var deals = state.deals;
+    var deals = state.deals.filter(function(d){ return !getStatus(d).ended; });
     var lowCount = deals.filter(function (d) { return isAllTimeLow(d); }).length;
     var maxDisc = deals.reduce(function (m, d) { return Math.max(m, Number(d.discountRate) || 0); }, 0);
     var maxDiscDeal = deals.slice().sort(function (a, b) { return (b.discountRate || 0) - (a.discountRate || 0); })[0];
     var maxSave = deals.reduce(function (m, d) { return Math.max(m, saveAmount(d)); }, 0);
-    var maxSaveDeal = deals.slice().sort(function (a, b) { return saveAmount(b) - saveAmount(a); })[0];
     var platCount = {};
     deals.forEach(function (d) { platCount[d.platform] = 1; });
     var platN = Object.keys(platCount).length;
 
     var items = [
-      { label: '📡 오늘 포착한 딜', value: deals.length, unit: '개', sub: platN + '개 플랫폼 · ' + deals.length + '개 상품' },
-      { label: '🔥 역대 최저가', value: lowCount, unit: '개', sub: '가격 추적 기준 최저가 갱신' },
-      { label: '💸 최고 할인율', value: maxDisc, unit: '%', sub: maxDiscDeal ? (maxDiscDeal.name.length > 20 ? maxDiscDeal.name.slice(0, 20) + '…' : maxDiscDeal.name) : '' },
-      { label: '🪙 최대 절약액', value: maxSave.toLocaleString('ko-KR'), unit: '원', sub: '한 상품에서 아낄 수 있는 최대 금액' }
+      { label: '📡 진행 중인 딜', value: deals.length, unit: '개', sub: platN + '개 플랫폼 · ' + deals.length + '개 상품' },
+      { label: '🔥 기록 최저가', value: lowCount, unit: '개', sub: '상품별 추적 기간 기준' },
+      { label: '💸 비교가 기준 최대 할인', value: maxDisc, unit: '%', sub: maxDiscDeal ? (maxDiscDeal.name.length > 20 ? maxDiscDeal.name.slice(0, 20) + '…' : maxDiscDeal.name) : '' },
+      { label: '🪙 상품가 최대 차액', value: maxSave.toLocaleString('ko-KR'), unit: '원', sub: '배송비 제외 · 비교가 기준' }
     ];
     wrap.innerHTML = items.map(function (it) {
       return '<div class="stat"><div class="stat-label">' + esc(it.label) + '</div>' +
@@ -531,8 +682,8 @@
   function haystack(d) {
     var cat = state.catById[d.category] || {};
     var plat = state.platById[d.platform] || {};
-    var tagWords = (d.tags || []).map(function (t) { return TAG_META[t] ? TAG_META[t].label : t; }).join(' ');
-    return [d.name, d.spec, d.brand, cat.label, plat.label, plat.short || '', d.summary, d.unitPrice || '', tagWords].join(' ').toLowerCase();
+    var tagWords = (comparable(d) ? d.tags || [] : []).map(function (t) { return TAG_META[t] ? TAG_META[t].label : t; }).join(' ');
+    return [d.name, d.spec, d.brand, cat.label, plat.label, plat.short || '', d.summary, condition(d), d.unitPrice || '', tagWords, isAllTimeLow(d) ? lowLabel(d) + ' 역대 최저가' : ''].join(' ').toLowerCase();
   }
 
   function visibleDeals() {
@@ -543,9 +694,12 @@
 
     list = list.filter(function (x) {
       var d = x.d;
+      if (state.view === 'recent' && recent.indexOf(d.id) < 0) return false;
+      if (state.view === 'goals' && !goals.has(d.id)) return false;
       if (state.view === 'bookmarks' && !state.bookmarks.has(d.id)) return false;
       if (state.view === 'all' && state.cat !== 'all' && d.category !== state.cat) return false;
       if (state.plat !== 'all' && d.platform !== state.plat) return false;
+      if (!applyQuickFilters(d, x.st)) return false;
       if (state.hideEnded && x.st.ended) return false;
       if (qParts.length) {
         var hs = haystack(d);
@@ -557,15 +711,18 @@
     var sort = state.sort;
     list.sort(function (a, b) {
       var da = a.d, db = b.d;
+      if (sort === 'recommend' && state.view === 'recent') return recent.indexOf(da.id) - recent.indexOf(db.id);
+      if (sort === 'recommend' && state.view === 'goals' && reached(da) !== reached(db)) return reached(da) ? -1 : 1;
       if (sort === 'deadline') {
         if (a.st.ended !== b.st.ended) return a.st.ended ? 1 : -1;
         if (a.st.endedAt !== b.st.endedAt) return a.st.endedAt - b.st.endedAt;
         return (db.score || 0) - (da.score || 0);
       }
       if (a.st.ended !== b.st.ended) return a.st.ended ? 1 : -1;
-      if (sort === 'discount') return ((db.discountRate || 0) - (da.discountRate || 0)) || ((db.score || 0) - (da.score || 0));
-      if (sort === 'priceAsc') return (da.price - db.price) || ((db.score || 0) - (da.score || 0));
-      if (sort === 'priceDesc') return (db.price - da.price) || ((db.score || 0) - (da.score || 0));
+      if (sort === 'usual') return usualDrop(db) - usualDrop(da);
+      if (sort === 'discount') return ((shipping(db) ? 0 : db.discountRate || 0) - (shipping(da) ? 0 : da.discountRate || 0)) || ((db.score || 0) - (da.score || 0));
+      if (sort === 'priceAsc') return (payable(da) - payable(db)) || ((db.score || 0) - (da.score || 0));
+      if (sort === 'priceDesc') return (payable(db) - payable(da)) || ((db.score || 0) - (da.score || 0));
       // recommend
       return ((db.score || 0) - (da.score || 0)) || ((db.discountRate || 0) - (da.discountRate || 0));
     });
@@ -584,7 +741,13 @@
       if (empty) {
         empty.hidden = false;
         var h = $('#emptyTitle'), p = $('#emptyDesc');
-        if (state.view === 'bookmarks') {
+        if (state.view === 'recent' && !recent.filter(byId).length) {
+          h.textContent = '최근 본 상품이 없습니다';
+          p.textContent = '상품을 열면 이 탭에서 최근 12개까지 모아 볼 수 있습니다.';
+        } else if (state.view === 'goals' && !state.deals.some(function (d) {return goals.has(d.id);})) {
+          h.textContent = '목표가를 설정한 상품이 없습니다';
+          p.textContent = '상품 상세에서 희망 구매가를 저장하면 여기에 표시됩니다.';
+        } else if (state.view === 'bookmarks' && !state.deals.some(function(item) { return state.bookmarks.has(item.id); })) {
           if (h) h.textContent = '아직 찜한 딜이 없어요';
           if (p) p.textContent = '카드의 ♥ 버튼을 누르면 마음에 드는 딜을 이곳에 모아 볼 수 있습니다.';
         } else {
@@ -609,6 +772,8 @@
     var countEl = $('#resultsCount');
     if (countEl) {
       var bits = [];
+      if (state.view === 'goals') bits.push('목표가 설정 상품');
+      if (state.view === 'recent') bits.push('최근 본 상품');
       if (state.view === 'bookmarks') bits.push('찜한 딜');
       else if (state.cat !== 'all') bits.push((state.catById[state.cat] || {}).label || state.cat);
       if (state.plat !== 'all') bits.push((state.platById[state.plat] || {}).label || state.plat);
@@ -616,11 +781,12 @@
       countEl.innerHTML = '총 <b>' + list.length + '</b>개 딜' + (bits.length ? ' · ' + esc(bits.join(' · ')) : '');
     }
     var resetBtn = $('#resetFilters');
-    var dirty = state.cat !== 'all' || state.plat !== 'all' || state.q.trim() !== '' || state.view !== 'all' || state.sort !== 'recommend' || state.hideEnded;
+    var dirty = !!$('.quick input:checked') || state.cat !== 'all' || state.plat !== 'all' || state.q.trim() !== '' || state.view !== 'all' || state.sort !== 'recommend' || state.hideEnded;
     if (resetBtn) resetBtn.hidden = !dirty;
   }
 
   function render() {
+    personalCounts();
     renderChips();
     renderGrid();
   }
@@ -677,17 +843,17 @@
     var d = byId(id);
     if (!d) return;
     var url = location.origin + location.pathname + '?deal=' + encodeURIComponent(id);
-    var text = d.name + ' — ' + won(d.price) + (d.discountRate ? ' (' + d.discountRate + '% 할인)' : '');
+    var text = d.name + ' · ' + won(payable(d)) + (condition(d) ? ' (' + condition(d) + ')' : '');
     if (navigator.share) {
       navigator.share({ title: d.name + ' | ' + (CFG.SITE_NAME || '가격레이더'), text: text, url: url })
         .then(function () { track('share', { method: 'native', item_id: id }); })
         .catch(function (err) {
           if (err && err.name === 'AbortError') return;
-          PR.copyText(url).then(function () { PR.toast('링크가 복사되었습니다'); });
+          PR.copyText(url).then(function (ok) { PR.toast(ok === false ? '복사하지 못했습니다. 상세 주소를 복사해 주세요.' : '링크가 복사되었습니다'); });
         });
       return;
     }
-    PR.copyText(url).then(function () { PR.toast('링크가 복사되었습니다'); });
+    PR.copyText(url).then(function (ok) { PR.toast(ok === false ? '복사하지 못했습니다. 상세 주소를 복사해 주세요.' : '링크가 복사되었습니다'); });
     track('share', { method: 'copy', item_id: id });
   }
 
@@ -696,19 +862,14 @@
     var cat = state.catById[d.category] || { label: d.category };
     var plat = state.platById[d.platform] || { label: d.platform };
     var st = getStatus(d);
-    var ptag = primaryTag(d);
     var isBm = state.bookmarks.has(d.id);
     var save = saveAmount(d);
     var url = resolveUrl(d);
     var ph = d.priceHistory || {};
-    var pct = Number(ph.changePct) || 0;
-    var dir = ph.direction || 'flat';
-    var avg = ph.avgPrice || d.originalPrice || null;
-    var low = ph.lowPrice || d.price;
+    var avg = comparable(d) && (ph.avgPrice !== d.originalPrice || /평균가/.test(ph.note || '')) ? ph.avgPrice : null;
+    var low = ph.lowPrice && (ph.lowPrice < d.price || isAllTimeLow(d)) ? ph.lowPrice : null;
 
     var trend = '';
-    if (pct > 0 && dir === 'up') trend += '<span class="mini mini--up">▲ ' + pct + '% 높음</span>';
-    if (pct > 0 && dir !== 'up') trend += '<span class="mini mini--down">▼ ' + pct + '% 하락</span>';
     trend += priceBadgeSpans(d);
     trend += '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>';
 
@@ -724,8 +885,8 @@
 
     var stats = '';
     if (avg) stats += '<div class="pp-stat"><span>평소가·시세</span><b>' + won(avg) + '</b></div>';
-    stats += '<div class="pp-stat"><span>역대 최저가</span><b>' + won(low) + '</b></div>';
-    stats += '<div class="pp-stat"><span>현재가</span><b>' + won(d.price) + '</b></div>';
+    if (low) stats += '<div class="pp-stat"><span>기록 최저가</span><b>' + won(low) + '</b></div>';
+    stats += '<div class="pp-stat"><span>상품가</span><b>' + won(d.price) + '</b></div>';
 
     return '' +
       '<div class="modal-handle" aria-hidden="true"></div>' +
@@ -744,15 +905,15 @@
       '<div class="modal-body" id="modalBody">' +
         '<div class="price-panel">' +
           '<div class="pp-main">' +
-            (d.originalPrice ? '<span class="pp-discount">' + d.discountRate + '%</span>' : '') +
-            '<span class="pp-price">' + won(d.price) + '</span>' +
-            (d.originalPrice ? '<s class="pp-orig">' + won(d.originalPrice) + '</s>' : '') +
-            (save > 0 ? '<span class="pp-save">' + won(save) + ' 절약</span>' : '') +
-            (d.priceNote ? '<span class="price-note">' + esc(d.priceNote) + '</span>' : '') +
+            '<span class="basis">' + dealLabel(d) + '</span>' +
+            '<span class="pp-price">' + won(payable(d)) + '</span>' +
+            (save > 0 && !shipping(d) ? '<s class="pp-orig">' + won(d.originalPrice) + '</s>' : '') +
+            (save > 0 && !shipping(d) ? '<span class="pp-save">' + won(save) + ' 절약</span>' : '') +
+            (condition(d) ? '<span class="price-note">' + esc(condition(d)) + '</span>' : '') +
           '</div>' +
           (d.unitPrice ? '<div class="unit-price">단위가격 · ' + esc(d.unitPrice) + '</div>' : '') +
           '<div class="pp-stats">' + stats + '</div>' +
-          priceChartHTML(d, 'modal') +
+          priceChartHTML(d, 'modal') + showHistory(d) + goalForm(d) +
           '<div class="pp-trend">' + trend + '<span>' + esc(ph.note || '') + '</span></div>' +
         '</div>' +
         '<div class="modal-section"><h4>🧭 왜 이 딜인가요</h4><p class="modal-summary">' + esc(d.summary) + '</p></div>' +
@@ -764,7 +925,7 @@
         '</ul></div>' +
         '<div class="modal-section"><h4>📊 유사 가격 비교 메모</h4><div class="compare-box">' + esc(d.compare || '') + '</div></div>' +
         '<div class="modal-section ad-slot" data-ad-slot="DETAIL" aria-label="광고"></div>' +
-        '<p class="modal-meta">기준 시각: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' 업데이트 · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
+        reportLink(d) + '<p class="modal-meta">기준 시각: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' 업데이트 · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
       '</div>' +
       '<div class="modal-foot">' +
         '<div class="mf-actions">' +
@@ -787,6 +948,8 @@
   function openModal(id, opts) {
     var d = byId(id);
     if (!d || !modalEl) return;
+    remember(d);
+    clearTimeout(closingTimer);
     state.modalId = id;
     state.lastFocused = document.activeElement;
     modalEl.innerHTML = modalHTML(d);
@@ -809,7 +972,7 @@
   }
 
   function closeModal() {
-    if (!modalEl || backdrop.hidden) return;
+    if (!modalEl || backdrop.hidden || !state.modalId) return;
     backdrop.classList.remove('is-open');
     document.body.classList.remove('modal-open');
     var id = state.modalId;
@@ -819,7 +982,11 @@
       u.searchParams.delete('deal');
       history.replaceState(null, '', u.toString());
     } catch (e) { /* noop */ }
-    setTimeout(function () { backdrop.hidden = true; modalEl.innerHTML = ''; }, 220);
+    closingTimer = setTimeout(function () { backdrop.hidden = true; modalEl.innerHTML = ''; }, 220);
+    if (state.view === 'recent') renderGrid();
+    if (state.lastFocused && !state.lastFocused.isConnected) {
+      state.lastFocused = $all('.deal-card').find(function (card) {return card.getAttribute('data-id') === id;}) || $('#searchInput');
+    }
     if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
       try { state.lastFocused.focus({ preventScroll: true }); } catch (e2) { /* noop */ }
     }
@@ -845,6 +1012,20 @@
   }
 
   function bindEvents() {
+    $('#myGoals').addEventListener('click', function () { personalView('goals'); });
+    $('#myRecent').addEventListener('click', function () { personalView('recent'); });
+    $('.quick').addEventListener('change', render);
+    $('#quickSearch').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var query = $('#quickQuery').value.trim();
+      resetAll();
+      state.q = $('#quickQuery').value = $('#searchInput').value = query;
+      $('#searchClear').hidden = !query;
+      render();
+      $('#deals').scrollIntoView();
+      $('#searchInput').focus({preventScroll:true});
+    });
+
     var grid = $('#dealGrid');
     if (grid) {
       grid.addEventListener('click', onGridClick);
@@ -919,17 +1100,17 @@
       input.addEventListener('input', function () {
         clearTimeout(timer);
         timer = setTimeout(function () {
-          state.q = input.value;
+          state.q = $('#quickQuery').value = input.value;
           if (clearBtn) clearBtn.hidden = !input.value;
           render();
         }, 110);
       });
-      input.addEventListener('search', function () { state.q = input.value; render(); });
+      input.addEventListener('search', function () { state.q = $('#quickQuery').value = input.value; render(); });
     }
     if (clearBtn) {
       clearBtn.addEventListener('click', function () {
         if (input) { input.value = ''; input.focus(); }
-        state.q = '';
+        state.q = $('#quickQuery').value = '';
         clearBtn.hidden = true;
         render();
       });
@@ -964,7 +1145,11 @@
       backdrop.addEventListener('click', function (e) {
         if (e.target === backdrop) closeModal();
       });
+      modalEl.addEventListener('submit', function (e) {
+        if (e.target.id === 'goalForm') { e.preventDefault(); changeGoal(false); }
+      });
       modalEl.addEventListener('click', function (e) {
+        if (e.target.closest('#goalRemove')) { changeGoal(true); return; }
         if (e.target.closest('#modalClose')) { closeModal(); return; }
         var go = e.target.closest('.js-go');
         if (go) { var gd = byId(go.getAttribute('data-id')); track('select_item', { item_id: go.getAttribute('data-id'), item_name: gd ? gd.name : '' }); return; }
@@ -977,7 +1162,7 @@
         if (backdrop.hidden) return;
         if (e.key === 'Escape') { closeModal(); return; }
         if (e.key === 'Tab') {
-          var focusables = $all('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])', modalEl)
+          var focusables = $all('a[href], button:not([disabled]), input, select, textarea, summary, [tabindex]:not([tabindex="-1"])', modalEl)
             .filter(function (el) { return el.offsetParent !== null; });
           if (!focusables.length) return;
           var first = focusables[0], last = focusables[focusables.length - 1];
@@ -989,6 +1174,8 @@
   }
 
   function resetAll() {
+    $all('.quick input').forEach(function (input) { input.checked = false; });
+    $('#quickQuery').value = '';
     state.cat = 'all'; state.plat = 'all'; state.view = 'all'; state.q = ''; state.sort = 'recommend'; state.hideEnded = false;
     var input = $('#searchInput'); if (input) input.value = '';
     var clearBtn = $('#searchClear'); if (clearBtn) clearBtn.hidden = true;
@@ -1000,6 +1187,7 @@
   /* ---------- 데이터 로드 ---------- */
   function hydrate(data) {
     state.data = data;
+    $('#myGoals').disabled = $('#myRecent').disabled = false;
     state.deals = data.deals || [];
     (data.categories || []).forEach(function (c) { state.catById[c.id] = c; });
     (data.platforms || []).forEach(function (p) { state.platById[p.id] = p; });
@@ -1012,6 +1200,23 @@
     var e3 = $('#footerUpdated');
     if (e3 && meta.updatedAt) e3.textContent = '데이터 기준: ' + formatUpdated(meta.updatedAt) + ' 업데이트';
 
+    freshness();
+    var day = formatUpdated(Date.now()).slice(0,10);
+    var next = function () { return state.deals.filter(function(d){return getStatus(d).ended;}).length; };
+    var expired = next();
+    setInterval(function () {
+      freshness();
+      var today = formatUpdated(Date.now()).slice(0,10);
+      if (day !== today || expired !== next()) {
+        expired = next(); day = today;
+        renderStats(); renderPicks(); renderPopular(); render();
+        if (state.modalId) {
+          var previousFocus = state.lastFocused;
+          openModal(state.modalId, {fromUrl:true});
+          state.lastFocused = previousFocus;
+        }
+      }
+    }, 30000);
     renderStats();
     renderPicks();
     renderPopular();
@@ -1020,6 +1225,19 @@
 
   function loadData() {
     var path = CFG.DATA_PATH || 'data/deals.json';
+    // Only check the published local catalog. Leave open dialogs and filters intact.
+    $('#newDeals').addEventListener('click', function () { location.reload(); });
+    setInterval(function () {
+      if (document.hidden || !state.data || !$('#newDeals').hidden) return;
+      fetch(path, {cache:'no-cache'}).then(function (res) {
+        if (res.ok) return res.json();
+      }).then(function (next) {
+        if (next && next.meta && Date.parse(next.meta.updatedAt) > Date.parse(state.data.meta.updatedAt)) {
+          $('#newDeals').hidden = false;
+        }
+      }).catch(function () { /* keep the last good snapshot */ });
+    }, 600000);
+    var records = fetch('data/history.json', {cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};});
     return fetch(path, { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1027,14 +1245,19 @@
       })
       .then(function (data) {
         hydrate(data);
+        records.then(function (rows) {
+          archive = rows || {};
+          var view = modalEl && modalEl.querySelector('.records');
+          if (state.modalId && view) view.outerHTML = showHistory(byId(state.modalId));
+        });
       })
       .catch(function (err) {
         var grid = $('#dealGrid');
         if (grid) {
           grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">' +
             '<div class="empty-emoji">📡</div><h3>딜 데이터를 불러오지 못했습니다</h3>' +
-            '<p>' + esc(path) + ' 파일을 확인하거나, 로컬 파일(file://)로 열었다면 간단한 로컬 서버로 열어 주세요.<br>' +
-            '<code>python3 -m http.server 8000</code> → <code>http://localhost:8000/</code></p></div>';
+            '<p>연결을 확인한 뒤 다시 시도해 주세요.</p><button class="btn btn-primary" id="retry">다시 불러오기</button></div>';
+          $('#retry').addEventListener('click', function () { location.reload(); });
         }
         var countEl = $('#resultsCount');
         if (countEl) countEl.textContent = '데이터 로드 실패';
@@ -1044,7 +1267,11 @@
 
   /* ---------- 부트 ---------- */
   function boot() {
+    document.addEventListener('error', function (e) {
+      if (e.target.matches && e.target.matches('.product-art img')) e.target.remove();
+    }, true);
     loadBookmarks();
+    readGoals();
     bindEvents();
     fillStaticAdSlots();
     loadData().then(function () {
@@ -1053,7 +1280,7 @@
         var params = new URLSearchParams(location.search);
         var qParam = params.get('q');
         if (qParam) {
-          state.q = qParam;
+          state.q = $('#quickQuery').value = qParam;
           var inputEl = $('#searchInput');
           if (inputEl) inputEl.value = qParam;
           var clearEl = $('#searchClear');

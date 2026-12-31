@@ -24,7 +24,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101-2">
   <script>
     (function () {
       try {
@@ -119,7 +119,7 @@
           </thead>
           <tbody>
             <tr><td>사이트가 직접 수집하는 개인정보</td><td>없음 (회원가입·입력 폼 없음)</td><td>—</td></tr>
-            <tr><td>브라우저 로컬 저장소</td><td>테마 설정(라이트/다크), 찜한 딜 목록(상품 ID 배열)</td><td>이용자 기기 브라우저에만 저장</td></tr>
+            <tr><td>브라우저 로컬 저장소</td><td>테마 설정(라이트/다크), 찜한 딜 목록, 목표 금액, 최근 본 상품 ID</td><td>이용자 기기 브라우저에만 저장</td></tr>
             <tr><td>호스팅 접속 로그</td><td>IP 주소, 접속 시각, 브라우저 정보, 요청 URL — 호스팅 사업자(예: GitHub Pages)가 보안·통계 목적으로 자체 정책에 따라 처리</td><td>자동 생성</td></tr>
             <tr><td>이용행태 정보(GA4)</td><td>페이지 방문, 클릭 이벤트, 기기·브라우저 정보, 대략적 지역 — Google Analytics 4가 쿠키를 사용해 처리 (IP 익명화 설정)</td><td>자동 수집 (GA4가 설정된 경우에 한함)</td></tr>
             <tr><td>광고 쿠키(AdSense)</td><td>광고 게재·측정을 위한 쿠키 — Google 및 제3자 광고 사업자가 처리</td><td>자동 수집 (AdSense가 설정된 경우에 한함)</td></tr>
@@ -132,6 +132,8 @@
         <p>사이트는 다음 기능을 위해 이용자 기기의 브라우저 로컬 저장소에만 값을 저장합니다. 이 값들은 서버로 전송되지 않습니다.</p>
         <ul>
           <li><strong>테마 설정</strong> (<code>priceRadar.theme</code>) — 라이트/다크 모드 선택 값</li>
+          <li><strong>희망 구매가</strong> (<code>priceRadar.goals.v1</code>) — 상품 ID와 설정 금액을 저장하며 상품 상세에서 해제할 수 있습니다.</li>
+          <li><strong>최근 본 상품</strong> (<code>priceRadar.recent</code>) — 탭 세션 저장소에 최근 열어본 상품 ID를 최대 12개 보관합니다.</li>
           <li><strong>찜한 딜</strong> (<code>priceRadar.bookmarks.v1</code>) — 이용자가 ♥ 버튼으로 저장한 딜 ID 목록</li>
         </ul>
         <p>이용자는 브라우저 설정에서 사이트 데이터를 삭제하거나 시크릿 창을 사용해 언제든지 저장된 값을 지울 수 있습니다. 삭제 시 테마 선택과 찜 목록은 초기화됩니다.</p>
@@ -191,7 +193,7 @@
         <h2 style="margin-top:22px">10. 개인정보 관련 문의처</h2>
         <ul>
           <li>운영: 가격레이더 (Price Radar)</li>
-          <li>이메일: 전용 문의 이메일 준비 중 (개설 후 이 페이지에서 안내)</li>
+          <li>GitHub 이슈는 공개되며 GitHub 정책이 적용됩니다. 개인정보를 게시하지 마세요.</li>
           <li>문의 방법: <a href="contact.html">제보·문의 페이지</a></li>
         </ul>
         <div class="note-box">본 방침은 2026년 12월 31일부터 시행합니다. (버전 1.0)</div>
@@ -204,7 +206,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html" aria-label="가격레이더 홈"><span class="brand-name">가격레이더</span><span class="brand-en">PRICE RADAR</span></a>
-          <p class="footer-desc">오늘 가장 싼 것만 골라주는 핫딜·최저가 레이더. 60분마다 선별·검증한 쿠팡 핫딜을 할인율, 역대 최저가, 마감·재고, 구매 팁과 함께 정리합니다.</p>
+          <p class="footer-desc">쿠팡과 네이버의 할인 상품을 한곳에서 비교하세요. 선별한 상품을 할인율, 역대 최저가, 마감·재고, 구매 팁과 함께 정리합니다.</p>
         </div>
         <div class="footer-col">
           <h4>서비스</h4>
@@ -227,7 +229,7 @@
         <div class="footer-col">
           <h4>대가성 고지</h4>
           <p class="disclosure"><b>제휴·광고 고지</b><br><span data-disclosure>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
-          <p class="footer-desc" style="margin-top:8px">문의: <a href="contact.html" style="text-decoration:underline;color:var(--brand-strong)">제보·문의 페이지</a> · 이메일 문의 채널 준비 중</p>
+          <p class="footer-desc" style="margin-top:8px">문의: <a href="contact.html" style="text-decoration:underline;color:var(--brand-strong)">제보·문의 페이지</a> · GitHub 공개 접수</p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -239,6 +241,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
-  <script src="assets/common.js"></script>
+  <script src="assets/common.js?v=20270101-2"></script>
 </body>
 </html>

@@ -810,3 +810,81 @@ html{scroll-padding-top:calc(var(--header-h) + var(--tabs-h) + 12px)}
 .sister-tabs-inner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sister-tabs-inner::-webkit-scrollbar{display:none}
 .sister-tab{flex:1 0 auto;padding:0 10px}
+
+/* Shopping controls and price evidence */
+.ad-slot:not(.is-live), .ad-slot:has(ins[data-ad-status="unfilled"]) { display:none }
+.hero { background:radial-gradient(ellipse at 78% 8%,var(--brand-soft),transparent 60%); padding-top:24px }
+.hero-copy { min-width:0 }
+.stats { grid-column:1/-1; margin-top:0 }
+#quickSearch { display:flex; gap:6px; max-width:580px; padding:6px; border:1.5px solid var(--brand); border-radius:17px; background:var(--surface); box-shadow:var(--shadow-sm); margin-top:18px }
+#quickSearch input { flex:1; min-width:0; padding:0 12px; font-size:16px; color:var(--text); background:transparent; border:none }
+#quickSearch button { min-width:74px; border-radius:11px }
+.hero-cta { margin-top:10px }
+.hero-cta .btn { background:none; color:var(--text-2); border:0; padding:4px 6px; font-size:13px; box-shadow:none; min-height:36px }
+.eyebrow.stale { color:var(--text); background:var(--warn-soft) }
+.stale .live-dot { animation:none; background:var(--warn) }
+.quick { display:flex; gap:6px; flex-wrap:wrap }
+.quick label { display:flex; gap:6px; align-items:center; padding:8px 10px; border:1px solid var(--line); border-radius:10px; cursor:pointer; font-size:13px; font-weight:700 }
+.quick label:has(:checked) { background:var(--brand-soft); border-color:var(--brand); color:var(--brand-strong) }
+.quick input { accent-color:var(--brand-strong); width:15px; height:15px }
+.basis { color:var(--brand-strong); font-size:13px; font-weight:800; flex-basis:100% }
+.records { margin:14px 0; padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:14px; font-size:13px }
+.records svg { width:100%; max-height:94px; color:var(--brand-strong); background:linear-gradient(transparent 49%,var(--line) 50%,transparent 51%) }
+.records p,.records summary { color:var(--text-2); margin-top:6px; font-variant-numeric:tabular-nums }
+.records summary { cursor:pointer }
+.report { display:inline-block; padding:12px 0; font-weight:750; color:var(--brand-strong); text-decoration:underline; text-underline-offset:3px }
+.pp-stats { grid-template-columns:repeat(auto-fit,minmax(80px,1fr)) }
+.product-art { width:100%; height:100%; display:grid; place-items:center; position:relative; color:var(--brand-strong) }
+.product-art svg { height:62%; max-height:67px; width:65%; position:absolute; filter:drop-shadow(0 5px 5px var(--brand-soft)) }
+.product-art img { position:absolute; width:100%; height:100%; object-fit:contain; background:white }
+.card-thumb { background-image:radial-gradient(var(--line-2) 1px, transparent 1px); background-size:14px 14px }
+.card-thumb .product-art { background:radial-gradient(ellipse at center,var(--surface) 0%,transparent 70%) }
+.card-thumb[data-cat=electronics] .product-art { color:var(--info) }
+.card-thumb[data-cat=beauty-health] .product-art { color:var(--hot-strong) }
+.card-thumb[data-cat=fashion-life] .product-art { color:var(--warn) }
+.card-title { text-wrap:pretty }
+.popular-price small { font-size:11px; color:var(--text-2) }
+@media(min-width:960px) { .toolbar { top:calc(var(--header-h) + var(--tabs-h) + 6px) } }
+@media(max-width:600px) {
+  .hero { padding-top:16px }
+  .hero-desc { font-size:13px; margin-top:7px; word-break:keep-all }
+  .hero h1 { font-size:clamp(23px,6.7vw,32px) }
+  .stat-sub { display:none }
+  .stat { padding:11px }
+  .stat-label { font-size:11px }
+  .hero-inner { gap:10px }
+  .popular-item { grid-template-columns:22px minmax(0,1fr) auto }
+  .popular-thumb { display:none }
+  .popular-disc { font-size:11px; max-width:89px; word-break:keep-all }
+  .quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .quick label { padding:9px 5px; font-size:12px }
+  #categoryChips { flex-wrap:wrap; overflow:visible; gap:5px }
+  #categoryChips .chip { font-size:12px; padding:8px }
+  .search-box input { font-size:16px }
+  .popular-price { max-width:94px }
+}
+.deal-card, .pick, .popular-item, .card-spec, .price-row, .price-note { min-width:0; overflow-wrap:anywhere }
+.card-spec { white-space:normal }
+.card-actions { margin-top:auto }
+.price-note { font-size:12.5px; color:var(--text-2) }
+@media(min-width:960px) {
+  .toolbar { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px }
+  .search-sort, #categoryChips { grid-column:1/-1 }
+  .quick { justify-content:flex-end }
+  .deal-card { scroll-margin-top:195px }
+}
+@media(max-width:360px) {
+  .search-sort { flex-direction:column }
+  .search-sort .sort-select { width:100% }
+  .popular-item { grid-template-columns:minmax(0,1fr) auto }
+  .popular-rank { display:none }
+  .results-bar { flex-wrap:wrap }
+  .price-meta { flex-wrap:wrap }
+}
+
+.personal,.goal-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center }
+.personal button { min-height:38px; font-size:13px; font-weight:700; background:var(--surface); color:var(--text); padding:7px 12px; border-radius:20px; border:1px solid var(--line-2) }
+.personal button:hover, .personal button[aria-pressed=true], .personal .reached { background:var(--brand-soft); color:var(--brand-strong); border-color:var(--brand) }
+.goal-row input { flex:1; min-width:95px; width:100%; font-size:16px; padding:9px; border:1px solid var(--line-2); border-radius:8px; background:var(--surface-2); color:var(--text) }
+.goal-row button { min-height:40px }
+#goalStatus { color:var(--brand-strong); font-weight:bold }

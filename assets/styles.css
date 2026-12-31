@@ -51,6 +51,13 @@
   --11st: #d6246e;
   --gmarket: #b45309;
   --official: #475569;
+
+  /* 가격 비교 막대 그래프 */
+  --pc-base: #a9b7b2;
+  --pc-avg: #f59e0b;
+  --pc-avg-ink: #b45309;
+  --pc-now: #0e9f6e;
+  --pc-now-ink: #0b7c56;
   color-scheme: light;
 }
 
@@ -93,6 +100,13 @@
   --11st: #ff74a8;
   --gmarket: #f0a63c;
   --official: #a4b3c8;
+
+  /* 가격 비교 막대 그래프 */
+  --pc-base: #4a6059;
+  --pc-avg: #fbbf24;
+  --pc-avg-ink: #fbbf24;
+  --pc-now: #2fbf8f;
+  --pc-now-ink: #4fd6a8;
   color-scheme: dark;
 }
 
@@ -485,6 +499,45 @@ ul, ol { margin: 0; padding: 0; }
 .card-actions .btn-icon { flex: none; width: 40px; padding: 0; }
 .card-actions .btn svg { width: 16px; height: 16px; }
 .card-actions .btn-share { flex: none; }
+
+/* ---------- 가격 비교 미니 막대 그래프 ---------- */
+.pc-chart {
+  margin-top: 8px; padding: 6px 8px 5px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  box-sizing: border-box; overflow: hidden;
+}
+.pick .pc-chart { margin-top: 0; }
+.pc-bars { display: flex; justify-content: center; align-items: flex-end; gap: 10px; }
+.pc-col { flex: 1 1 0; min-width: 0; max-width: 120px; display: flex; flex-direction: column; align-items: center; }
+.pc-track { width: 100%; height: 26px; margin-top: 13px; display: flex; align-items: flex-end; justify-content: center; }
+.pc-fill { position: relative; width: 100%; max-width: 40px; border-radius: 5px 5px 2px 2px; background: var(--pc-base); }
+.pc-col--base .pc-fill, .pc-col--orig .pc-fill { background: var(--pc-base); }
+.pc-col--avg .pc-fill { background: var(--pc-avg); }
+.pc-col--now .pc-fill { background: var(--pc-now); box-shadow: 0 2px 6px var(--brand-soft-2); }
+.pc-val {
+  position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 1px;
+  font-size: 10px; line-height: 1.2; font-weight: 700; white-space: nowrap;
+  color: var(--text-2); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+.pc-col--now .pc-val { color: var(--pc-now-ink); font-weight: 800; }
+.pc-col--avg .pc-val { color: var(--pc-avg-ink); }
+.pc-lbl { margin-top: 3px; font-size: 10px; line-height: 1.2; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.pc-col--now .pc-lbl { color: var(--pc-now-ink); }
+
+.pc-chart--modal { margin-top: 2px; padding: 8px 12px 7px; border-radius: 12px; }
+.pc-chart--modal .pc-bars { gap: 18px; }
+.pc-chart--modal .pc-col { max-width: 160px; }
+.pc-chart--modal .pc-track { height: 50px; margin-top: 13px; }
+.pc-chart--modal .pc-fill { max-width: 54px; border-radius: 7px 7px 3px 3px; }
+.pc-chart--modal .pc-val { font-size: 12px; margin-bottom: 2px; }
+.pc-chart--modal .pc-lbl { font-size: 11px; margin-top: 4px; }
+.pc-foot {
+  display: flex; justify-content: center; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 12px;
+}
+.pc-save { color: var(--brand-strong); font-weight: 800; font-variant-numeric: tabular-nums; }
+.pc-pct { color: var(--text-2); font-weight: 600; }
+.pc-up { color: var(--hot-strong); font-weight: 800; font-variant-numeric: tabular-nums; }
 
 .empty-state { text-align: center; padding: 56px 20px; color: var(--muted); }
 .empty-state .empty-emoji { font-size: 44px; }

@@ -139,6 +139,71 @@
     return d.originalPrice && d.originalPrice > d.price ? d.originalPrice - d.price : 0;
   }
 
+  /* ---------- 가격 비교 미니 막대 그래프 ----------
+     실제로 존재하는 가격 값만 사용한다(가짜 숫자 생성 금지).
+     - originalPrice(정가)와 priceHistory.avgPrice(평소가·시세)가 서로 다르면 3단(정가/평소가/현재가),
+       같거나 하나만 있으면 2단(평균·정가 → 현재가)으로 표시한다. */
+  function priceCompare(d) {
+    var cur = Number(d.price) || 0;
+    if (!cur) return null;
+    var ph = d.priceHistory || {};
+    var orig = Number(d.originalPrice) || 0;
+    var avg = Number(ph.avgPrice) || 0;
+    var bases = [];
+    if (orig && avg && Math.abs(orig - avg) > Math.max(1, Math.max(orig, avg) * 0.01)) {
+      if (orig >= avg) {
+        bases.push({ key: 'orig', label: '정가', value: orig });
+        bases.push({ key: 'avg', label: '평소가', value: avg });
+      } else {
+        bases.push({ key: 'avg', label: '평소가', value: avg });
+        bases.push({ key: 'orig', label: '정가', value: orig });
+      }
+    } else if (orig || avg) {
+      var v = orig || avg;
+      var lbl = (orig && avg) ? '평균·정가' : (avg ? '평소가' : '정가');
+      bases.push({ key: 'base', label: lbl, value: v });
+    }
+    if (!bases.length) return null;
+    var bars = bases.concat([{ key: 'now', label: '현재가', value: cur }]);
+    var max = 0, ref = null;
+    bars.forEach(function (b) { if (b.value > max) max = b.value; });
+    bases.forEach(function (b) { if (!ref || b.value > ref.value) ref = b; });
+    var diff = ref.value - cur;
+    var pct = ref.value > 0 ? Math.round(Math.abs(diff) / ref.value * 100) : 0;
+    return { bars: bars, max: max, ref: ref, diff: diff, pct: pct, cur: cur };
+  }
+
+  function priceChartHTML(d, variant) {
+    var c = priceCompare(d);
+    if (!c) return '';
+    var isModal = variant === 'modal';
+    var cols = c.bars.map(function (b) {
+      var h = c.max > 0 ? Math.max(8, Math.round(b.value / c.max * 1000) / 10) : 100;
+      return '<div class="pc-col pc-col--' + b.key + '">' +
+        '<div class="pc-track"><div class="pc-fill" style="height:' + h + '%">' +
+          '<span class="pc-val">' + won(b.value) + '</span>' +
+        '</div></div>' +
+        '<span class="pc-lbl">' + esc(b.label) + '</span>' +
+      '</div>';
+    }).join('');
+    var foot = '';
+    if (isModal) {
+      if (c.diff > 0) {
+        foot = '<div class="pc-foot"><span class="pc-save">▼ ' + won(c.diff) + ' 절약</span>' +
+          '<span class="pc-pct">' + esc(c.ref.label) + ' 대비 ' + c.pct + '% 저렴</span></div>';
+      } else if (c.diff < 0) {
+        foot = '<div class="pc-foot"><span class="pc-up">▲ ' + won(-c.diff) + ' 높음</span>' +
+          '<span class="pc-pct">' + esc(c.ref.label) + '보다 비쌈</span></div>';
+      } else {
+        foot = '<div class="pc-foot"><span class="pc-pct">' + esc(c.ref.label) + '와 같은 가격</span></div>';
+      }
+    }
+    var aria = '가격 비교: ' + c.bars.map(function (b) { return b.label + ' ' + won(b.value); }).join(', ') +
+      (c.diff > 0 ? '. ' + c.ref.label + ' 대비 ' + won(c.diff) + ' 저렴' : '');
+    return '<div class="pc-chart pc-chart--' + (isModal ? 'modal' : 'mini') + '" role="img" aria-label="' + esc(aria) + '">' +
+      '<div class="pc-bars">' + cols + '</div>' + foot + '</div>';
+  }
+
   /* ---------- AdSense 슬롯 ---------- */
   function adSlotHTML(key, extraClass) {
     var slots = CFG.ADSENSE_SLOTS || {};
@@ -267,6 +332,7 @@
         '<p class="card-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + '</p>' +
         '<div class="price-row">' + priceRow + '</div>' +
         '<div class="price-meta">' + metaRow + '</div>' +
+        priceChartHTML(d, 'mini') +
         '<div class="mini-row">' + minis + '</div>' +
         '<div class="card-actions">' +
           '<button type="button" class="btn btn-sm btn-outline btn-icon js-share" data-id="' + esc(d.id) + '" aria-label="링크 공유" title="링크 공유">' + I.share + '</button>' +
@@ -298,6 +364,7 @@
           (d.originalPrice ? '<span class="pick-orig">' + won(d.originalPrice) + '</span>' : '') +
           (d.priceNote ? '<span class="price-note">' + esc(d.priceNote) + '</span>' : '') +
         '</div>' +
+        priceChartHTML(d, 'mini') +
         '<p class="pick-reason">' + esc(d.summary) + '</p>' +
         '<div class="pick-foot">' +
           '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
@@ -558,6 +625,7 @@
           '</div>' +
           (d.unitPrice ? '<div class="unit-price">단위가격 · ' + esc(d.unitPrice) + '</div>' : '') +
           '<div class="pp-stats">' + stats + '</div>' +
+          priceChartHTML(d, 'modal') +
           '<div class="pp-trend">' + trend + '<span>' + esc(ph.note || '') + '</span></div>' +
         '</div>' +
         '<div class="modal-section"><h4>🧭 왜 이 딜인가요</h4><p class="modal-summary">' + esc(d.summary) + '</p></div>' +

@@ -1,0 +1,1930 @@
+{
+  "meta": {
+    "site": "가격레이더",
+    "title": "오늘의 핫딜·최저가 스냅샷",
+    "updatedAt": "2026-12-31T19:45:00+09:00",
+    "dateLabel": "2026년 12월 31일 목요일",
+    "dataType": "snapshot",
+    "dataNotice": "이 데이터는 2026-12-31 저녁(KST) 기준 주요 핫딜·가격추적 사이트에 공개된 정보를 정리한 참고용 스냅샷입니다. 실시간 자동 수집(2단계) 연동 전까지는 가격·재고가 실제와 다를 수 있으니, 결제 전 판매처에서 최종 금액을 반드시 확인하세요.",
+    "currency": "KRW",
+    "totalDeals": 46,
+    "sources": [
+      {
+        "name": "꿀타임 꿀핫딜 (쿠팡 가격 추적)",
+        "url": "https://kkultime.co.kr/hot-deals"
+      },
+      {
+        "name": "캐시큐브 역대최저가 목록",
+        "url": "https://cashcube.cubesat.co.kr/deals"
+      },
+      {
+        "name": "핫딜픽 오늘의 픽",
+        "url": "https://hotdealpick.kr/today/2026-12-31/"
+      },
+      {
+        "name": "오늘의 쿠팡 최저가·특가 30선",
+        "url": "https://todaydeal.kr/coupang/"
+      },
+      {
+        "name": "핫딜라운지 시세 검증 딜",
+        "url": "https://hotdeallounge.com/"
+      },
+      {
+        "name": "지름알림 12월 31일 핫딜 정리",
+        "url": "https://jirum-alarm.com/daily/2026-12-31"
+      },
+      {
+        "name": "폴센트 가격 추적",
+        "url": "https://fallcent.com/"
+      },
+      {
+        "name": "유틸덕 구독 요금 스냅샷",
+        "url": "https://utilduck.com/history.html"
+      },
+      {
+        "name": "온집넷 OTT 요금 정리 (2026-12-08)",
+        "url": "https://netintnote.co.kr/ott-%EA%B0%80%EA%B2%A9-%EC%9D%B8%EC%83%81/"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "전체",
+      "emoji": "📡"
+    },
+    {
+      "id": "electronics",
+      "label": "가전·디지털",
+      "emoji": "💻"
+    },
+    {
+      "id": "living-food",
+      "label": "생필품·식품",
+      "emoji": "🛒"
+    },
+    {
+      "id": "beauty-health",
+      "label": "뷰티·건강",
+      "emoji": "💚"
+    },
+    {
+      "id": "fashion-life",
+      "label": "패션·생활",
+      "emoji": "🧦"
+    },
+    {
+      "id": "digital-sub",
+      "label": "디지털구독",
+      "emoji": "▶️"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "all",
+      "label": "전체",
+      "short": "전체"
+    },
+    {
+      "id": "coupang",
+      "label": "쿠팡",
+      "short": "쿠팡"
+    },
+    {
+      "id": "naver",
+      "label": "네이버",
+      "short": "네이버"
+    },
+    {
+      "id": "aliexpress",
+      "label": "알리익스프레스",
+      "short": "알리"
+    },
+    {
+      "id": "11st",
+      "label": "11번가",
+      "short": "11번가"
+    },
+    {
+      "id": "gmarket",
+      "label": "G마켓",
+      "short": "G마켓"
+    },
+    {
+      "id": "official",
+      "label": "공식 요금제",
+      "short": "공식"
+    }
+  ],
+  "deals": [
+    {
+      "id": "dyson-hd16",
+      "name": "다이슨 슈퍼소닉 뉴럴 헤어드라이어 1600W",
+      "spec": "HD16 · 색상 선택",
+      "brand": "다이슨",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "💨",
+      "price": 468440,
+      "originalPrice": 566495,
+      "discountRate": 17,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 17.0,
+        "note": "7일 전 566,495원 → 오늘 468,440원 · 최근 30일 최저",
+        "avgPrice": 566495,
+        "lowPrice": 468440
+      },
+      "url": "https://www.coupang.com/np/search?q=%EB%8B%A4%EC%9D%B4%EC%8A%A8%20%EC%8A%88%ED%8D%BC%EC%86%8C%EB%8B%89%20%EB%89%B4%EB%9F%B4%20HD16",
+      "productKey": null,
+      "summary": "다이슨 최신 슈퍼소닉 뉴럴(HD16)이 역대 최저가 구간에 들어왔습니다. 평소가 대비 98,055원 저렴하고, 색상·구성 옵션에 따라 최종 금액만 확인하면 됩니다.",
+      "tips": [
+        "결제 단계에서 쿠팡 와우회원 추가 할인(5% 내외)이 붙는지 확인하세요.",
+        "색상별 재고·가격이 다를 수 있으니 옵션을 바꿔가며 최종 금액을 비교하세요.",
+        "카드사 청구할인 프로모션과 중복 적용되는지 결제창에서 한 번 더 확인하세요."
+      ],
+      "cautions": [
+        "로켓직구(해외) 상품과 국내 정품은 보증·플러그 규격이 다를 수 있으니 판매자 정보를 확인하세요.",
+        "가격 변동이 잦은 상품이라 결제 직전 금액을 다시 확인하는 것이 안전합니다."
+      ],
+      "compare": "같은 브랜드 프리미엄 라인은 보통 50만~70만 원대입니다. 47만 원 이하는 최근 1년 가격 그래프에서도 바닥권입니다.",
+      "score": 96,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "lg-monitor-32gx870b",
+      "name": "LG전자 울트라기어 32GX870B 4K OLED 게이밍 모니터",
+      "spec": "32인치 · 4K OLED · 스윙(신년 혜+쇼라 특가)",
+      "brand": "LG전자",
+      "category": "electronics",
+      "platform": "naver",
+      "emoji": "🖥️",
+      "price": 709000,
+      "originalPrice": 1533000,
+      "discountRate": 54,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 53.8,
+        "note": "시세 최저가 1,533,000원 대비 53.8% ↓ · 신년 혜+쇼라 특가",
+        "avgPrice": 1533000,
+        "lowPrice": 709000
+      },
+      "url": "https://search.shopping.naver.com/search/all?query=LG%EC%A0%84%EC%9E%90%2032GX870B",
+      "productKey": null,
+      "summary": "LG 32인치 4K OLED 게이밍 모니터가 시세의 절반 이하로 내려왔습니다. 824,000원을 아끼는 신년 특가로, 네이버 혜택(경유·쿠폰·카드)을 얹으면 체감가가 더 낮아질 수 있습니다.",
+      "tips": [
+        "네이버 쇼핑 '혜+쇼라' 특가 페이지에서 쿠폰을 먼저 받은 뒤 구매하세요.",
+        "카드사 청구할인·네이버페이 적립이 함께 적용되는지 결제창에서 비교하세요.",
+        "스탠드형·스윙형 등 옵션에 따라 가격이 다르니 사양 표기를 확인하세요."
+      ],
+      "cautions": [
+        "대형 가전·모니터는 배송 후 초기 불량 확인 기한(보통 7일)을 꼭 지키세요.",
+        "판매처가 네이버 공식 입점사인지 확인하고 배송·설치비 포함 금액을 비교하세요."
+      ],
+      "compare": "같은 모델의 최근 시세는 153만 원 선입니다. 70만 원 초반은 32인치 4K OLED 기준으로 이례적인 구간이지만, 특가 재고가 소진되면 바로 종료될 수 있습니다.",
+      "score": 98,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "imuz-mupad-k8",
+      "name": "아이뮤즈 뮤패드 K8 8인치 안드로이드 태블릿PC 8GB",
+      "spec": "다크그레이 · 8GB 램",
+      "brand": "아이뮤즈",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "📲",
+      "price": 193060,
+      "originalPrice": 221866,
+      "discountRate": 13,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 12.9,
+        "note": "30일 평균가 221,866원 대비 28,806원 ↓",
+        "avgPrice": 221866,
+        "lowPrice": 193060
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%95%84%EC%9D%B4%EB%AE%A4%EC%A6%88%20%EB%AE%A4%ED%8C%A8%EB%93%9C%20K8%208GB",
+      "productKey": null,
+      "summary": "가성비 태블릿으로 인기 있는 뮤패드 K8 8GB 모델이 역대 최저가로 내려왔습니다. 영상 시청·간단한 문서 작업용 서브 태블릿으로 부담 없는 가격입니다.",
+      "tips": [
+        "8GB 램 모델인지(4GB 모델과 가격 혼동 주의) 옵션을 꼭 확인하세요.",
+        "케이스·필름이 포함된 번들 옵션이 단품보다 쌀 때가 있으니 함께 비교하세요."
+      ],
+      "cautions": [
+        "구형 모델은 안드로이드 업데이트 지원 기간이 짧을 수 있습니다."
+      ],
+      "compare": "8인치 안드로이드 태블릿 중 20만 원 이하는 흔치 않습니다. 평소 판매가(22만 원대) 대비 2.8만 원가량 저렴합니다.",
+      "score": 84,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "sony-inzone-wfg700n",
+      "name": "소니 인존 버즈 게이밍 블루투스 이어셋",
+      "spec": "WF-G700N · 화이트",
+      "brand": "소니",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "🎮",
+      "price": 169000,
+      "originalPrice": 193150,
+      "discountRate": 13,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 12.5,
+        "note": "최근 평균가 193,150원 → 오늘 169,000원",
+        "avgPrice": 193150,
+        "lowPrice": 169000
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%86%8C%EB%8B%88%20%EC%9D%B8%EC%A1%B4%20%EB%B2%84%EC%A6%88%20WF-G700N",
+      "productKey": null,
+      "summary": "소니가 게이밍에 특화해 만든 인존 버즈가 역대 최저가 구간입니다. 2.4GHz 저지연 연결과 노이즈 캔슬링을 겸비해 PC·콘솔 게이밍용으로 인기입니다.",
+      "tips": [
+        "화이트·블랙 색상별 가격이 다를 수 있으니 색상을 바꿔 비교하세요.",
+        "앱 쿠폰 적용 시 16만 원 초반대까지 내려가는 경우가 있습니다."
+      ],
+      "cautions": [
+        "게이밍 리시버는 USB-C/도크 환경에 따라 호환성이 다르니 사용 기기를 확인하세요."
+      ],
+      "compare": "출시가는 24만 원대, 최근 평균 19만 원 선입니다. 17만 원 이하는 역대 최저 구간입니다.",
+      "score": 86,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "bermuda-convection-heater",
+      "name": "버뮤다 글라스 방수 욕실겸용 리모컨 컨벡션 히터",
+      "spec": "화이트 · 리모컨 포함",
+      "brand": "버뮤다",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "🔥",
+      "price": 50680,
+      "originalPrice": 65831,
+      "discountRate": 23,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 23.0,
+        "note": "7일 전 65,831원 → 오늘 50,680원",
+        "avgPrice": 65831,
+        "lowPrice": 50680
+      },
+      "url": "https://www.coupang.com/np/search?q=%EB%B2%84%EB%AE%A4%EB%8B%A4%20%EA%B8%80%EB%9D%BC%EC%8A%A4%20%EB%B0%A9%EC%88%98%20%EC%9A%95%EC%8B%A4%20%EC%BB%A8%EB%B2%A1%EC%85%98%20%ED%9E%88%ED%84%B0",
+      "productKey": null,
+      "summary": "겨울철 욕실용으로 인기 있는 글라스 컨벡션 히터가 역대 최저가입니다. 방수 설계와 리모컨으로 욕실·세면대 주변에서 쓰기 좋습니다.",
+      "tips": [
+        "우리 집 누전차단기 용량과 콘센트 위치(방수 커버)를 먼저 확인하세요.",
+        "1200W·1500W 등 출력 옵션이 있으면 사용 공간 크기에 맞게 고르세요."
+      ],
+      "cautions": [
+        "화상·화재 위험이 있으니 수건·커튼을 가까이 두지 말고 장시간 연속 사용은 피하세요."
+      ],
+      "compare": "동급 글라스 컨벡션 히터는 보통 6만~9만 원대입니다. 5만 원 초반은 겨울 성수기 기준으로 저렴한 편입니다.",
+      "score": 82,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "shinil-ptc-heater",
+      "name": "신일 PTC 히터 사무실·가정용 전기스토브 스탠드형",
+      "spec": "스탠드형 · PTC 세라믹",
+      "brand": "신일전자",
+      "category": "electronics",
+      "platform": "11st",
+      "emoji": "♨️",
+      "price": 69800,
+      "originalPrice": 129000,
+      "discountRate": 46,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 45.9,
+        "note": "시세 129,000원 대비 45.9% ↓",
+        "avgPrice": 129000,
+        "lowPrice": 69800
+      },
+      "url": "https://search.11st.co.kr/pc/total-search?searchWord=%EC%8B%A0%EC%9D%BC%20PTC%20%ED%9E%88%ED%84%B0%20%EC%8A%A4%ED%83%A0%EB%93%9C%ED%98%95",
+      "productKey": null,
+      "summary": "신일 스탠드형 PTC 히터가 시세의 절반 이하로 내려왔습니다. 거실·사무실 보조 난방용으로 6만 원대면 부담이 적습니다.",
+      "tips": [
+        "11번가 앱 첫 구매·장바구니 쿠폰이 있으면 추가 할인이 가능합니다.",
+        "스탠드형은 전원 코드 길이와 설치 공간을 확인하세요."
+      ],
+      "cautions": [
+        "PTC 히터는 표면이 뜨거워지므로 아이·반려동물이 있는 집은 넘어짐 방지 기능을 확인하세요."
+      ],
+      "compare": "같은 출력대 PTC 히터는 8만~13만 원대가 보통입니다. 7만 원 이하는 저렴한 구간입니다.",
+      "score": 83,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "marshall-acton3",
+      "name": "마샬 Acton III 액톤3 블루투스 스피커",
+      "spec": "유럽정품 · 블랙",
+      "brand": "마샬",
+      "category": "electronics",
+      "platform": "11st",
+      "emoji": "🔊",
+      "price": 288450,
+      "originalPrice": 349000,
+      "discountRate": 17,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 17.3,
+        "note": "시세 349,000원 대비 60,550원 ↓",
+        "avgPrice": 349000,
+        "lowPrice": 288450
+      },
+      "url": "https://search.11st.co.kr/pc/total-search?searchWord=%EB%A7%88%EC%83%AC%20%EC%95%A1%ED%86%A43%20Acton%20III",
+      "productKey": null,
+      "summary": "마샬 인테리어 스피커의 스테디셀러 액톤3가 28만 원대에 나왔습니다. 방 크기에 맞는 3세대 모델인지 확인하고 구매하세요.",
+      "tips": [
+        "11번가 카드·앱 쿠폰 적용가를 결제창에서 확인하세요.",
+        "국내 정품(한국어 설명서·국내 A/S)과 병행·유럽정품의 가격 차이를 비교하세요."
+      ],
+      "cautions": [
+        "유럽정품은 전원 플러그 규격과 국내 A/S 여부가 다를 수 있어 판매자 보증 조건을 확인하세요."
+      ],
+      "compare": "국내 정품은 보통 35만~40만 원대, 병행·유럽정품은 29만~34만 원대입니다. 28만 원대는 저렴한 편입니다.",
+      "score": 80,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "logitech-mxmaster3s",
+      "name": "로지텍 MX Master 3S 무선 블루투스 마우스",
+      "spec": "블랙 · 무소음 클릭",
+      "brand": "로지텍",
+      "category": "electronics",
+      "platform": "gmarket",
+      "emoji": "🖱️",
+      "price": 65900,
+      "originalPrice": 78000,
+      "discountRate": 16,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot",
+        "coupon"
+      ],
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 15.5,
+        "note": "시세 78,000원 대비 15.5% ↓ · 쿠폰·카드 적용 시",
+        "avgPrice": 78000,
+        "lowPrice": 65900
+      },
+      "url": "https://browse.gmarket.co.kr/search?keyword=%EB%A1%9C%EC%A7%80%ED%85%8D%20MX%20Master%203S",
+      "productKey": null,
+      "summary": "생산성 마우스의 대명사 MX Master 3S가 6만 원대 후반입니다. 쿠폰·카드 적용가 기준이라 결제 단계에서 금액이 달라질 수 있습니다.",
+      "tips": [
+        "G마켓 12월 SUPER 중복쿠폰(12/24~12/31, 최대 3만 원)이 적용되는지 확인하세요.",
+        "카드 청구할인 프로모션을 함께 보면 체감가가 6만 원 초반대까지 내려갈 수 있습니다."
+      ],
+      "cautions": [
+        "오늘(12/31) 마감 딜이라 자정 이후 가격이 올라갈 수 있습니다.",
+        "정품 등록·보증 조건과 구성품(USB-C 케이블·리시버)을 확인하세요."
+      ],
+      "compare": "평소 8만~10만 원대에 거래되는 모델입니다. 6만 원대는 역대 최저에 가까운 구간입니다.",
+      "score": 85,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "lenovo-v15-g7",
+      "name": "레노버 V15 G7 IWC 노트북",
+      "spec": "15.6인치 · 사무용",
+      "brand": "레노버",
+      "category": "electronics",
+      "platform": "gmarket",
+      "emoji": "💻",
+      "price": 586120,
+      "originalPrice": 849000,
+      "discountRate": 31,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot",
+        "coupon"
+      ],
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 31.0,
+        "note": "시세 849,000원 대비 262,880원 ↓ · 쿠폰·카드 적용 시",
+        "avgPrice": 849000,
+        "lowPrice": 586120
+      },
+      "url": "https://browse.gmarket.co.kr/search?keyword=%EB%A0%88%EB%85%B8%EB%B2%84%20V15%20G7%20IWC",
+      "productKey": null,
+      "summary": "레노버 V15 G7 사무용 노트북이 58만 원대로 내려왔습니다. 문서·인강·간단한 업무용으로 가성비가 좋습니다.",
+      "tips": [
+        "램·SSD 옵션(8GB/16GB, 256GB/512GB)을 확인하고 가격을 비교하세요.",
+        "G마켓 중복쿠폰은 오늘(12/31) 마감이니 쿠폰함에서 먼저 받으세요."
+      ],
+      "cautions": [
+        "윈도우 미포함(Freedos) 모델일 수 있으니 운영체제 포함 여부를 확인하세요."
+      ],
+      "compare": "같은 사양 사무용 노트북 시세는 70만~85만 원대입니다. 60만 원 이하는 저렴한 편입니다.",
+      "score": 81,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "samsung-bespoke-purifier",
+      "name": "삼성 비스포크 정수기 RWP70F15BNW AI 냉온 직수형",
+      "spec": "화이트 · 직수 냉온",
+      "brand": "삼성전자",
+      "category": "electronics",
+      "platform": "gmarket",
+      "emoji": "🚰",
+      "price": 786530,
+      "originalPrice": 948000,
+      "discountRate": 17,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot",
+        "coupon"
+      ],
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 17.0,
+        "note": "시세 948,000원 대비 161,470원 ↓ · 쿠폰·카드 적용 시",
+        "avgPrice": 948000,
+        "lowPrice": 786530
+      },
+      "url": "https://browse.gmarket.co.kr/search?keyword=%EC%82%BC%EC%84%B1%20%EB%B9%84%EC%8A%A4%ED%8F%AC%ED%81%AC%20%EC%A0%95%EC%88%98%EA%B8%B0%20RWP70F15BNW",
+      "productKey": null,
+      "summary": "삼성 비스포크 AI 냉온 직수 정수기가 78만 원대에 나왔습니다. 렌탈이 아닌 구매(일시불) 조건이므로 설치·관리 조건을 꼭 확인하세요.",
+      "tips": [
+        "쿠폰·카드 적용 후 최종 결제 금액을 확인하고, 설치비가 별도인지 물어보세요.",
+        "렌탈(월 요금)과 구매(일시불) 총비용을 3~5년 기준으로 비교해 보세요."
+      ],
+      "cautions": [
+        "정수기 구매는 설치 가능 지역·설치비·필터 비용이 공지와 다를 수 있습니다.",
+        "오늘(12/31) 마감 딜로 표기되어 있어 자정 이후 가격이 바뀔 수 있습니다."
+      ],
+      "compare": "같은 모델 시세는 95만 원 전후입니다. 17% 할인은 정수기 카테고리에서 큰 편입니다.",
+      "score": 79,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "iphone17pro-512",
+      "name": "Apple 아이폰 17 프로 자급제 512GB",
+      "spec": "코스믹 오렌지 · MG8M4KH/A",
+      "brand": "Apple",
+      "category": "electronics",
+      "platform": "11st",
+      "emoji": "📱",
+      "price": 1985500,
+      "originalPrice": 2260000,
+      "discountRate": 12,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 12.1,
+        "note": "출고가 2,260,000원 대비 274,500원 ↓",
+        "avgPrice": 2260000,
+        "lowPrice": 1985500
+      },
+      "url": "https://search.11st.co.kr/pc/total-search?searchWord=%EC%95%84%EC%9D%B4%ED%8F%B0%2017%20%ED%94%84%EB%A1%9C%20%EC%9E%90%EA%B8%89%EC%A0%9C%20512GB",
+      "productKey": null,
+      "summary": "아이폰 17 프로 512GB 자급제가 출고가 대비 27만 원 이상 저렴한 198만 원대입니다. 통신사 약정 없이 자급제로 쓰려는 분께 적합합니다.",
+      "tips": [
+        "11번가 카드 청구할인(최대 5%)과 앱 쿠폰을 함께 적용해 보세요.",
+        "색상별 재고·가격이 다르니 원하는 색상의 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "자급제는 통신사 약정·지원금이 없으므로 요금제 총비용을 따로 비교하세요.",
+        "고액 상품인 만큼 개봉 영상 촬영과 초기 불량 확인(14일 내)을 권장합니다."
+      ],
+      "compare": "출고가 226만 원, 최근 자급제 최저가는 199만~205만 원 선입니다. 198만 원대는 시장 최저권입니다.",
+      "score": 84,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "jsaux-c2c-100w",
+      "name": "JSAUX C to C타입 PD 100W 칩초고속 충전케이블 2m 2개",
+      "spec": "블랙 · 2m × 2개",
+      "brand": "JSAUX",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "🔌",
+      "price": 15210,
+      "originalPrice": 16900,
+      "discountRate": 10,
+      "priceNote": null,
+      "unitPrice": "1개당 7,605원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 10.0,
+        "note": "7일 전 16,900원 → 오늘 15,210원 · 개당 7,605원",
+        "avgPrice": 16900,
+        "lowPrice": 15210
+      },
+      "url": "https://www.coupang.com/np/search?q=JSAUX%20C%20to%20C%20100W%20%EC%B6%A9%EC%A0%84%EC%BC%80%EC%9D%B4%EB%B8%94%202m",
+      "productKey": null,
+      "summary": "PD 100W 지원 C to C 케이블 2m 2개 구성이 역대 최저가입니다. 노트북·태블릿·스마트폰 고속 충전용으로 하나쯤 여분을 두기 좋습니다.",
+      "tips": [
+        "100W PD 충전기와 함께 써야 최대 출력이 나옵니다.",
+        "2m 길이는 침대·책상 배선에 편하지만 휴대용으로는 짧은 1m가 나을 수 있습니다."
+      ],
+      "cautions": [
+        "초고속 충전은 기기·충전기·케이블이 모두 PD 규격을 지원해야 합니다."
+      ],
+      "compare": "같은 스펙 C to C 100W 케이블은 1m 1개에 8,000~12,000원 선입니다. 2m 2개 15,210원은 개당 기준 저렴합니다.",
+      "score": 72,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "shinji-25w-gan",
+      "name": "신지모루 오피디 25W GaN 듀얼포트 PPS 초고속 PD 충전기",
+      "spec": "듀얼포트 · GaN",
+      "brand": "신지모루",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "⚡",
+      "price": 8980,
+      "originalPrice": null,
+      "discountRate": 0,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 0,
+        "note": "골드박스 당일특가 · 오늘(12/31) 23:59 마감",
+        "avgPrice": null,
+        "lowPrice": 8980
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%8B%A0%EC%A7%80%EB%AA%A8%EB%A3%A8%2025W%20GaN%20%EB%93%80%EC%96%BC%ED%8F%AC%ED%8A%B8%20%EC%B6%A9%EC%A0%84%EA%B8%B0",
+      "productKey": null,
+      "summary": "신지모루 25W GaN 듀얼포트 충전기가 오늘의 골드박스 당일특가로 8,980원입니다. 스마트폰·이어폰을 동시에 충전하기 좋은 가성비 충전기입니다.",
+      "tips": [
+        "골드박스 당일특가는 매일 오전 7시에 갱신됩니다. 오늘 안에 결제해야 이 가격이 유지됩니다.",
+        "PPS 지원 여부는 삼성 갤럭시 초고속 충전에 중요하니 상품 상세를 확인하세요."
+      ],
+      "cautions": [
+        "당일특가 재고가 소진되면 가격이 바로 원복될 수 있습니다."
+      ],
+      "compare": "같은 25W GaN 듀얼포트 충전기는 보통 9,000~15,000원 선입니다. 8,980원은 골드박스 기준 저렴한 가격입니다.",
+      "score": 70,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "qcy-crossky-c30",
+      "name": "QCY 크로스키 C30 오픈형 무선 이어폰",
+      "spec": "블루투스 5.4 · OWS · ENC 4마이크",
+      "brand": "QCY",
+      "category": "electronics",
+      "platform": "aliexpress",
+      "emoji": "🎧",
+      "price": 28850,
+      "originalPrice": 33500,
+      "discountRate": 14,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 13.9,
+        "note": "시세 33,500원 대비 13.9% ↓ · 환율에 따라 변동",
+        "avgPrice": 33500,
+        "lowPrice": 28850
+      },
+      "url": "https://ko.aliexpress.com/wholesale?SearchText=QCY%20Crossky%20C30%20%EC%98%A4%ED%94%88%ED%98%95%20%EC%9D%B4%EC%96%B4%ED%8F%B0",
+      "productKey": null,
+      "summary": "귀를 막지 않는 오픈형 이어폰 QCY 크로스키 C30이 2만 원대 후반입니다. 오래 착용해도 귀가 답답하지 않아 러닝·출퇴근용으로 인기입니다.",
+      "tips": [
+        "알리 '코인·쿠폰'을 먼저 받으면 2만 원대 초반까지 내려갈 수 있습니다.",
+        "판매처가 공식 스토어(QCY Official)인지 확인하세요."
+      ],
+      "cautions": [
+        "해외직구는 배송에 1~2주가 걸리고, 반품·A/S가 번거로울 수 있습니다."
+      ],
+      "compare": "국내 정품 판매가는 4만~5만 원대입니다. 직구 2만 원대 후반은 저렴한 편이지만 배송 기간을 감안하세요.",
+      "score": 73,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "yofidra-vacuum",
+      "name": "요피드라(YOFIDRA) 무선 진공청소기 27-30kPa",
+      "spec": "1500ml · 마키타 배터리 호환",
+      "brand": "요피드라",
+      "category": "electronics",
+      "platform": "aliexpress",
+      "emoji": "🧹",
+      "price": 60300,
+      "originalPrice": 89100,
+      "discountRate": 32,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 32.3,
+        "note": "시세 89,100원 대비 32.3% ↓ · 환율에 따라 변동",
+        "avgPrice": 89100,
+        "lowPrice": 60300
+      },
+      "url": "https://ko.aliexpress.com/wholesale?SearchText=YOFIDRA%20%EB%AC%B4%EC%84%A0%20%EC%A7%84%EA%B3%B5%EC%B2%AD%EC%86%8C%EA%B8%B0%201500ml",
+      "productKey": null,
+      "summary": "가정용·차량용 무선 청소기가 30% 이상 할인된 6만 원대입니다. 마키타 호환 배터리를 쓰는 모델이라 기존 배터리가 있다면 활용도가 높습니다.",
+      "tips": [
+        "'배터리 별매' 옵션과 '배터리 포함' 옵션의 가격 차이를 꼭 확인하세요.",
+        "알리 앱 쿠폰·코인 적립을 적용하면 5만 원대 후반까지도 가능합니다."
+      ],
+      "cautions": [
+        "해외직구 제품은 국내 A/S가 어렵고, 마키타 정품 배터리 호환 여부가 보장되지 않을 수 있습니다."
+      ],
+      "compare": "국내 브랜드 무선청소기는 10만 원대 이상, 같은 직구 모델은 8만~9만 원 선입니다. 6만 원대는 저렴한 편입니다.",
+      "score": 71,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "zenix-titan-v2",
+      "name": "제닉스 TITAN V2 컴퓨터 스피커",
+      "spec": "2.0채널 · USB 전원",
+      "brand": "제닉스",
+      "category": "electronics",
+      "platform": "naver",
+      "emoji": "🔈",
+      "price": 15900,
+      "originalPrice": 16900,
+      "discountRate": 6,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 5.9,
+        "note": "90일 최저가 갱신(직전 16,900원) → 오늘 15,900원",
+        "avgPrice": 16900,
+        "lowPrice": 15900
+      },
+      "url": "https://search.shopping.naver.com/search/all?query=%EC%A0%9C%EB%8B%89%EC%8A%A4%20TITAN%20V2%20%EC%8A%A4%ED%94%BC%EC%BB%A4",
+      "productKey": null,
+      "summary": "PC방·데스크 셋업 입문용으로 인기 있는 제닉스 TITAN V2 스피커가 90일 최저가를 갱신했습니다. 15,900원이면 부담 없이 책상 위 스피커를 장만할 수 있습니다.",
+      "tips": [
+        "네이버 쇼핑 최저가 판매처가 공식몰인지 확인하고 배송비를 포함해 비교하세요.",
+        "USB 전원 방식이라 PC·모니터 USB 포트에 바로 연결할 수 있습니다."
+      ],
+      "cautions": [
+        "저음이 강한 편은 아니어서 영화·음악 감상용보다는 일상용으로 적합합니다."
+      ],
+      "compare": "같은 가격대 스피커는 보통 17,000~25,000원 선입니다. 15,900원은 최근 90일 최저가입니다.",
+      "score": 63,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "ottogi-grilled-fish",
+      "name": "오뚜기 렌지에 돌려먹는 생선구이 8개입",
+      "spec": "2가지 맛 선택 · 총 16개",
+      "brand": "오뚜기",
+      "category": "living-food",
+      "platform": "naver",
+      "emoji": "🐟",
+      "price": 27000,
+      "originalPrice": 42400,
+      "discountRate": 36,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 36.3,
+        "note": "시세 42,400원 대비 15,400원 ↓",
+        "avgPrice": 42400,
+        "lowPrice": 27000
+      },
+      "url": "https://search.shopping.naver.com/search/all?query=%EC%98%A4%EB%9A%9C%EA%B8%B0%20%EB%A0%8C%EC%A7%80%EC%97%90%20%EB%8F%8C%EB%A0%A4%EB%A8%B9%EB%8A%94%20%EC%83%9D%EC%84%A0%EA%B5%AC%EC%9D%B4%2016%EA%B0%9C",
+      "productKey": null,
+      "summary": "전자레인지로 2~3분이면 되는 오뚜기 생선구이 16개 구성이 27,000원입니다. 고등어·삼치·연어 등 맛을 섞어 고를 수 있어 반찬 고민을 줄여 줍니다.",
+      "tips": [
+        "맛 구성(고등어·삼치·연어·임연수 등)에 따라 가격이 다를 수 있으니 옵션별 단가를 비교하세요.",
+        "16개 기준 개당 1,688원으로, 편의점 생선구이(개당 3,000원 전후)보다 저렴합니다."
+      ],
+      "cautions": [
+        "냉동 보관 상품이라 해동 후 재냉동은 피하고, 전자레인지 조리 시간을 지켜 주세요."
+      ],
+      "compare": "8개입 2세트 기준 시세는 4만 원 안팎입니다. 27,000원은 36% 할인으로 저렴한 편입니다.",
+      "score": 76,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "baristarules-latte",
+      "name": "바리스타룰스 로어슈거 에스프레소 라떼",
+      "spec": "250ml × 10개",
+      "brand": "바리스타룰스",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "☕",
+      "price": 12700,
+      "originalPrice": 16471,
+      "discountRate": 23,
+      "priceNote": null,
+      "unitPrice": "100ml당 508원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 22.0,
+        "note": "평균가 16,471원 대비 3,771원 ↓ · 100ml당 508원",
+        "avgPrice": 16471,
+        "lowPrice": 12700
+      },
+      "url": "https://www.coupang.com/np/search?q=%EB%B0%94%EB%A6%AC%EC%8A%A4%ED%83%80%EB%A3%B0%EC%8A%A4%20%EB%A1%9C%EC%96%B4%EC%8A%88%EA%B1%B0%20%EC%97%90%EC%8A%A4%ED%94%84%EB%A0%88%EC%86%8C%20%EB%9D%BC%EB%96%BC%20250ml%2010%EA%B0%9C",
+      "productKey": null,
+      "summary": "당을 줄인 로어슈거 에스프레소 라떼 10개입이 평균가보다 3,771원 저렴합니다. 로켓프레시라 장보기할 때 함께 담기 좋습니다.",
+      "tips": [
+        "로켓프레시 15,000원 이상 주문 시 배송비가 무료인 경우가 있어 다른 장바구니 상품과 함께 담으세요.",
+        "단위가격은 100ml당 508원으로, 1개입(약 1,800~2,300원)보다 저렴합니다."
+      ],
+      "cautions": [
+        "냉장 배송 상품이라 배송 지역에 따라 도착 시간이 달라질 수 있습니다."
+      ],
+      "compare": "편의점 판매가(1개 2,000원 전후, 10개 2만 원)보다 훨씬 저렴합니다.",
+      "score": 78,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "illy-capsule-30",
+      "name": "일리 디카페이나토 캡슐커피",
+      "spec": "6.7g × 30개입",
+      "brand": "일리",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "☕",
+      "price": 13200,
+      "originalPrice": 19243,
+      "discountRate": 31,
+      "priceNote": null,
+      "unitPrice": "10g당 657원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 31.4,
+        "note": "평균가 19,243원 대비 6,043원 ↓ · 10g당 657원",
+        "avgPrice": 19243,
+        "lowPrice": 13200
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%9D%BC%EB%A6%AC%20%EB%94%94%EC%B9%B4%ED%8E%98%EC%9D%B4%EB%82%98%ED%86%A0%20%EC%BA%A1%EC%8A%90%EC%BB%A4%ED%94%BC%2030%EA%B0%9C%EC%9E%85",
+      "productKey": null,
+      "summary": "일리 디카페인 캡슐커피 30개입이 13,200원으로 역대급 핫딜 구간입니다. 카페인 부담을 줄이고 싶은 커피 애호가에게 좋은 기회입니다.",
+      "tips": [
+        "내 캡슐 머신(일리/네스프레소 호환 여부)과 호환되는지 확인하세요.",
+        "개당 440원으로, 국내 정품 캡슐(개당 600~900원)보다 저렴합니다."
+      ],
+      "cautions": [
+        "캡슐 보관은 직사광선을 피하고 개봉 후 빠르게 드시는 것이 좋습니다."
+      ],
+      "compare": "개당 440원은 디카페인 캡슐 기준 최저 수준입니다. 평소 19,000원 안팎에 거래됩니다.",
+      "score": 83,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "downy-whitetea-760",
+      "name": "다우니 위드 레노아 향기부스터 화이트티향 리필",
+      "spec": "760g × 1개",
+      "brand": "다우니",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🧺",
+      "price": 19490,
+      "originalPrice": 22940,
+      "discountRate": 15,
+      "priceNote": null,
+      "unitPrice": "100g당 2,564원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 15.0,
+        "note": "7일 전 22,940원 → 오늘 19,490원 · 100g당 2,564원",
+        "avgPrice": 22940,
+        "lowPrice": 19490
+      },
+      "url": "https://www.coupang.com/np/search?q=%EB%8B%A4%EC%9A%B0%EB%8B%88%20%EC%9C%84%EB%93%9C%20%EB%A0%88%EB%85%B8%EC%95%84%20%ED%96%A5%EA%B8%B0%EB%B6%80%EC%8A%A4%ED%84%B0%20%ED%99%94%EC%9D%B4%ED%8A%B8%ED%8B%B0%ED%96%A5%20760g",
+      "productKey": null,
+      "summary": "다우니 향기부스터 화이트티향 리필 760g이 역대 최저가입니다. 세탁할 때 향을 오래 유지하고 싶을 때 한 통 두기 좋습니다.",
+      "tips": [
+        "향기부스터는 세탁조에 직접 넣는 제품이라 사용량을 용기 뚜껑으로 계량하세요.",
+        "12개입 대용량보다 리필 1개가 단위가격이 낮을 때가 있어 비교해 보세요."
+      ],
+      "cautions": [
+        "향이 강한 편이라 아기·민감한 피부가 있다면 소량 사용을 권장합니다."
+      ],
+      "compare": "평소 22,000~23,000원 선입니다. 19,000원대는 역대 최저 구간입니다.",
+      "score": 74,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "pulmuone-rice-tteok",
+      "name": "풀무원 식감 혁신 본격 쌀떡볶이 마포식 꾸덕양념",
+      "spec": "2인분 420g × 5개",
+      "brand": "풀무원",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🍜",
+      "price": 16200,
+      "originalPrice": 22354,
+      "discountRate": 28,
+      "priceNote": null,
+      "unitPrice": "100g당 771원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 27.5,
+        "note": "7일 전 22,354원 → 오늘 16,200원 · 100g당 771원",
+        "avgPrice": 22354,
+        "lowPrice": 16200
+      },
+      "url": "https://www.coupang.com/np/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%20%EC%8C%80%EB%96%A1%EB%B3%B6%EC%9D%B4%20%EB%A7%88%ED%8F%AC%EC%8B%9D%20%EA%BE%B8%EB%8D%95%EC%96%91%EB%85%90%20420g",
+      "productKey": null,
+      "summary": "풀무원 쌀떡볶이 마포식 꾸덕양념 5개입이 역대 최저가입니다. 2인분 기준 3,240원으로, 집에서 간단히 떡볶이를 즐기기 좋습니다.",
+      "tips": [
+        "로켓프레시 냉동 상품이라 다른 냉동 장보기와 함께 묶어 배송비를 아끼세요.",
+        "자주 먹는다면 5개입 가격이 단품보다 20% 이상 저렴합니다."
+      ],
+      "cautions": [
+        "냉동 보관 상품으로 해동 후 재냉동은 피하세요."
+      ],
+      "compare": "편의점·마트 즉석 떡볶이는 1~2인분에 4,000~6,000원 선입니다. 2인분 3,240원은 저렴합니다.",
+      "score": 79,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "pulmuone-sundubu",
+      "name": "풀무원 고농도 진한 순두부",
+      "spec": "350g × 2개",
+      "brand": "풀무원",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🥣",
+      "price": 2280,
+      "originalPrice": 3839,
+      "discountRate": 41,
+      "priceNote": null,
+      "unitPrice": "100g당 326원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 40.6,
+        "note": "7일 전 3,839원 → 오늘 2,280원 · 100g당 326원",
+        "avgPrice": 3839,
+        "lowPrice": 2280
+      },
+      "url": "https://www.coupang.com/np/search?q=%ED%92%80%EB%AC%B4%EC%9B%90%20%EA%B3%A0%EB%86%8D%EB%8F%84%20%EC%A7%84%ED%95%9C%20%EC%88%9C%EB%91%90%EB%B6%80%20350g",
+      "productKey": null,
+      "summary": "풀무원 순두부 2개입이 2,280원으로 40% 넘게 내렸습니다. 단위가격 100g당 326원으로 마트보다 저렴합니다.",
+      "tips": [
+        "로켓프레시 최소 주문 금액(보통 15,000원)을 채울 때 함께 담기 좋은 상품입니다.",
+        "냉장 유통기한이 짧으니 배송일 기준으로 소비 일정을 잡으세요."
+      ],
+      "cautions": [
+        "유통기한이 짧은 신선식품이라 도착 후 바로 냉장 보관하세요."
+      ],
+      "compare": "대형마트 순두부는 보통 1개 1,500~2,000원입니다. 2개 2,280원은 저렴합니다.",
+      "score": 68,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "harim-chicken",
+      "name": "하림 자연실록 무항생제 인증 닭가슴살 (냉장)",
+      "spec": "400g × 1개",
+      "brand": "하림",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🍗",
+      "price": 4950,
+      "originalPrice": 5930,
+      "discountRate": 17,
+      "priceNote": null,
+      "unitPrice": "100g당 1,238원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 16.5,
+        "note": "7일 전 5,930원 → 오늘 4,950원 · 100g당 1,238원",
+        "avgPrice": 5930,
+        "lowPrice": 4950
+      },
+      "url": "https://www.coupang.com/np/search?q=%ED%95%98%EB%A6%BC%20%EC%9E%90%EC%97%B0%EC%8B%A4%EB%A1%9D%20%EB%AC%B4%ED%95%AD%EC%83%9D%EC%A0%9C%20%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%20400g",
+      "productKey": null,
+      "summary": "무항생제 인증 하림 닭가슴살 400g이 4,950원으로 역대 최저가입니다. 단백질 식단·식사 준비용으로 부담 없는 가격입니다.",
+      "tips": [
+        "로켓프레시 냉장 상품은 주문 후 다음 날 배송이 기본이니 식단 날짜에 맞춰 주문하세요.",
+        "100g당 1,238원으로, 국내산 냉장 닭가슴살 시세(1,500~2,000원)보다 저렴합니다."
+      ],
+      "cautions": [
+        "냉장 상품이라 도착 즉시 냉장 보관하고 유통기한을 확인하세요."
+      ],
+      "compare": "국내산 냉장 닭가슴살 100g당 1,500~2,000원 선이 보통입니다. 1,238원은 저렴한 편입니다.",
+      "score": 75,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "goodfeel-pad",
+      "name": "좋은느낌 오리지널 생리대 날개형 슈퍼롱",
+      "spec": "20개입 × 3개",
+      "brand": "좋은느낌",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🌸",
+      "price": 16830,
+      "originalPrice": 19448,
+      "discountRate": 13,
+      "priceNote": null,
+      "unitPrice": "1개당 281원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 13.5,
+        "note": "7일 전 19,448원 → 오늘 16,830원 · 1개당 281원",
+        "avgPrice": 19448,
+        "lowPrice": 16830
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%A2%8B%EC%9D%80%EB%8A%90%EB%82%8C%20%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%20%EC%83%9D%EB%A6%AC%EB%8C%80%20%EB%82%A0%EA%B0%9C%ED%98%95%20%EC%8A%88%ED%8D%BC%EB%A1%B1%2020%EA%B0%9C%EC%9E%85%203%EA%B0%9C",
+      "productKey": null,
+      "summary": "좋은느낌 오리지널 슈퍼롱 20입 3개가 역대 최저가입니다. 1개당 281원으로 다이소·마트 단가보다 저렴합니다.",
+      "tips": [
+        "생리대는 유통기한이 넉넉한 편이라 자주 쓰는 사이즈면 묶어 사도 좋습니다.",
+        "슈퍼롱 외 다른 길이(중형·대형) 옵션의 단가도 함께 비교해 보세요."
+      ],
+      "cautions": [
+        "개봉 후에는 먼지가 들어가지 않게 밀봉 보관하세요."
+      ],
+      "compare": "마트 판매가는 20입 1팩에 7,000~8,000원 선입니다. 1개당 281원은 저렴한 편입니다.",
+      "score": 72,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "arofume-capsule",
+      "name": "아로퓸 5in1 퍼퓸 퓨어블라썸 캡슐세탁세제",
+      "spec": "30개입 × 12g",
+      "brand": "아로퓸",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🧼",
+      "price": 12510,
+      "originalPrice": 14534,
+      "discountRate": 14,
+      "priceNote": null,
+      "unitPrice": "1개입당 417원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 13.9,
+        "note": "7일 전 14,534원 → 오늘 12,510원 · 1개입당 417원",
+        "avgPrice": 14534,
+        "lowPrice": 12510
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%95%84%EB%A1%9C%ED%93%B8%205in1%20%EC%BA%A1%EC%8A%90%EC%84%B8%ED%83%81%EC%84%B8%EC%A0%9C%2030%EA%B0%9C%EC%9E%85",
+      "productKey": null,
+      "summary": "캡슐세탁세제 30개입이 역대 최저가입니다. 한 번에 한 알씩 넣어 편하고, 1개입당 417원으로 가성비가 좋습니다.",
+      "tips": [
+        "세탁량에 따라 1~2알을 넣으니 실제 사용 횟수를 계산해 단가를 비교하세요.",
+        "쿠팡 앱 쿠폰(세탁세제 카테고리)이 있으면 추가 할인이 가능합니다."
+      ],
+      "cautions": [
+        "캡슐을 자르거나 터뜨리지 말고, 아이 손이 닿지 않는 곳에 보관하세요."
+      ],
+      "compare": "동급 캡슐세탁세제는 1개입당 450~700원 선입니다. 417원은 저렴한 편입니다.",
+      "score": 69,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "samyuk-soymilk",
+      "name": "삼육두유 A",
+      "spec": "950ml × 12개",
+      "brand": "삼육두유",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🥛",
+      "price": 19890,
+      "originalPrice": 27690,
+      "discountRate": 28,
+      "priceNote": null,
+      "unitPrice": "100ml당 174원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 28.2,
+        "note": "7일 전 27,690원 → 오늘 19,890원 · 100ml당 174원",
+        "avgPrice": 27690,
+        "lowPrice": 19890
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%82%BC%EC%9C%A1%EB%91%90%EC%9C%A0%20A%20950ml%2012%EA%B0%9C",
+      "productKey": null,
+      "summary": "삼육두유 A 950ml 12개가 28% 할인된 19,890원입니다. 100ml당 174원으로, 매일 두유를 마시는 집이라면 부담이 적습니다.",
+      "tips": [
+        "대용량 12개가 부담되면 6개·24개 구성의 단위가격도 비교해 보세요.",
+        "로켓배송(무료) 상품인지 배송비 포함 여부를 확인하세요."
+      ],
+      "cautions": [
+        "개봉 후에는 냉장 보관하고 빨리 드세요."
+      ],
+      "compare": "같은 제품은 보통 24,000~28,000원 선입니다. 19,890원은 역대 최저 구간입니다.",
+      "score": 77,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "valakis-yogurt",
+      "name": "불가리스 유당제로 요거트 복숭아",
+      "spec": "80g × 24개",
+      "brand": "남양유업",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🍑",
+      "price": 11940,
+      "originalPrice": 22880,
+      "discountRate": 48,
+      "priceNote": null,
+      "unitPrice": "10g당 62원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 47.8,
+        "note": "7일 전 22,880원 → 오늘 11,940원 · 10g당 62원",
+        "avgPrice": 22880,
+        "lowPrice": 11940
+      },
+      "url": "https://www.coupang.com/np/search?q=%EB%B6%88%EA%B0%80%EB%A6%AC%EC%8A%A4%20%EC%9C%A0%EB%8B%B9%EC%A0%9C%EB%A1%9C%20%EC%9A%94%EA%B1%B0%ED%8A%B8%20%EB%B3%B5%EC%88%AD%EC%95%84%2080g%2024%EA%B0%9C",
+      "productKey": null,
+      "summary": "불가리스 유당제로 요거트 24개입이 절반 가격(11,940원)으로 내려왔습니다. 유당불내증이 있거나 당 부담을 줄이고 싶은 분께 좋습니다.",
+      "tips": [
+        "개당 498원으로, 편의점 판매가(1개 1,200~1,500원)보다 크게 저렴합니다.",
+        "로켓프레시 냉장 배송이므로 받는 날 냉장고 공간을 미리 비워 두세요."
+      ],
+      "cautions": [
+        "유통기한이 짧은 냉장 요거트입니다. 24개를 다 먹을 수 있는지 확인 후 구매하세요."
+      ],
+      "compare": "평소 22,000원 안팎입니다. 11,940원은 역대 최저 수준으로, 24개입 기준 절반 가격입니다.",
+      "score": 80,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "kommet-kitchentowel",
+      "name": "코멧 천연펄프 키친타올 롤형 2겹 130매",
+      "spec": "6롤",
+      "brand": "코멧",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🧻",
+      "price": 3990,
+      "originalPrice": null,
+      "discountRate": 0,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "12월 30일 22시 확인 특가 · 6롤 3,990원",
+        "avgPrice": null,
+        "lowPrice": 3990
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%BD%94%EB%A9%A7%20%EC%B2%9C%EC%97%B0%ED%8E%84%ED%94%84%20%ED%82%A4%EC%B9%9C%ED%83%80%EC%98%AC%20130%EB%A7%A4%206%EB%A1%A4",
+      "productKey": null,
+      "summary": "코멧 키친타올 6롤이 3,990원 특가로 올라왔습니다. 1롤당 665원으로, 부엌 필수품을 저렴하게 채우기 좋습니다.",
+      "tips": [
+        "로켓배송 묶음 배송 시 3,990원이라 다른 생필품과 함께 담으면 배송비 부담이 없습니다.",
+        "롤당 매수(130매)와 2겹 두께를 다른 제품과 비교해 보세요."
+      ],
+      "cautions": [
+        "특가 재고가 소진되면 가격이 올라갈 수 있습니다."
+      ],
+      "compare": "코멧 키친타올 6롤은 보통 5,000~6,000원 선입니다. 3,990원은 특가 기준 저렴합니다.",
+      "score": 66,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "clean-country-tissue",
+      "name": "깨끗한나라 순수 프리미엄 더 퍼스트 천연펄프 3겹 고급롤화장지",
+      "spec": "골드박스 당일특가",
+      "brand": "깨끗한나라",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🧻",
+      "price": 21500,
+      "originalPrice": null,
+      "discountRate": 0,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 0,
+        "note": "골드박스 당일특가 · 오늘(12/31) 23:59 마감",
+        "avgPrice": null,
+        "lowPrice": 21500
+      },
+      "url": "https://www.coupang.com/np/search?q=%EA%B9%A8%EB%81%97%ED%95%9C%EB%82%98%EB%9D%BC%20%EC%88%9C%EC%88%98%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EB%8D%94%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%203%EA%B2%B9%20%EB%A1%A4%ED%99%94%EC%9E%A5%EC%A7%80",
+      "productKey": null,
+      "summary": "깨끗한나라 프리미엄 3겹 롤화장지가 오늘의 골드박스 당일특가입니다. 매일 오전 7시에 갱신되는 특가라 오늘 안에 결제해야 합니다.",
+      "tips": [
+        "롤당 단가와 총 롤 수(구성)를 확인해 다른 묶음 상품과 비교하세요.",
+        "골드박스 특가는 자정이 지나면 종료되니 장바구니에 담아 두고 최종 금액을 확인하세요."
+      ],
+      "cautions": [
+        "당일특가 재고 소진 시 가격이 원복될 수 있습니다."
+      ],
+      "compare": "같은 3겹 프리미엄 화장지 30롤 구성은 보통 2만 원 중반~3만 원 선입니다. 골드박스 특가 기준 저렴한 편입니다.",
+      "score": 67,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "cheonsuman-rice",
+      "name": "천수만 2026년산 햅쌀 간척지쌀 백미 상등급",
+      "spec": "10kg",
+      "brand": "천수만",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🌾",
+      "price": 29900,
+      "originalPrice": null,
+      "discountRate": 0,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 0,
+        "note": "12월 31일 9시 확인 특가 · 10kg 29,900원",
+        "avgPrice": null,
+        "lowPrice": 29900
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%B2%9C%EC%88%98%EB%A7%8C%202026%EB%85%84%EC%82%B0%20%ED%96%85%EC%8C%80%20%EA%B0%84%EC%B2%99%EC%A7%80%EC%8C%80%20%EB%B0%B1%EB%AF%B8%2010kg",
+      "productKey": null,
+      "summary": "2026년산 햅쌀 10kg이 29,900원에 나왔습니다. 10kg 기준 3만 원 이하는 최근 쌀값 흐름에서 저렴한 편입니다.",
+      "tips": [
+        "2026년산·상등급 표기를 확인하고, 산지·도정일을 상품 상세에서 확인하세요.",
+        "햅쌀은 도정일이 최근일수록 밥맛이 좋습니다."
+      ],
+      "cautions": [
+        "쌀은 습기·직사광선을 피해 서늘한 곳에 보관하고, 개봉 후 2~4주 안에 드시는 것이 좋습니다."
+      ],
+      "compare": "국내산 10kg 쌀은 보통 3만~4만 원대입니다. 29,900원은 저렴한 편입니다.",
+      "score": 64,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "pantene-conditioner",
+      "name": "팬틴 극손상케어 컨디셔너",
+      "spec": "1.8L × 1개",
+      "brand": "팬틴",
+      "category": "beauty-health",
+      "platform": "coupang",
+      "emoji": "🧴",
+      "price": 16060,
+      "originalPrice": 18900,
+      "discountRate": 15,
+      "priceNote": null,
+      "unitPrice": "100ml당 892원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 15.0,
+        "note": "7일 전 18,900원 → 오늘 16,060원 · 100ml당 892원",
+        "avgPrice": 18900,
+        "lowPrice": 16060
+      },
+      "url": "https://www.coupang.com/np/search?q=%ED%8C%AC%ED%8B%B4%20%EA%B7%B9%EC%86%90%EC%83%81%EC%BC%80%EC%96%B4%20%EC%BB%A8%EB%94%94%EC%85%94%EB%84%88%201.8L",
+      "productKey": null,
+      "summary": "팬틴 극손상케어 컨디셔너 대용량 1.8L가 역대 최저가입니다. 온 가족이 쓰는 대용량이라 100ml당 892원으로 가성비가 좋습니다.",
+      "tips": [
+        "샴푸와 함께 세트 할인이 있는지(번들 가격) 비교해 보세요.",
+        "대용량 1.8L는 펌프를 따로 사면 쓰기 편합니다."
+      ],
+      "cautions": [
+        "향·성분이 맞지 않을 수 있으니 민감한 두피는 소량 테스트 후 사용하세요."
+      ],
+      "compare": "같은 제품 1.8L는 보통 18,000~21,000원 선입니다. 16,000원대는 역대 최저 구간입니다.",
+      "score": 70,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "doctorsbest-glucosamine",
+      "name": "닥터스베스트 글루코사민 콘드로이틴 MSM + 히알루론산 베지캡슐",
+      "spec": "150정 × 1개",
+      "brand": "닥터스베스트",
+      "category": "beauty-health",
+      "platform": "coupang",
+      "emoji": "💊",
+      "price": 29060,
+      "originalPrice": 31881,
+      "discountRate": 9,
+      "priceNote": null,
+      "unitPrice": "1정당 194원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 8.8,
+        "note": "7일 전 31,881원 → 오늘 29,060원 · 1정당 194원",
+        "avgPrice": 31881,
+        "lowPrice": 29060
+      },
+      "url": "https://www.coupang.com/np/search?q=%EB%8B%A5%ED%84%B0%EC%8A%A4%EB%B2%A0%EC%8A%A4%ED%8A%B8%20%EA%B8%80%EB%A3%A8%EC%BD%94%EC%82%AC%EB%AF%BC%20%EC%BD%98%EB%93%9C%EB%A1%9C%EC%9D%B4%ED%8B%B4%20MSM%20150%EC%A0%95",
+      "productKey": null,
+      "summary": "관절 건강 보조제로 인기 있는 닥터스베스트 글루코사민 콘드로이틴 MSM 150정이 역대 최저가입니다. 로켓직구로 빠르게 받을 수 있습니다.",
+      "tips": [
+        "섭취 방법(1일 2~3정)과 총 섭취 일수를 확인해 단가를 비교하세요.",
+        "로켓직구는 관부가세 기준(150달러) 이내라 추가 세금이 없습니다."
+      ],
+      "cautions": [
+        "건강기능식품은 의약품이 아니며, 복용 중인 약이 있으면 전문가와 상담하세요. 해외 원료 표기를 확인하세요."
+      ],
+      "compare": "같은 제품은 보통 31,000~35,000원 선입니다. 29,060원은 역대 최저 구간입니다.",
+      "score": 73,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "aromatica-bodywash",
+      "name": "아로마티카 어웨이크닝 바디워시 페퍼민트 유칼립투스",
+      "spec": "300ml × 2개",
+      "brand": "아로마티카",
+      "category": "beauty-health",
+      "platform": "coupang",
+      "emoji": "🌿",
+      "price": 25000,
+      "originalPrice": 37920,
+      "discountRate": 34,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 34.1,
+        "note": "최고가 37,920원 대비 34.1% ↓ · 현재가가 역대 최저가",
+        "avgPrice": 37920,
+        "lowPrice": 25000
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%95%84%EB%A1%9C%EB%A7%88%ED%8B%B0%EC%B9%B4%20%EC%96%B4%EC%9B%A8%EC%9D%B4%ED%81%AC%EB%8B%9D%20%EB%B0%94%EB%94%94%EC%9B%8C%EC%8B%9C%20%ED%8E%98%ED%8D%BC%EB%AF%BC%ED%8A%B8%20%EC%9C%A0%EC%B9%BC%EB%A6%BD%ED%88%AC%EC%8A%A4",
+      "productKey": null,
+      "summary": "아로마티카 시그니처 바디워시 2개 구성이 25,000원으로 역대 최저가입니다. 상쾌한 페퍼민트·유칼립투스 향으로 샤워 후 개운함이 오래갑니다.",
+      "tips": [
+        "2개입은 1개당 12,500원으로, 단품(보통 19,000~22,000원)보다 훨씬 저렴합니다.",
+        "쿠팡 앱 카테고리 쿠폰이 있으면 추가 할인도 확인하세요."
+      ],
+      "cautions": [
+        "페퍼민트·유칼립투스 성분이 피부가 민감한 분에게는 자극이 될 수 있습니다."
+      ],
+      "compare": "단품 1개 가격이 2만 원 안팎이라 2개 25,000원은 사실상 반값 수준입니다.",
+      "score": 78,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "tena-pad",
+      "name": "테나 레이디 요실금 패드 미니",
+      "spec": "20개입 × 3개",
+      "brand": "테나",
+      "category": "beauty-health",
+      "platform": "coupang",
+      "emoji": "🩷",
+      "price": 18840,
+      "originalPrice": 27000,
+      "discountRate": 30,
+      "priceNote": null,
+      "unitPrice": "1개당 314원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 30.2,
+        "note": "7일 전 27,000원 → 오늘 18,840원 · 1개당 314원",
+        "avgPrice": 27000,
+        "lowPrice": 18840
+      },
+      "url": "https://www.coupang.com/np/search?q=%ED%85%8C%EB%82%98%20%EB%A0%88%EC%9D%B4%EB%94%94%20%EC%9A%94%EC%8B%A4%EA%B8%88%20%ED%8C%A8%EB%93%9C%20%EB%AF%B8%EB%8B%88%2020%EA%B0%9C%EC%9E%85%203%EA%B0%9C",
+      "productKey": null,
+      "summary": "테나 요실금 패드 미니 20입 3개가 30% 할인된 18,840원입니다. 1개당 314원으로 부담 없이 쓸 수 있습니다.",
+      "tips": [
+        "미니·롱 등 흡수량 옵션의 단가를 함께 비교해 필요에 맞게 고르세요.",
+        "정기적으로 쓰는 제품이라면 6개입 등 대용량 단가도 확인해 보세요."
+      ],
+      "cautions": [
+        "피부가 민감한 경우 사용 후 이상이 있으면 사용을 중단하세요."
+      ],
+      "compare": "같은 제품은 27,000원 전후에 거래됩니다. 18,840원은 역대 최저 수준입니다.",
+      "score": 65,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "panelle-concealer",
+      "name": "파넬 시카마누 스킨핏 커버 컨실러",
+      "spec": "5g · 21호 핑크베이지",
+      "brand": "파넬",
+      "category": "beauty-health",
+      "platform": "coupang",
+      "emoji": "💄",
+      "price": 9970,
+      "originalPrice": 16500,
+      "discountRate": 40,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "watch"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "up",
+        "changePct": 103.5,
+        "note": "과거 역대 최저가 4,900원 대비 현재가 103% 높음 · 지켜보기",
+        "avgPrice": 16500,
+        "lowPrice": 4900
+      },
+      "url": "https://www.coupang.com/np/search?q=%ED%8C%8C%EB%84%AC%20%EC%8B%9C%EC%B9%B4%EB%A7%88%EB%88%84%20%EC%8A%A4%ED%82%A8%ED%95%8F%20%EC%BB%A4%EB%B2%84%20%EC%BB%A8%EC%8B%A4%EB%9F%AC%2021%ED%98%B8",
+      "productKey": null,
+      "summary": "정가(16,500원) 대비 40% 싼 건 맞지만, 이 상품의 역대 최저가는 4,900원이었습니다. 지금은 '역대 최저가'가 아니므로 서두르지 말고 가격을 지켜보는 편이 좋습니다.",
+      "tips": [
+        "폴센트 등 가격 추적 앱에서 '4,900원 이하 알림'을 걸어 두고 기다리는 방법이 있습니다.",
+        "쿠폰이 붙으면 8,000원대까지 내려갈 수 있으니 결제 직전 쿠폰함을 확인하세요."
+      ],
+      "cautions": [
+        "할인율이 커 보여도 과거 최저가보다 비싼 가격입니다. 정가 할인율만 보고 구매하지 마세요."
+      ],
+      "compare": "최근 평균 16,500원, 과거 최저 4,900원, 현재 9,970원. '역대 최저가' 기준으로는 아직 비쌉니다.",
+      "score": 40,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "sidiz-t20",
+      "name": "시디즈 T20 탭플러스 화이트쉘 메쉬의자 TNB200HF",
+      "spec": "화이트프레임 · 다크그레이",
+      "brand": "시디즈",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🪑",
+      "price": 185260,
+      "originalPrice": 223485,
+      "discountRate": 17,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 17.1,
+        "note": "30일 평균가 223,485원 대비 38,225원 ↓",
+        "avgPrice": 223485,
+        "lowPrice": 185260
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%8B%9C%EB%94%94%EC%A6%88%20T20%20%ED%83%AD%ED%94%8C%EB%9F%AC%EC%8A%A4%20TNB200HF",
+      "productKey": null,
+      "summary": "시디즈 T20 탭플러스 메쉬의자가 18만 원대 중반으로 역대 최저가입니다. 장시간 앉아 일하는 홈오피스·재택근무용으로 인기입니다.",
+      "tips": [
+        "조립 배송·완조립 배송 옵션의 가격 차이를 확인하세요.",
+        "가스 스프링·높이 조절 범위와 팔걸이 옵션(탭플러스) 사양을 확인하세요."
+      ],
+      "cautions": [
+        "대형 가구는 배송 기사님 방문 조립 여부를 주문 전에 확인하세요."
+      ],
+      "compare": "같은 모델은 보통 21만~24만 원대입니다. 18만 원대 중반은 역대 최저 구간입니다.",
+      "score": 85,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "armono-socks",
+      "name": "아르모노 털빠짐없는 무압박 남녀공용 수면양말 6켤레 세트",
+      "spec": "Free",
+      "brand": "아르모노",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🧦",
+      "price": 5900,
+      "originalPrice": 8310,
+      "discountRate": 29,
+      "priceNote": null,
+      "unitPrice": "1켤레당 983원",
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 29.0,
+        "note": "7일 전 8,310원 → 오늘 5,900원 · 1켤레당 983원",
+        "avgPrice": 8310,
+        "lowPrice": 5900
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%95%84%EB%A5%B4%EB%AA%A8%EB%85%B8%20%EB%AC%B4%EC%95%95%EB%B0%95%20%EC%88%98%EB%A9%B4%EC%96%91%EB%A7%90%206%EC%BC%A4%EB%A0%88",
+      "productKey": null,
+      "summary": "겨울철 필수품 수면양말 6켤레 세트가 5,900원으로 역대 최저가입니다. 발목을 조이지 않아 편안하게 자는 데 좋습니다.",
+      "tips": [
+        "6켤레 세트는 색상이 랜덤·혼합일 수 있으니 색상 옵션을 확인하세요.",
+        "1켤레당 983원으로, 다이소 양말(1켤레 1,500~2,000원)보다 저렴합니다."
+      ],
+      "cautions": [
+        "세탁 시 첫 물빠짐이 있을 수 있어 단독 세탁을 권장합니다."
+      ],
+      "compare": "같은 구성의 수면양말은 보통 8,000~12,000원 선입니다. 5,900원은 저렴한 편입니다.",
+      "score": 66,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "puma-innerwear",
+      "name": "푸마 엠보기모 이너웨어 상하세트",
+      "spec": "기모 · 상하 1세트",
+      "brand": "푸마",
+      "category": "fashion-life",
+      "platform": "gmarket",
+      "emoji": "🩳",
+      "price": 21250,
+      "originalPrice": 26690,
+      "discountRate": 20,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot",
+        "coupon"
+      ],
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 20.4,
+        "note": "시세 26,690원 대비 20.4% ↓ · 쿠폰·카드 적용 시",
+        "avgPrice": 26690,
+        "lowPrice": 21250
+      },
+      "url": "https://browse.gmarket.co.kr/search?keyword=%ED%91%B8%EB%A7%88%20%EC%97%A0%EB%B3%B4%EA%B8%B0%EB%AA%A8%20%EC%9D%B4%EB%84%88%EC%9B%A8%EC%96%B4%20%EC%83%81%ED%95%98%EC%84%B8%ED%8A%B8",
+      "productKey": null,
+      "summary": "푸마 기모 이너웨어 상하세트가 2만 원 초반입니다. 겨울철 따뜻하게 입을 이너웨어를 저렴하게 챙기기 좋습니다.",
+      "tips": [
+        "사이즈 표(허리·신장)를 확인하고, 95·100 등 사이즈별 가격이 같은지 보세요.",
+        "G마켓 12월 SUPER 중복쿠폰은 오늘(12/31) 마감입니다."
+      ],
+      "cautions": [
+        "기모 제품은 세탁 후 줄 수 있으니 첫 세탁은 찬물·단독으로 하세요."
+      ],
+      "compare": "같은 상하세트는 보통 2만 5천~3만 원대입니다. 2만 원 초반은 저렴한 편입니다.",
+      "score": 68,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "ilwol-carbon-mat",
+      "name": "일월 블랙 그라나이트 원적외선 탄소매트 싱글",
+      "spec": "싱글 · 1인용",
+      "brand": "일월",
+      "category": "fashion-life",
+      "platform": "gmarket",
+      "emoji": "🛌",
+      "price": 28570,
+      "originalPrice": 45560,
+      "discountRate": 37,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 37.3,
+        "note": "시세 45,560원 대비 37.3% ↓",
+        "avgPrice": 45560,
+        "lowPrice": 28570
+      },
+      "url": "https://browse.gmarket.co.kr/search?keyword=%EC%9D%BC%EC%9B%94%20%ED%83%84%EC%86%8C%EB%A7%A4%ED%8A%B8%20%EC%8B%B1%EA%B8%80",
+      "productKey": null,
+      "summary": "일월 탄소매트 싱글이 2만 원 후반으로 내려왔습니다. 겨울철 전기요를 새로 장만하거나 세탁용으로 하나 더 두기 좋습니다.",
+      "tips": [
+        "싱글(1인용)·더블(2인용) 사이즈와 소비전력(요금)을 확인하세요.",
+        "세탁 가능 여부와 온도 조절 단계 수를 상품 상세에서 확인하세요."
+      ],
+      "cautions": [
+        "전기요는 접어서 보관하면 단선 위험이 있으니 말아서 보관하고, 5년 이상 사용한 제품은 교체를 권장합니다."
+      ],
+      "compare": "같은 브랜드 탄소매트 싱글은 보통 4만~5만 원대입니다. 2만 8천 원대는 할인폭이 큰 편입니다.",
+      "score": 74,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "edison-steamer",
+      "name": "에디슨 국산 전자레인지 이유식 찜기",
+      "spec": "민트 · 1개",
+      "brand": "에디슨",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🍲",
+      "price": 17820,
+      "originalPrice": 33010,
+      "discountRate": 46,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 46.0,
+        "note": "최고가 33,010원 대비 46% ↓ · 현재가가 역대 최저가",
+        "avgPrice": 33010,
+        "lowPrice": 17820
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%97%90%EB%94%94%EC%8A%A8%20%EC%A0%84%EC%9E%90%EB%A0%88%EC%9D%B8%EC%A7%80%20%EC%9D%B4%EC%9C%A0%EC%8B%9D%20%EC%B0%9C%EA%B8%B0",
+      "productKey": null,
+      "summary": "에디슨 전자레인지 이유식 찜기가 역대 최저가입니다. 전자레인지만으로 이유식·간식을 쪄서 육아 중 시간을 아껴 줍니다.",
+      "tips": [
+        "내 전자레인지 크기(회전 접시 지름)와 호환되는지 확인하세요.",
+        "이유식 단계(초기·중기)에 맞는 용량인지 확인하세요."
+      ],
+      "cautions": [
+        "전자레인지 사용 시 증기가 뜨거우니 장갑을 사용하고, 냉동 재가열 시 과열에 주의하세요."
+      ],
+      "compare": "비슷한 국산 이유식 찜기는 2만 5천~3만 5천 원 선입니다. 17,820원은 역대 최저 수준입니다.",
+      "score": 72,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "chiikawa-keyring",
+      "name": "치이카와 인형 키링 (하치와레)",
+      "spec": "인형 키링 · 1개",
+      "brand": "치이카와",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🔑",
+      "price": 12500,
+      "originalPrice": 18500,
+      "discountRate": 32,
+      "priceNote": null,
+      "unitPrice": null,
+      "tags": [
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 32.4,
+        "note": "최고가 18,500원 대비 32.4% ↓ · 현재가가 역대 최저가",
+        "avgPrice": 18500,
+        "lowPrice": 12500
+      },
+      "url": "https://www.coupang.com/np/search?q=%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80%20%EC%9D%B8%ED%98%95%20%ED%82%A4%EB%A7%81%20%ED%95%98%EC%B9%98%EC%99%80%EB%A0%88",
+      "productKey": null,
+      "summary": "요즘 인기 많은 치이카와 인형 키링(하치와레)이 12,500원으로 역대 최저가입니다. 가방·에어팟 케이스 장식으로 인기입니다.",
+      "tips": [
+        "정품(라이선스) 여부와 캐릭터 종류(우사기·하치와레·모몽가)를 확인하세요.",
+        "선물용이라면 배송 포장 옵션을 확인하세요."
+      ],
+      "cautions": [
+        "해외 판매자의 병행·모조품이 섞일 수 있어 '정품' 표기와 판매자를 확인하세요."
+      ],
+      "compare": "같은 키링은 보통 1만 8천~2만 원대에 거래됩니다. 12,500원은 저렴한 편입니다.",
+      "score": 62,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "youtube-premium-lite",
+      "name": "유튜브 프리미엄 라이트 (월 구독)",
+      "spec": "웹·Android 결제 기준",
+      "brand": "YouTube",
+      "category": "digital-sub",
+      "platform": "official",
+      "emoji": "▶️",
+      "price": 8500,
+      "originalPrice": 14900,
+      "discountRate": 43,
+      "priceNote": "월 구독료",
+      "unitPrice": null,
+      "tags": [
+        "tip"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "2026년 1월 30일 출시 · 프리미엄(14,900원) 대비 월 6,400원 ↓",
+        "avgPrice": 14900,
+        "lowPrice": 8500
+      },
+      "url": "https://www.youtube.com/premium/",
+      "productKey": null,
+      "summary": "광고 없는 유튜브 시청만 필요하다면 '프리미엄 라이트'(월 8,500원)가 답입니다. 일반 프리미엄(14,900원)보다 월 6,400원 저렴하며, 유튜브 뮤직과 쇼츠·음악 광고 제거가 빠집니다.",
+      "tips": [
+        "음악을 유튜브 뮤직으로 자주 듣는다면 일반 프리미엄(14,900원)이 맞습니다.",
+        "구글플레이·웹에서 결제해야 8,500원이며, 앱스토어 결제는 금액이 다를 수 있습니다."
+      ],
+      "cautions": [
+        "라이트 요금제는 음악 콘텐츠·쇼츠에 광고가 붙고 유튜브 뮤직이 포함되지 않습니다."
+      ],
+      "compare": "프리미엄 개인 14,900원, 라이트 8,500원, 뮤직 프리미엄 11,990원(2026년 12월 기준).",
+      "score": 76,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "youtube-premium-web",
+      "name": "유튜브 프리미엄 개인 — 웹 결제가 iOS 앱보다 저렴",
+      "spec": "웹·Android 결제 기준",
+      "brand": "YouTube",
+      "category": "digital-sub",
+      "platform": "official",
+      "emoji": "📱",
+      "price": 14900,
+      "originalPrice": 19500,
+      "discountRate": 24,
+      "priceNote": "월 구독료",
+      "unitPrice": null,
+      "tags": [
+        "tip"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "iOS 앱 결제(19,500원) → 웹 결제(14,900원) 시 월 4,600원 절약",
+        "avgPrice": 19500,
+        "lowPrice": 14900
+      },
+      "url": "https://www.youtube.com/premium/",
+      "productKey": null,
+      "summary": "아이폰 앱에서 유튜브 프리미엄을 결제하면 월 19,500원, 웹에서 결제하면 14,900원입니다. 결제 경로만 바꿔도 월 4,600원, 1년이면 55,200원을 아낍니다.",
+      "tips": [
+        "이미 앱으로 결제 중이라면 남은 기간을 쓰고, 다음 결제 전에 웹에서 다시 구독하세요.",
+        "해지 후 재구독 시 혜택이 끊길 수 있으니 결제일 전날에 변경하는 것이 안전합니다."
+      ],
+      "cautions": [
+        "웹 결제로 바꿔도 구독 혜택은 동일합니다. 가족 요금제는 국내에 없습니다."
+      ],
+      "compare": "웹 14,900원 vs iOS 19,500원 vs 라이트 8,500원. 같은 혜택을 앱 결제로 사면 30% 비쌉니다.",
+      "score": 74,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "disney-annual-standard",
+      "name": "디즈니+ 스탠다드 연간 결제",
+      "spec": "연간 · 월 환산 9,583원",
+      "brand": "Disney+",
+      "category": "digital-sub",
+      "platform": "official",
+      "emoji": "🏰",
+      "price": 115000,
+      "originalPrice": 138000,
+      "discountRate": 17,
+      "priceNote": "연 구독료",
+      "unitPrice": null,
+      "tags": [
+        "tip"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "월 결제(11,500원×12=138,000원) 대비 23,000원 ↓",
+        "avgPrice": 138000,
+        "lowPrice": 115000
+      },
+      "url": "https://www.disneyplus.com/ko-kr",
+      "productKey": null,
+      "summary": "디즈니+ 스탠다드를 1년 내내 볼 계획이라면 연간 결제가 유리합니다. 연 115,000원으로 월 환산 9,583원, 월 결제보다 16.7% 저렴합니다.",
+      "tips": [
+        "중간에 해지해도 남은 기간 환불이 안 되는 경우가 많으니, 1년 이상 볼 계획일 때만 선택하세요.",
+        "디즈니+·티빙 번들(월 18,000원)과 총비용을 비교해 보세요."
+      ],
+      "cautions": [
+        "2026년 11월 10일부터 신규 가입 기준 스탠다드는 월 11,500원·연 115,000원으로 인상되었습니다.",
+        "기존 가입자는 당분간 기존 요금이 유지되지만, 해지 후 재가입하면 새 요금이 적용됩니다."
+      ],
+      "compare": "월 결제 11,500원×12개월=138,000원, 연 결제 115,000원. 1년 이상 볼 때만 연 결제가 이득입니다.",
+      "score": 75,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "netflix-ad-standard",
+      "name": "넷플릭스 광고형 스탠다드 (월 구독)",
+      "spec": "광고 포함 · 1080p · 동시 2대",
+      "brand": "Netflix",
+      "category": "digital-sub",
+      "platform": "official",
+      "emoji": "🎬",
+      "price": 7000,
+      "originalPrice": 13500,
+      "discountRate": 48,
+      "priceNote": "월 구독료",
+      "unitPrice": null,
+      "tags": [
+        "tip"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "스탠다드(13,500원) 대비 월 6,500원 ↓",
+        "avgPrice": 13500,
+        "lowPrice": 7000
+      },
+      "url": "https://www.netflix.com/kr/",
+      "productKey": null,
+      "summary": "광고를 조금 보더라도 넷플릭스를 가장 싸게 보는 방법은 광고형 스탠다드(월 7,000원)입니다. 스탠다드(13,500원)와 같은 1080p·동시 2대 시청을 지원합니다.",
+      "tips": [
+        "광고형은 일부 콘텐츠에 광고가 붙고, 다운로드 저장이 제한될 수 있습니다.",
+        "추가 회원(월 4,000원)과 함께 쓰면 가구당 비용을 더 나눌 수 있습니다."
+      ],
+      "cautions": [
+        "가구 내 공유만 허용되며, 다른 가구와의 계정 공유는 약관 위반입니다."
+      ],
+      "compare": "광고형 7,000원 / 스탠다드 13,500원 / 프리미엄 17,000원(2026년 12월 기준).",
+      "score": 73,
+      "addedAt": "2026-12-31"
+    },
+    {
+      "id": "disney-tving-bundle",
+      "name": "디즈니+ · TVING 스탠다드 번들 (월 구독)",
+      "spec": "번들 · 스탠다드 기준",
+      "brand": "Disney+ · TVING",
+      "category": "digital-sub",
+      "platform": "official",
+      "emoji": "📺",
+      "price": 18000,
+      "originalPrice": 21000,
+      "discountRate": 14,
+      "priceNote": "월 구독료",
+      "unitPrice": null,
+      "tags": [
+        "tip"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "flat",
+        "changePct": 0,
+        "note": "각각 따로 구독(21,000원) 대비 월 3,000원 ↓",
+        "avgPrice": 21000,
+        "lowPrice": 18000
+      },
+      "url": "https://www.disneyplus.com/ko-kr",
+      "productKey": null,
+      "summary": "디즈니+와 티빙을 함께 본다면 번들 요금제가 유리합니다. 디즈니+ 스탠다드(11,500원) + 티빙 스탠다드(9,500원)를 따로 내면 21,000원이지만, 번들은 월 18,000원입니다.",
+      "tips": [
+        "티빙·웨이브까지 3개를 본다면 디즈니+·티빙·웨이브 번들(21,500원)이 더 유리합니다.",
+        "번들은 해지·변경 조건이 다를 수 있으니 가입 전 안내를 확인하세요."
+      ],
+      "cautions": [
+        "번들 요금제는 프로모션 종료 후 가격이 바뀔 수 있습니다."
+      ],
+      "compare": "따로 구독 21,000원 vs 번들 18,000원. 두 서비스를 모두 볼 때만 이득이 있습니다.",
+      "score": 71,
+      "addedAt": "2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>가격레이더 — 오늘의 핫딜·역대 최저가 레이더 (2026.12.31 업데이트)</title>
+  <meta name="description" content="쿠팡·네이버·알리·11번가·G마켓의 오늘의 핫딜과 역대 최저가를 한곳에서. 할인율, 마감·재고, 단위가격, 구매 팁과 카드·쿠폰 할인 체크포인트까지 한눈에 확인하세요.">
+  <meta name="keywords" content="핫딜, 최저가, 역대 최저가, 오늘의 특가, 쿠팡 핫딜, 네이버 특가, 알리익스프레스 특가, 11번가 특가, G마켓 특가, 골드박스, 가격 추적, 가격레이더">
+  <meta name="author" content="가격레이더">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0e9f6e">
+  <link rel="canonical" href="https://priceradar.kr/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="가격레이더">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="가격레이더 — 오늘의 핫딜·역대 최저가 레이더">
+  <meta property="og:description" content="오늘 가장 싼 것만 골라주는 핫딜·최저가 레이더. 할인율·역대 최저가·마감·재고·구매 팁까지 한눈에.">
+  <meta property="og:url" content="https://priceradar.kr/">
+  <meta property="og:image" content="https://priceradar.kr/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="가격레이더 — 오늘의 핫딜·역대 최저가 레이더">
+  <meta name="twitter:description" content="쿠팡·네이버·알리·11번가·G마켓의 오늘의 핫딜과 역대 최저가를 한곳에서.">
+  <meta name="twitter:image" content="https://priceradar.kr/assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Pretendard (CDN, 실패 시 시스템 한글 폰트로 자동 대체) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+
+  <!-- 테마 깜빡임 방지: 렌더 전에 저장된 테마 적용 -->
+  <script>
+    (function () {
+      try {
+        var k = 'priceRadar.theme', s = localStorage.getItem(k);
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (dark ? 'dark' : 'light'));
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+
+  <!-- 구조화 데이터: WebSite + Organization + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://priceradar.kr/#website",
+        "name": "가격레이더",
+        "alternateName": "Price Radar",
+        "url": "https://priceradar.kr/",
+        "inLanguage": "ko-KR",
+        "description": "쿠팡·네이버·알리·11번가·G마켓의 오늘의 핫딜과 역대 최저가를 모아 보여주는 가격 레이더.",
+        "publisher": { "@id": "https://priceradar.kr/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://priceradar.kr/?q={search_term_string}" },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://priceradar.kr/#organization",
+        "name": "가격레이더",
+        "url": "https://priceradar.kr/",
+        "logo": "https://priceradar.kr/assets/icon-512.png",
+        "description": "공개된 핫딜·가격 추적 정보를 정리해 최저가 구매 판단을 돕는 한국형 핫딜 큐레이션 사이트."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://priceradar.kr/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "가격레이더의 가격은 실시간인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 31일 저녁(KST) 기준 공개된 핫딜·가격 추적 정보를 정리한 스냅샷입니다. 자동 수집 연동 전까지는 가격·재고가 실제와 다를 수 있으므로, 결제 전 판매처에서 최종 금액을 반드시 확인하세요." }
+          },
+          {
+            "@type": "Question",
+            "name": "역대 최저가와 핫딜은 어떻게 다른가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "역대 최저가는 가격 추적 기록상 가장 낮은 가격과 현재가가 같을 때 붙는 배지입니다. 핫딜은 평소가보다 눈에 띄게 내렸거나 골드박스·당일특가·커뮤니티 인기로 올라온 딜을 뜻합니다. 과거 최저가보다 비싼 상품은 지켜보기로 표시합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "찜한 딜은 어디에 저장되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 서버로 전송되지 않으며, 브라우저나 기기를 바꾸거나 저장 데이터를 지우면 초기화됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "딜 보러가기 링크를 누르면 같은 상품이 나오나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "기본 링크는 판매처의 상품 검색 결과로 연결됩니다. 용량·색상·개수 등 옵션이 다른 상품이 섞여 보일 수 있으니 상품명과 옵션을 확인하세요. 사이트에는 쿠팡 파트너스 등 제휴 링크가 포함될 수 있으며, 이 경우 일정액의 수수료를 제공받습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "가격이 바뀌거나 품절되면 어떻게 표시되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "가격·재고는 수시로 변동됩니다. 오늘 마감 배지는 당일 자정까지, 종료됨은 마감 시간이 지난 딜을 뜻합니다. 종료된 딜은 종료 딜 숨기기 옵션으로 가릴 수 있습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "다크 모드는 어떻게 켜나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "오른쪽 위의 해·달 아이콘 버튼을 누르면 라이트 모드와 다크 모드가 전환되며, 선택한 테마는 브라우저에 저장되어 다음 방문 때도 유지됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "수익·광고 관련 고지는 무엇인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "가격레이더는 쿠팡 파트너스 등 제휴 프로그램에 참여하며, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 사이트 광고는 Google AdSense를 통해 게재됩니다. 자세한 내용은 개인정보처리방침과 이용약관을 확인하세요." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#deals">본문(오늘의 딜)으로 바로가기</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="가격레이더 홈">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="prlg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#15c08a"/><stop offset="1" stop-color="#0b7c56"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#prlg)"/>
+          <circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.4"/>
+          <circle cx="32" cy="32" r="13" fill="none" stroke="#fff" stroke-opacity=".68" stroke-width="2.4"/>
+          <path d="M32 32 L32 11 A21 21 0 0 1 50.2 21.5 Z" fill="#fff" fill-opacity=".9"/>
+          <circle cx="32" cy="32" r="3.8" fill="#fff"/>
+          <circle cx="43" cy="42" r="3.2" fill="#ffe0d3"/>
+        </svg>
+        <span class="brand-name">가격레이더</span>
+        <span class="brand-en">PRICE RADAR</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+        <a href="#deals">오늘의 딜</a>
+        <a href="#guide">쇼핑 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="contact.html">제보·문의</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> <span id="heroEyebrowText">2026년 12월 31일 목요일 · 19:45 기준 업데이트</span></p>
+          <h1 id="heroTitle">오늘 가장 싼 것만,<br><span class="hl">레이더처럼 골라드립니다</span></h1>
+          <p class="hero-desc">쿠팡 · 네이버 · 알리 · 11번가 · G마켓의 핫딜을 한곳에서. 정가 대비 할인율, 역대 최저가 여부, 마감·재고, 구매 팁까지 한눈에 확인하세요.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#deals">오늘의 딜 보기</a>
+            <a class="btn btn-ghost" href="#guide">최저가 판별법 보기</a>
+          </div>
+        </div>
+        <div class="hero-radar" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <span class="sweep"></span>
+          <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+          <span class="core"></span>
+        </div>
+      </div>
+      <div class="container">
+        <div class="stats" id="heroStats" aria-label="오늘의 딜 통계">
+          <!-- JS로 채워짐: 오늘 포착한 딜 / 역대 최저가 / 최고 할인율 / 최대 절약액 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 오늘의 핵심 최저가 ================= -->
+    <section class="container picks-section" aria-labelledby="picksTitle">
+      <div class="section-head">
+        <h2 id="picksTitle">🎯 오늘의 핵심 최저가</h2>
+        <p>에디터가 오늘 가장 먼저 확인해야 할 딜 3개를 골랐습니다. 카드를 누르면 구매 팁과 주의사항이 열립니다.</p>
+      </div>
+      <div class="picks" id="topPicks">
+        <!-- JS로 채워짐 -->
+      </div>
+    </section>
+
+    <!-- ================= 광고: 상단 배너 ================= -->
+    <div class="container">
+      <div class="ad-slot" id="adTop" data-ad-slot="TOP_BANNER" aria-label="광고">광고 영역</div>
+    </div>
+
+    <!-- ================= 오늘의 핫딜·최저가 전체 ================= -->
+    <section class="container deals-section" id="deals" aria-labelledby="dealsTitle">
+      <div class="section-head">
+        <h2 id="dealsTitle">오늘의 핫딜·최저가 전체</h2>
+        <p>카테고리·플랫폼 필터, 실시간 검색, 할인율·최저가 정렬로 오늘의 딜을 골라보세요. ♥ 버튼으로 찜한 딜만 따로 모아 볼 수 있습니다.</p>
+      </div>
+
+      <div class="toolbar" id="toolbar" role="search">
+        <div class="search-sort">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="searchInput" type="search" placeholder="상품명·브랜드·키워드로 검색 (예: 다이슨, 요거트)" autocomplete="off" enterkeyhint="search" aria-label="딜 실시간 검색">
+            <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+            <option value="recommend">추천순</option>
+            <option value="discount">할인율 높은 순</option>
+            <option value="priceAsc">최저가(낮은 가격) 순</option>
+            <option value="priceDesc">높은 가격 순</option>
+            <option value="deadline">마감 임박 순</option>
+          </select>
+        </div>
+        <div class="chip-row" id="categoryChips" role="tablist" aria-label="카테고리·찜 필터"></div>
+        <div class="chip-row chip-row--platform" id="platformChips" role="group" aria-label="플랫폼 필터"></div>
+      </div>
+
+      <div class="results-bar">
+        <p class="results-count" id="resultsCount" aria-live="polite">딜을 불러오는 중…</p>
+        <div class="results-actions">
+          <label class="switch"><input type="checkbox" id="hideEnded"><span>종료 딜 숨기기</span></label>
+          <button type="button" class="text-btn" id="resetFilters" hidden>필터 초기화</button>
+        </div>
+      </div>
+
+      <div class="deal-grid" id="dealGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-emoji" aria-hidden="true">📡</div>
+        <h3 id="emptyTitle">조건에 맞는 딜이 없습니다</h3>
+        <p id="emptyDesc">검색어를 바꾸거나 필터를 초기화해 보세요.</p>
+        <p style="margin-top:14px"><button type="button" class="btn btn-outline" id="emptyReset">전체 딜 보기</button></p>
+      </div>
+    </section>
+
+    <!-- ================= 광고: 하단 ================= -->
+    <div class="container">
+      <div class="ad-slot" id="adBottom" data-ad-slot="BOTTOM" aria-label="광고">광고 영역</div>
+    </div>
+
+    <!-- ================= 가이드 / 큐레이션 ================= -->
+    <section class="guide-section" id="guide" aria-labelledby="guideTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="guideTitle">가격레이더 쇼핑 가이드</h2>
+          <p>링크만 나열하지 않습니다. 오늘 바로 써먹을 수 있는 최저가 판별법과 결제 전 체크리스트를 정리했습니다.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="g-ico" aria-hidden="true">🧭</span>
+            <h3>오늘의 쇼핑 체크 가이드 (5단계)</h3>
+            <p>딜 카드를 눌러 구매하기 전에 아래 다섯 가지만 순서대로 확인하면 대부분의 실수를 줄일 수 있습니다.</p>
+            <ol>
+              <li><strong>마감 시간 먼저 보기</strong> — '오늘 마감'·'D-n' 배지를 확인하세요. 골드박스·당일특가처럼 매일 오전 7시에 갱신되는 딜은 그날 안에 결제해야 이 가격이 유지됩니다.</li>
+              <li><strong>정가가 아니라 '평소가'와 비교하기</strong> — 할인율은 판매자가 적은 정가 기준이라 커 보일 수 있습니다. 카드의 '평소가·시세'와 '역대 최저가'를 함께 보고, 과거 최저가보다 비싸면 '지켜보기'로 분류합니다.</li>
+              <li><strong>단위가격 계산하기</strong> — 100g당·1개당·1개입당 가격을 표시한 딜은 단위가격으로 비교하세요. 10개입이 1개입보다 비싼 경우도 있습니다.</li>
+              <li><strong>쿠폰·카드 할인까지 얹기</strong> — 상품가만 보고 결제하면 손해입니다. 결제창에서 와우회원·중복쿠폰·카드 청구할인을 차례로 확인하세요.</li>
+              <li><strong>결제 직전 금액 다시 확인</strong> — 이 사이트의 가격은 스냅샷 기준입니다. '딜 보러가기'로 이동한 판매처에서 최종 결제 금액과 옵션을 반드시 확인하세요.</li>
+            </ol>
+            <div class="example">예: 정가 16,500원 → <b>9,970원(40% 할인)</b>이어도 과거 최저가가 4,900원이었다면 '지켜보기' 배지가 붙습니다. 할인율만 보고 사지 않는 것이 핵심입니다.</div>
+          </article>
+
+          <article class="guide-card">
+            <span class="g-ico" aria-hidden="true">🔎</span>
+            <h3>역대 최저가 판별법 — 숫자 3개만 보면 됩니다</h3>
+            <p>같은 상품이라도 판매자가 적은 정가, 최근 평균 판매가, 과거 최저가는 서로 다릅니다. 진짜 싼 가격인지 판단하려면 세 숫자를 나란히 놓고 봐야 합니다.</p>
+            <ul>
+              <li><strong>정가</strong>는 판매자 표시 기준이라 할인율이 부풀려지기 쉽습니다.</li>
+              <li><strong>평소가(평균가)</strong>보다 10% 이상 내렸거나, 5% 이상 내리면서 3만 원 이상 저렴해지면 '핫딜'로 분류합니다.</li>
+              <li><strong>역대 최저가</strong>는 가격 추적 기록의 최저점과 현재가가 같을 때만 붙입니다. 최근 30일·90일 최저가와도 교차 확인하세요.</li>
+              <li>'잠깐 올렸다가 내린' 가격은 최저가로 치지 않습니다. 가격 추적 앱(폴센트·다나와 등)의 그래프로 3개월 흐름을 확인하면 확실합니다.</li>
+              <li>단, '역대 최저가'라도 사지 않아도 되는 물건이라면 소비가 아닙니다. 필요 여부를 먼저 정하세요.</li>
+            </ul>
+            <div class="example">이 페이지의 상세 모달에는 <b>평소가·시세 / 역대 최저가 / 현재가</b> 세 숫자가 항상 함께 표시됩니다.</div>
+          </article>
+
+          <article class="guide-card">
+            <span class="g-ico" aria-hidden="true">💳</span>
+            <h3>카드·쿠폰 할인 팁 (플랫폼별 체크포인트)</h3>
+            <p>같은 상품도 결제 경로에서 몇천 원이 갈립니다. 플랫폼별로 놓치기 쉬운 할인을 정리했습니다.</p>
+            <ul>
+              <li><strong>쿠팡</strong> — 골드박스(매일 07:00 갱신), 와우회원 추가 할인, 로켓프레시 최소 주문 금액(보통 15,000원)과 배송비를 함께 확인.</li>
+              <li><strong>네이버</strong> — '혜+쇼라' 같은 특가 페이지의 쿠폰·경유 혜택·포인트 적립 전후 금액을 비교.</li>
+              <li><strong>11번가 · G마켓</strong> — 앱 첫 구매 쿠폰, 중복 쿠폰, 카드 청구할인을 결제창에서 확인. 기간 한정 쿠폰은 마감일이 정해져 있습니다.</li>
+              <li><strong>알리익스프레스</strong> — 앱 코인·쿠폰에 따라 가격이 달라지고, 환율과 배송 기간(1~2주)을 감안해야 합니다.</li>
+              <li><strong>디지털 구독</strong> — 앱스토어 결제보다 웹 결제가 싼 경우가 많습니다(유튜브 프리미엄 iOS 19,500원 vs 웹 14,900원). 1년 이상 볼 서비스는 연간 결제(디즈니+ 연 115,000원)도 비교하세요.</li>
+            </ul>
+            <div class="example">카드 할인은 전월 실적·대상 카드 같은 조건이 있으니 <b>청구서에서 실제 반영 여부</b>를 꼭 확인하세요.</div>
+          </article>
+
+          <article class="guide-card">
+            <span class="g-ico" aria-hidden="true">📦</span>
+            <h3>배송비·단위가격 계산법</h3>
+            <p>표시 가격이 같아도 배송비와 최소 주문 금액에 따라 체감 가격은 달라집니다. 아래 공식 하나면 충분합니다.</p>
+            <ul>
+              <li><strong>실제 비용 = (상품가 + 배송비 − 쿠폰 − 카드 할인) ÷ 수량</strong></li>
+              <li>로켓프레시 냉장·냉동 상품은 최소 주문 금액(보통 15,000원)을 채워야 배송비가 붙지 않습니다.</li>
+              <li>'판매자 로켓' 상품은 배송비가 별도(예: 3,000원)인 경우가 있어 같은 상품의 로켓배송 가격과 비교해야 합니다.</li>
+              <li>해외직구는 배송 기간과 관부가세 과세 기준(국가·물품별로 다름)을 확인하세요.</li>
+              <li>대용량 묶음이 단위가격이 더 비싼 경우도 있으니 '1개당·100g당' 표시를 비교하세요.</li>
+            </ul>
+            <div class="example">예: 11,410원 + 배송비 3,000원 = <b>14,410원</b>. 다른 판매처의 무료배송 12,900원보다 비쌉니다.</div>
+          </article>
+        </div>
+
+        <!-- 데이터 안내 -->
+        <div class="data-notice" role="note">
+          <span class="dn-ico" aria-hidden="true">📌</span>
+          <div>
+            <b>데이터 안내</b> — <span id="dataNoticeText">이 데이터는 2026-12-31 저녁(KST) 기준 주요 핫딜·가격추적 사이트에 공개된 정보를 정리한 참고용 스냅샷입니다. 실시간 자동 수집(2단계) 연동 전까지는 가격·재고가 실제와 다를 수 있으니, 결제 전 판매처에서 최종 금액을 반드시 확인하세요.</span>
+            <br>가격레이더는 판매자가 아니며, 모든 거래는 각 판매처에서 이루어집니다. 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다.
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq" id="faq" aria-labelledby="faqTitle">
+          <h3 id="faqTitle">자주 묻는 질문 (FAQ)</h3>
+
+          <details>
+            <summary>가격레이더의 가격은 실시간인가요?</summary>
+            <div class="faq-a">2026년 12월 31일 저녁(KST) 기준 공개된 핫딜·가격 추적 정보를 정리한 스냅샷입니다. 자동 수집 연동 전까지는 가격·재고가 실제와 다를 수 있으므로, 결제 전 판매처에서 최종 금액을 반드시 확인하세요.</div>
+          </details>
+          <details>
+            <summary>역대 최저가와 핫딜은 어떻게 다른가요?</summary>
+            <div class="faq-a">역대 최저가는 가격 추적 기록상 가장 낮은 가격과 현재가가 같을 때 붙는 배지입니다. 핫딜은 평소가보다 눈에 띄게 내렸거나 골드박스·당일특가·커뮤니티 인기로 올라온 딜을 뜻합니다. 과거 최저가보다 비싼 상품은 '지켜보기'로 표시합니다.</div>
+          </details>
+          <details>
+            <summary>찜한 딜은 어디에 저장되나요?</summary>
+            <div class="faq-a">브라우저의 로컬 저장소(localStorage)에만 저장됩니다. 서버로 전송되지 않으며, 브라우저나 기기를 바꾸거나 저장 데이터를 지우면 초기화됩니다.</div>
+          </details>
+          <details>
+            <summary>딜 보러가기 링크를 누르면 같은 상품이 나오나요?</summary>
+            <div class="faq-a">기본 링크는 판매처의 상품 검색 결과로 연결됩니다. 용량·색상·개수 등 옵션이 다른 상품이 섞여 보일 수 있으니 상품명과 옵션을 확인하세요. 사이트에는 쿠팡 파트너스 등 제휴 링크가 포함될 수 있으며, 이 경우 일정액의 수수료를 제공받습니다.</div>
+          </details>
+          <details>
+            <summary>가격이 바뀌거나 품절되면 어떻게 표시되나요?</summary>
+            <div class="faq-a">가격·재고는 수시로 변동됩니다. '오늘 마감' 배지는 당일 자정까지, '종료됨'은 마감 시간이 지난 딜을 뜻합니다. 종료된 딜은 '종료 딜 숨기기' 옵션으로 가릴 수 있습니다.</div>
+          </details>
+          <details>
+            <summary>다크 모드는 어떻게 켜나요?</summary>
+            <div class="faq-a">오른쪽 위의 해·달 아이콘 버튼을 누르면 라이트 모드와 다크 모드가 전환되며, 선택한 테마는 브라우저에 저장되어 다음 방문 때도 유지됩니다.</div>
+          </details>
+          <details>
+            <summary>수익·광고 관련 고지는 무엇인가요?</summary>
+            <div class="faq-a">가격레이더는 쿠팡 파트너스 등 제휴 프로그램에 참여하며, 제휴 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 사이트 광고는 Google AdSense를 통해 게재됩니다. 자세한 내용은 <a href="privacy.html" style="color:var(--brand-strong);text-decoration:underline">개인정보처리방침</a>과 <a href="terms.html" style="color:var(--brand-strong);text-decoration:underline">이용약관</a>을 확인하세요.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="가격레이더 홈">
+            <span class="brand-name">가격레이더</span>
+            <span class="brand-en">PRICE RADAR</span>
+          </a>
+          <p class="footer-desc">오늘 가장 싼 것만 골라주는 핫딜·최저가 레이더. 쿠팡·네이버·알리·11번가·G마켓의 핫딜을 할인율, 역대 최저가, 마감·재고, 구매 팁과 함께 정리합니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>서비스</h4>
+          <ul>
+            <li><a href="index.html#deals">오늘의 딜</a></li>
+            <li><a href="index.html#guide">쇼핑 가이드</a></li>
+            <li><a href="index.html#faq">자주 묻는 질문</a></li>
+            <li><a href="about.html">서비스 소개</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>정책 · 안내</h4>
+          <ul>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="terms.html">이용약관</a></li>
+            <li><a href="contact.html">제보 · 문의</a></li>
+            <li><a href="contact.html#report">딜 제보하기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>대가성 고지</h4>
+          <p class="disclosure"><b>제휴·광고 고지</b><br><span data-disclosure>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
+          <p class="footer-desc" style="margin-top:8px">문의: <a href="mailto:contact@priceradar.kr" data-contact-email style="text-decoration:underline;color:var(--brand-strong)">contact@priceradar.kr</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> 가격레이더 (Price Radar). 본 사이트는 판매자가 아니며 모든 거래는 판매처에서 이루어집니다.</span>
+        <span id="footerUpdated">데이터 기준: 2026.12.31 19:45 스냅샷</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 상세 모달 (드로어) ================= -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

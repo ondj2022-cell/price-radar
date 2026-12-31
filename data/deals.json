@@ -2,12 +2,12 @@
   "meta": {
     "site": "가격레이더",
     "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-01T03:30:00+09:00",
+    "updatedAt": "2027-01-01T07:04:40+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
     "dataNotice": "이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트·커뮤니티 핫딜 공개 정보를 후보로 확인하고, 가격레이더용으로 새로 정리한 스냅샷입니다. 쿠팡 딜은 파트너스 링크, 네이버 딜은 직링크(수수료 없음)로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요. 각 딜 설명에 가격 확인 시점을 적었습니다.",
     "currency": "KRW",
-    "totalDeals": 72,
+    "totalDeals": 63,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -65,47 +65,6 @@
   ],
   "deals": [
     {
-      "id": "fiji-moraksella-indoor-2-1l",
-      "name": "피지 모락셀라 실내건조 세탁세제 화이트머스크향 본품 2.1L",
-      "spec": "2.1L × 1개 · 와우회원가",
-      "brand": "피지",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧺",
-      "price": 12850,
-      "originalPrice": 15800,
-      "discountRate": 19,
-      "priceNote": "와우회원가 기준 (일반 표시가와 다를 수 있음)",
-      "unitPrice": "100ml당 약 612원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 18.7,
-        "note": "네이버 최저 비교가 15,800원 대비 2,950원 ↓ · 추적 평균 13,710원보다도 저렴 · 2026-12-31 확인",
-        "avgPrice": 13710,
-        "lowPrice": 12850
-      },
-      "url": "https://www.coupang.com/vp/products/9219436965",
-      "productKey": "9219436965",
-      "summary": "겨울철 실내건조 세탁에 맞는 피지 모락셀라 2.1L 본품이 와우회원가 12,850원입니다. 100ml당 약 612원으로, 네이버 최저 비교가(15,800원)보다 2,950원 저렴합니다. 가격 확인: 2026-12-31.",
-      "tips": [
-        "와우회원가로 표시되는지 결제 화면에서 최종 금액을 확인하세요.",
-        "실내건조용이라 겨울철 방 안에서 말릴 때 냄새 걱정을 줄이는 데 초점이 맞춰진 제품입니다."
-      ],
-      "cautions": [
-        "골드박스·와우 특가는 오전 7시 교체 이후 가격이 달라질 수 있습니다.",
-        "본품 1개 구성인지, 리필 구성과 혼동하지 않았는지 옵션을 확인하세요."
-      ],
-      "compare": "표기 정가(30,900원)보다 추적 평균가 13,710원과 비교하는 게 정확합니다. 와우가 12,850원은 평균보다도 약 6% 낮습니다.",
-      "score": 84,
-      "addedAt": "2027-01-01"
-    },
-    {
       "id": "cuckoo-microwave-cmw-a201dw",
       "name": "쿠쿠 전자레인지 다이얼식 20L CMW-A201DW",
       "spec": "20L · 다이얼식 · 화이트",
@@ -144,47 +103,6 @@
       ],
       "compare": "20L 다이얼식 전자레인지는 보통 6만 원 안팎입니다. 53,810원은 평소가 대비 약 10% 저렴한 구간입니다.",
       "score": 80,
-      "addedAt": "2027-01-01"
-    },
-    {
-      "id": "happy-bath-grapefruit-910g",
-      "name": "해피바스 오리지널 컬렉션 바디워시 자몽향 910g",
-      "spec": "910g × 1개 · 골드박스",
-      "brand": "해피바스",
-      "category": "beauty-health",
-      "platform": "coupang",
-      "emoji": "🧴",
-      "price": 7750,
-      "originalPrice": 10400,
-      "discountRate": 25,
-      "priceNote": "골드박스 특가 (오전 7시 교체)",
-      "unitPrice": "100g당 약 852원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 25.5,
-        "note": "2026-12-04 확인가 10,400원 대비 2,650원 ↓ · 2026-12-31 골드박스 확인",
-        "avgPrice": 10400,
-        "lowPrice": 7750
-      },
-      "url": "https://www.coupang.com/vp/products/6511888487",
-      "productKey": "6511888487",
-      "summary": "910g 대용량 해피바스 바디워시가 골드박스 특가 7,750원입니다. 100g당 약 852원으로, 12월 초 확인가(10,400원)보다 25% 저렴합니다. 가족이 함께 쓰는 욕실용으로 부담 없는 가격입니다. 가격 확인: 2026-12-31.",
-      "tips": [
-        "대용량이라 펌프 용기에 덜어 쓰면 마지막까지 알뜰하게 쓸 수 있습니다.",
-        "자몽향 외 다른 향 옵션의 가격도 함께 비교해 보세요."
-      ],
-      "cautions": [
-        "골드박스는 매일 오전 7시에 교체돼 이후 가격이 오를 수 있습니다.",
-        "피부가 민감하면 성분표를 먼저 확인하세요."
-      ],
-      "compare": "같은 제품 910g 2입 구성은 개당 8,450원 수준으로 확인된 적이 있습니다. 7,750원은 그보다도 저렴합니다.",
-      "score": 82,
       "addedAt": "2027-01-01"
     },
     {
@@ -1686,130 +1604,6 @@
       "addedAt": "2027-01-01"
     },
     {
-      "id": "tplink-re305-wifi-extender",
-      "name": "티피링크 AC1200 와이파이 증폭기 RE305",
-      "spec": "AC1200 · 듀얼밴드 · 1개 · 골드박스",
-      "brand": "티피링크",
-      "category": "electronics",
-      "platform": "coupang",
-      "emoji": "📶",
-      "price": 18900,
-      "originalPrice": 24900,
-      "discountRate": 24,
-      "priceNote": "골드박스 와우회원가 (오전 7시 교체)",
-      "unitPrice": null,
-      "tags": [
-        "allTimeLow",
-        "hot",
-        "todayPick"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 22.7,
-        "note": "54일 평균가 24,451원 대비 5,551원 ↓ · 다나와 최저 24,130원보다 저렴 · 2026-12-31 19:36 확인",
-        "avgPrice": 24451,
-        "lowPrice": 18900
-      },
-      "url": "https://www.coupang.com/vp/products/1197787979",
-      "productKey": "1197787979",
-      "summary": "방마다 와이파이가 약할 때 꽂아 쓰는 티피링크 RE305가 골드박스 와우회원가 18,900원입니다. 평소가 24,900원, 54일 평균 24,451원보다 약 23% 낮아 추적 기간 중 가장 저렴한 구간으로 확인됐습니다. 가격 확인: 2026-12-31 19:36.",
-      "tips": [
-        "공유기와 약한 방의 중간 지점 콘센트에 꽂아야 효과가 좋습니다.",
-        "500Mbps 이하 회선에 맞는 와이파이5(AC1200) 규격입니다."
-      ],
-      "cautions": [
-        "골드박스는 2027-01-01 오전 7시에 교체돼 이후 가격이 오를 수 있습니다.",
-        "유선 포트는 100Mbps라 기가급 유선 연결용으로는 부족합니다."
-      ],
-      "compare": "다나와 최저가 24,130원, 에누리 26,120원과 비교해도 배송비 포함 18,900원이 가장 저렴합니다.",
-      "score": 88,
-      "addedAt": "2027-01-01"
-    },
-    {
-      "id": "clean-country-soonsoo-30m-30rolls",
-      "name": "깨끗한나라 순수 프리미엄 더 퍼스트 3겹 롤화장지 30m 30롤",
-      "spec": "30m × 30롤 · 천연펄프 3겹 · 와우회원가",
-      "brand": "깨끗한나라",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧻",
-      "price": 16920,
-      "originalPrice": 32900,
-      "discountRate": 49,
-      "priceNote": "와우회원가 기준 (일반회원가 21,500원)",
-      "unitPrice": "1롤당 564원 · 10m당 약 188원",
-      "tags": [
-        "allTimeLow",
-        "hot",
-        "todayPick"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 18.6,
-        "note": "90일 평균가 20,786원 대비 3,866원 ↓ · 90일 최저가 도달 · 2026-12-31 확인",
-        "avgPrice": 20786,
-        "lowPrice": 16920
-      },
-      "url": "https://www.coupang.com/vp/products/8261290138",
-      "productKey": "8261290138",
-      "summary": "깨끗한나라 순수 프리미엄 더 퍼스트 30m 30롤이 와우회원가 16,920원입니다. 1롤당 564원, 90일 평균가 20,786원보다 약 19% 낮아 추적 기간 최저가로 확인됐습니다. 가격 확인: 2026-12-31.",
-      "tips": [
-        "총 900m 구성이라 쟁여두기 좋지만 보관 공간을 먼저 확인하세요.",
-        "일반회원가는 21,500원으로 와우회원가와 차이가 큽니다."
-      ],
-      "cautions": [
-        "골드박스·와우 특가는 오전 7시 교체 이후 가격이 달라질 수 있습니다.",
-        "시트 폭이 넓은 편이라 작은 홀더에는 맞지 않을 수 있습니다."
-      ],
-      "compare": "표기 정가 32,900원보다 90일 평균가 20,786원과 비교하는 게 정확합니다. 16,920원은 평균보다도 약 19% 낮습니다.",
-      "score": 87,
-      "addedAt": "2027-01-01"
-    },
-    {
-      "id": "comet-original-wet-wipes-100x10",
-      "name": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10개",
-      "spec": "100매 × 10팩 · 캡형 · 총 1,000매",
-      "brand": "코멧",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧻",
-      "price": 9890,
-      "originalPrice": 18000,
-      "discountRate": 45,
-      "priceNote": "골드박스 와우회원가",
-      "unitPrice": "100매당 989원 · 1매당 약 10원",
-      "tags": [
-        "hot"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 8.7,
-        "note": "90일 평균가 10,827원 대비 937원 ↓ · 평소가 10,890원에서 하락 · 2026-12-31 23시 확인",
-        "avgPrice": 10827,
-        "lowPrice": 8990
-      },
-      "url": "https://www.coupang.com/vp/products/188227098",
-      "productKey": "188227098",
-      "summary": "코멧 오리지널 아기물티슈 캡형 100매 10팩이 9,890원입니다. 1매당 약 10원으로 평소가 10,890원보다 1,000원 저렴하고, 90일 평균가보다도 약 9% 낮습니다. 가격 확인: 2026-12-31 23시.",
-      "tips": [
-        "캡형이라 마르지 않게 보관하기 좋습니다.",
-        "평량 50g 기본형이라 두꺼운 물티슈를 선호하면 스펙을 확인하세요."
-      ],
-      "cautions": [
-        "골드박스는 2027-01-01 오전 7시에 교체될 수 있습니다.",
-        "개봉 후에는 가급적 빨리 사용하는 것이 좋습니다."
-      ],
-      "compare": "같은 구성 평소가 10,890원과 비교하면 1,000원 저렴한 구간입니다. 역대 최저 기록은 8,990원입니다.",
-      "score": 80,
-      "addedAt": "2027-01-01"
-    },
-    {
       "id": "seoul-milk-grade-a-3l-x3",
       "name": "서울우유 1급A우유 3L 3개",
       "spec": "3L × 3개 · 총 9L · 로켓프레시",
@@ -1892,47 +1686,6 @@
       "addedAt": "2027-01-01"
     },
     {
-      "id": "erom-black-soy-milk-190x24",
-      "name": "이롬 황성주 박사의 국산콩 두유 검은콩 190ml 24개",
-      "spec": "190ml × 24개 · 골드박스 와우회원가",
-      "brand": "이롬",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🥛",
-      "price": 9860,
-      "originalPrice": 26900,
-      "discountRate": 63,
-      "priceNote": "골드박스 와우회원가 (일반회원가 13,900원)",
-      "unitPrice": "1개당 약 411원 · 100ml당 약 216원",
-      "tags": [
-        "allTimeLow",
-        "hot"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 63.3,
-        "note": "12월 10일 기록과 같은 골드박스 최저 수준 · 일반회원가 13,900원 · 2026-12-31 확인",
-        "avgPrice": null,
-        "lowPrice": 9860
-      },
-      "url": "https://www.coupang.com/vp/products/7677834548",
-      "productKey": "7677834548",
-      "summary": "이롬 황성주 국산콩 두유 검은콩 190ml 24개가 골드박스 와우회원가 9,860원입니다. 1개당 약 411원으로, 12월 10일에 기록된 골드박스 최저 수준과 같은 가격입니다. 가격 확인: 2026-12-31.",
-      "tips": [
-        "아침 대용으로 한 팩씩 챙기기 좋은 구성입니다.",
-        "일반회원가는 13,900원이라 와우회원 여부로 차이가 큽니다."
-      ],
-      "cautions": [
-        "골드박스는 2027-01-01 오전 7시에 종료·교체됩니다.",
-        "당류 함량은 상품 표기를 확인하세요."
-      ],
-      "compare": "타 쇼핑몰 동일 구성 15,490원과 비교한 안내 기준으로도 5,000원 이상 저렴합니다.",
-      "score": 86,
-      "addedAt": "2027-01-01"
-    },
-    {
       "id": "yangban-perilla-oil-seaweed-48",
       "name": "양반 들기름 도시락김 4.5g 48개",
       "spec": "4.5g × 48개 · 총 216g",
@@ -1969,127 +1722,6 @@
       ],
       "compare": "48개 구성은 20개 구성보다 봉당 약 80원 저렴해, 김을 자주 먹는 집에 유리합니다.",
       "score": 76,
-      "addedAt": "2027-01-01"
-    },
-    {
-      "id": "iriver-ib-gx1-bone-conduction",
-      "name": "아이리버 골전도 오픈형 무선 블루투스 6.0 이어폰 IB-GX1 블랙",
-      "spec": "블랙 · 최대 8시간 · 골드박스 와우회원가",
-      "brand": "아이리버",
-      "category": "electronics",
-      "platform": "coupang",
-      "emoji": "🎧",
-      "price": 37900,
-      "originalPrice": 69900,
-      "discountRate": 46,
-      "priceNote": "골드박스 와우회원가 (일반회원가 49,900원 안팎)",
-      "unitPrice": null,
-      "tags": [
-        "hot"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 5.0,
-        "note": "와우 평소가 39,900원 대비 2,000원 ↓ · 2026-12-31 09:20 확인",
-        "avgPrice": 39900,
-        "lowPrice": 37900
-      },
-      "url": "https://www.coupang.com/vp/products/9138590394",
-      "productKey": "9138590394",
-      "summary": "귀를 막지 않는 아이리버 골전도 오픈형 이어폰 IB-GX1이 골드박스 와우회원가 37,900원입니다. 표기 정가 69,900원, 와우 평소가 39,900원보다도 2,000원 저렴합니다. 가격 확인: 2026-12-31 09:20.",
-      "tips": [
-        "운동·산책 중 주변 소리를 들으면서 쓰기 좋습니다.",
-        "블루투스 6.0, 생활방수, 최대 8시간 사용으로 안내됩니다."
-      ],
-      "cautions": [
-        "골드박스는 2027-01-01 오전 7시에 교체될 수 있습니다.",
-        "오픈형이라 저음이 약하고 소리가 샐 수 있습니다."
-      ],
-      "compare": "정가 대비 할인율보다 와우 평소가 39,900원과의 차이로 보는 게 정확합니다.",
-      "score": 78,
-      "addedAt": "2027-01-01"
-    },
-    {
-      "id": "jenniferoom-espresso-jr-em0212",
-      "name": "제니퍼룸 전자동 에스프레소 커피머신 JR-EM0212WHDP 화이트",
-      "spec": "화이트 · 전자동 · 골드박스",
-      "brand": "제니퍼룸",
-      "category": "electronics",
-      "platform": "coupang",
-      "emoji": "☕",
-      "price": 252660,
-      "originalPrice": 315830,
-      "discountRate": 20,
-      "priceNote": "골드박스 특가",
-      "unitPrice": null,
-      "tags": [
-        "hot"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 19.2,
-        "note": "12월 27일 확인가 312,550원 대비 59,890원 ↓ · 2026-12-31 10:31 확인",
-        "avgPrice": 312550,
-        "lowPrice": 252660
-      },
-      "url": "https://www.coupang.com/vp/products/7694333017",
-      "productKey": "7694333017",
-      "summary": "제니퍼룸 전자동 에스프레소 커피머신이 골드박스 특가 252,660원입니다. 12월 27일 확인가 312,550원보다 약 19% 저렴한 구간으로 확인됐습니다. 가격 확인: 2026-12-31 10:31.",
-      "tips": [
-        "색상 옵션마다 가격이 다를 수 있어 화이트 옵션을 확인하세요.",
-        "원두통·물통 용량과 세척 방식은 상세페이지를 확인하세요."
-      ],
-      "cautions": [
-        "골드박스는 2027-01-01 오전 7시에 교체될 수 있습니다.",
-        "고가 가전은 초기 불량 확인 기한을 지키세요."
-      ],
-      "compare": "같은 모델 12월 말 일반 확인가가 31만 원대였던 것과 비교하면 25만 원 초반은 낮은 구간입니다.",
-      "score": 82,
-      "addedAt": "2027-01-01"
-    },
-    {
-      "id": "scotch-brite-sponge-8x2",
-      "name": "스카치브라이트 삼중양면 스펀지 수세미 혼합팩 8개입 2개",
-      "spec": "8개입 × 2팩 · 총 16개 · 골드박스 와우회원가",
-      "brand": "스카치브라이트",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧽",
-      "price": 9980,
-      "originalPrice": 49500,
-      "discountRate": 80,
-      "priceNote": "골드박스 와우회원가 (일반 회원가 16,580원)",
-      "unitPrice": "1개당 약 624원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": "2027-01-01T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 39.8,
-        "note": "일반 회원가 16,580원 대비 6,600원 ↓ · 2026-12-31 확인",
-        "avgPrice": 16580,
-        "lowPrice": 9980
-      },
-      "url": "https://www.coupang.com/vp/products/6148250241",
-      "productKey": "6148250241",
-      "summary": "스카치브라이트 삼중양면 수세미 8개입 두 팩, 총 16개가 골드박스 와우회원가 9,980원입니다. 1개당 약 624원으로 일반 회원가 16,580원보다 6,600원 저렴합니다. 가격 확인: 2026-12-31.",
-      "tips": [
-        "강한 세척용과 부드러운 세척용이 섞인 혼합팩입니다.",
-        "수세미는 위생을 위해 주기적으로 교체하세요."
-      ],
-      "cautions": [
-        "골드박스는 2027-01-01 오전 7시에 교체됩니다.",
-        "표기 정가 49,500원 대비 할인율은 부풀려 보일 수 있어 회원가와 비교하세요."
-      ],
-      "compare": "평소 2팩 가격 16,580원과 비교하면 약 40% 저렴한 구간입니다.",
-      "score": 84,
       "addedAt": "2027-01-01"
     },
     {

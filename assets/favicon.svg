@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="가격레이더">
+  <defs>
+    <linearGradient id="prg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15c08a"/>
+      <stop offset="1" stop-color="#0b7c56"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#prg)"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="2.4"/>
+  <circle cx="32" cy="32" r="13" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="2.4"/>
+  <path d="M32 32 L32 11 A21 21 0 0 1 50.2 21.5 Z" fill="#ffffff" fill-opacity=".9"/>
+  <circle cx="32" cy="32" r="3.8" fill="#ffffff"/>
+  <circle cx="43" cy="42" r="3.2" fill="#ffe0d3"/>
+  <circle cx="22" cy="41" r="2.2" fill="#ffffff" fill-opacity=".85"/>
+</svg>

@@ -805,3 +805,8 @@ html{scroll-padding-top:calc(var(--header-h) + var(--tabs-h) + 12px)}
   background: var(--warn-soft); color: var(--text-2);
   font-size: 12.5px; line-height: 1.55;
 }
+
+/* sister-tabs-8: 8개 탭 가로 스크롤 */
+.sister-tabs-inner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sister-tabs-inner::-webkit-scrollbar{display:none}
+.sister-tab{flex:1 0 auto;padding:0 10px}

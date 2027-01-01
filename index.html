@@ -196,6 +196,7 @@
           </div>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#deals">오늘의 딜 보기</a>
+            <a class="btn btn-ghost" href="#diagnose">🧪 이 가격 싼가요?</a>
             <a class="btn btn-ghost" href="#guide">최저가 판별법 보기</a>
             <button type="button" class="btn btn-ghost" id="shareSite">🔗 링크 공유·복사</button>
           </div>
@@ -213,6 +214,39 @@
           <!-- JS로 채워짐: 오늘 포착한 딜 / 기록 최저가 / 최고 할인율 / 최대 절약액 -->
         </div>
       </div>
+    </section>
+
+    <!-- ================= 가격 진단 ================= -->
+    <section class="container diag-section" id="diagnose" aria-labelledby="diagTitle">
+      <div class="section-head">
+        <h2 id="diagTitle">🧪 이 가격, 싼가요? 가격 진단</h2>
+        <p>쿠팡·네이버에서 본 상품이 싼지 궁금하면 링크나 상품명·가격을 넣어보세요. 식품·생활 소모품은 단위가격으로, 전자기기·생활용품·의류는 비슷한 딜의 평소가·기록 최저가와 비교해 진단해요.</p>
+      </div>
+      <form id="diagForm" class="diag-form">
+        <label class="diag-field diag-field--wide">상품 링크 (선택)
+          <input id="diagLink" type="url" inputmode="url" placeholder="쿠팡·네이버 상품 링크 붙여넣기" autocomplete="off">
+        </label>
+        <label class="diag-field diag-field--wide">상품명
+          <input id="diagName" type="text" maxlength="100" placeholder="예: 생수 2L 24병, 노트북 라이젠5 16GB, 경량패딩" autocomplete="off">
+        </label>
+        <label class="diag-field">카테고리
+          <select id="diagCategory"></select>
+        </label>
+        <label class="diag-field">본 가격 (원)
+          <input id="diagPrice" type="number" inputmode="numeric" min="0" placeholder="예: 12900">
+        </label>
+        <div class="diag-field" id="diagQtyWrap">
+          <label for="diagQty">총 용량·수량</label>
+          <div class="diag-qty">
+            <input id="diagQty" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 48">
+            <select id="diagQtyUnit" aria-label="용량 단위"></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary diag-submit">진단하기</button>
+      </form>
+      <p class="diag-basis" id="diagBasis">판정 기준은 가격레이더에 올라온 딜의 확인가·평소가·기록 최저가예요. 쿠팡·네이버 페이지를 자동으로 열어 조회하지 않아요.</p>
+      <div id="diagResult" hidden></div>
+      <noscript><p class="price-notice">가격 진단은 자바스크립트를 켜야 사용할 수 있습니다.</p></noscript>
     </section>
 
     <!-- ================= 오늘의 추천 딜 ================= -->
@@ -480,5 +514,6 @@
   <script src="config.js"></script>
   <script src="assets/common.js?v=20270101-2"></script>
   <script src="assets/app.js?v=20270101-7"></script>
+  <script src="assets/diagnose.js?v=20270101-1"></script>
 </body>
 </html>

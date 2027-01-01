@@ -2,12 +2,12 @@
   "meta": {
     "site": "가격레이더",
     "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-01T09:04:47+09:00",
+    "updatedAt": "2027-01-01T10:03:00+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
     "dataNotice": "이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트·커뮤니티 핫딜 공개 정보를 후보로 확인하고, 가격레이더용으로 새로 정리한 스냅샷입니다. 쿠팡 딜은 파트너스 링크, 네이버 딜은 직링크(수수료 없음)로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요. 각 딜 설명에 가격 확인 시점을 적었습니다.",
     "currency": "KRW",
-    "totalDeals": 64,
+    "totalDeals": 65,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -146,6 +146,46 @@
       "score": 90,
       "addedAt": "2027-01-01",
       "popularity": "한 달간 2만명 이상 구매"
+    },
+    {
+      "id": "coca-cola-original-190ml-x30",
+      "name": "코카콜라 오리지널 190ml 30개",
+      "spec": "190ml × 30캔",
+      "brand": "코카콜라",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🥤",
+      "price": 13440,
+      "originalPrice": 15900,
+      "discountRate": 15,
+      "priceNote": null,
+      "unitPrice": "1캔당 448원 · 1L당 2,357원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 15.5,
+        "note": "평소 가격 15,900원 대비 2,460원 ↓ · 2027-01-01 10:03 확인 13,440원 (17일 가격 기록 중 최저)",
+        "avgPrice": 15900,
+        "lowPrice": 13440
+      },
+      "url": "https://www.coupang.com/vp/products/9371774",
+      "productKey": "9371774",
+      "summary": "코카콜라 오리지널 190ml 미니캔 30개가 13,440원으로 내려왔습니다. 평소 가격 15,900원보다 2,460원(약 15%) 저렴하고, 1캔당 448원·1L당 2,357원입니다. 17일 가격 기록 중 가장 낮은 가격입니다. 가격 확인: 2027-01-01 10:03.",
+      "tips": [
+        "한 캔씩 따서 마시기 좋은 190ml 미니캔 구성입니다.",
+        "옵션에서 190ml 30개 구성이 맞는지 확인하세요."
+      ],
+      "cautions": [
+        "가격은 수시로 바뀔 수 있으니 결제 직전 금액을 확인하세요."
+      ],
+      "compare": "평소 가격 15,900원 대비 2,460원(약 15%) 저렴합니다.",
+      "score": 88,
+      "addedAt": "2027-01-01"
     },
     {
       "id": "ottogi-strawberry-jam-500x2",

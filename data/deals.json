@@ -2,12 +2,12 @@
   "meta": {
     "site": "가격레이더",
     "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-01T14:35:00+09:00",
+    "updatedAt": "2027-01-01T14:05:57+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
     "dataNotice": "사이트 갱신 시각과 카드별 가격 확인 시각은 다릅니다. 각 딜의 가격은 카드에 적힌 가격 확인 시점 기준이며, 확인일이 오래된 딜은 재확인 필요로 표시합니다. 쿠팡 딜은 파트너스 제휴 링크(구매 시 수수료 제공), 네이버 딜은 직링크(수수료 없음)로 연결됩니다. 가격·재고·쿠폰·회원 조건은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요.",
     "currency": "KRW",
-    "totalDeals": 65,
+    "totalDeals": 64,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -2621,46 +2621,6 @@
       ],
       "compare": "표시 가격 25,110원 기준입니다. 옵션·배송비를 함께 비교하세요.",
       "score": 78,
-      "addedAt": "2027-01-01",
-      "checkedAt": "2027-01-01"
-    },
-    {
-      "id": "naver-bristik-trial-pack",
-      "name": "브리스틱 유아·어린이 치약 칫솔 체험팩",
-      "spec": "유아칫솔 1개+치약 1개 · 알림받기 전용",
-      "brand": "브리스틱",
-      "category": "beauty-health",
-      "platform": "naver",
-      "emoji": "🪥",
-      "price": 4900,
-      "originalPrice": 18800,
-      "discountRate": 74,
-      "shippingFee": 3000,
-      "priceNote": "알림받기 전용",
-      "unitPrice": "1세트 4,900원",
-      "tags": [
-        "hot"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 74,
-        "note": "네이버 스마트스토어·커뮤니티 핫딜 확인 · 가격 확인: 2027-01-01 · 네이버 직링크(수수료 없음)",
-        "avgPrice": 18800,
-        "lowPrice": 4900
-      },
-      "url": "https://brand.naver.com/bristik/products/8520310924",
-      "productKey": "",
-      "summary": "브리스틱 체험팩이 4,900원입니다. 알림받기 전용 상품이고 배송비는 별도입니다. 가격 확인: 2027-01-01. 네이버 직링크로 연결되며 수수료는 없습니다.",
-      "tips": [
-        "쿠폰·알림받기 할인이 적용되는지 결제 화면에서 최종 금액을 확인하세요."
-      ],
-      "cautions": [
-        "가격·재고·쿠폰은 수시로 바뀔 수 있습니다. 결제 전 판매처에서 최종 금액을 확인하세요."
-      ],
-      "compare": "표시 가격 4,900원 기준입니다. 옵션·배송비를 함께 비교하세요.",
-      "score": 82,
       "addedAt": "2027-01-01",
       "checkedAt": "2027-01-01"
     },

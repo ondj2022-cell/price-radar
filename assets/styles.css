@@ -968,3 +968,42 @@ button.today-chip:hover{border-color:var(--brand)}
 .deal-card .btn-hot{font-weight:800}
 @media(max-width:600px){.price{font-size:22px}.kw-chip{min-height:40px}}
 @media (prefers-color-scheme:dark){.mini--pop{background:#4a2f0b;color:#fde68a}.pick-pop{color:#fde68a}}
+
+/* ---------- 가격 진단 (price-diagnose-2027-01-01) ---------- */
+.diag-section { padding-top: 28px; }
+.diag-form {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
+}
+.diag-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.diag-field--wide { grid-column: span 2; }
+.diag-field input, .diag-field select {
+  padding: 12px; border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--text); font-size: 16px; min-height: 48px;
+}
+.diag-qty { display: flex; gap: 8px; }
+.diag-qty input { flex: 1; min-width: 0; }
+.diag-submit { align-self: end; min-height: 48px; font-size: 16px; }
+.diag-basis { color: var(--muted); font-size: 13px; margin: 10px 2px 0; }
+.diag-result {
+  margin-top: 14px; border: 1px solid var(--line); border-left: 6px solid var(--line-2);
+  border-radius: var(--radius); background: var(--surface); padding: 16px 18px; box-shadow: var(--shadow-sm);
+}
+.diag-result p { margin: 6px 0; color: var(--text-2); line-height: 1.55; }
+.diag-verdict { font-size: 20px; font-weight: 800; color: var(--text) !important; }
+.diag--cheap { border-left-color: var(--brand); background: var(--brand-soft); }
+.diag--normal { border-left-color: var(--warn); background: var(--warn-soft); }
+.diag--expensive { border-left-color: var(--hot); background: var(--hot-soft); }
+.diag-check, .diag-sim { margin-top: 14px; }
+.diag-check h4, .diag-sim h4 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.diag-check ul, .diag-sim ul { margin: 0; padding-left: 18px; color: var(--text-2); line-height: 1.6; }
+.diag-sim li { margin: 4px 0; }
+.diag-sim a { color: var(--brand-strong); font-weight: 600; }
+.diag-sim-price { margin-left: 8px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.diag-note { font-size: 12px; color: var(--muted) !important; }
+@media (max-width: 760px) {
+  .diag-form { grid-template-columns: 1fr 1fr; padding: 14px; }
+  .diag-field--wide { grid-column: span 2; }
+  .diag-submit { grid-column: span 2; }
+}

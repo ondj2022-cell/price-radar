@@ -33,7 +33,7 @@
   <!-- Pretendard (CDN, 실패 시 시스템 한글 폰트로 자동 대체) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20270101-3">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101-4">
 
   <!-- 테마 깜빡임 방지: 렌더 전에 저장된 테마 적용 -->
   <script>
@@ -196,6 +196,7 @@
           <div class="hero-cta">
             <a class="btn btn-primary" href="#deals">오늘의 딜 보기</a>
             <a class="btn btn-ghost" href="#guide">최저가 판별법 보기</a>
+            <button type="button" class="btn btn-ghost" id="shareSite">🔗 링크 공유·복사</button>
           </div>
         </div>
         <div class="hero-radar" aria-hidden="true">
@@ -206,6 +207,7 @@
         </div>
       </div>
       <div class="container">
+        <div class="today-strip" id="todayStrip" aria-live="polite"></div>
         <div class="stats" id="heroStats" aria-label="오늘의 딜 통계">
           <!-- JS로 채워짐: 오늘 포착한 딜 / 기록 최저가 / 최고 할인율 / 최대 절약액 -->
         </div>
@@ -271,7 +273,7 @@
           <label><input type="checkbox" id="under10">1만원 이하</label>
           <label><input type="checkbox" id="freeOnly">무료배송</label>
           <label><input type="checkbox" id="lowOnly">기록 최저가</label>
-          <label><input type="checkbox" id="todayOnly">오늘 마감</label>
+          <label><input type="checkbox" id="todayOnly">24시간 내 마감</label>
         </div>
       </div>
 
@@ -464,6 +466,6 @@
 
   <script src="config.js"></script>
   <script src="assets/common.js?v=20270101-2"></script>
-  <script src="assets/app.js?v=20270101-3"></script>
+  <script src="assets/app.js?v=20270101-4"></script>
 </body>
 </html>

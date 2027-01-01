@@ -33,7 +33,7 @@
   <!-- Pretendard (CDN, 실패 시 시스템 한글 폰트로 자동 대체) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20270101-4">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101-5">
 
   <!-- 테마 깜빡임 방지: 렌더 전에 저장된 테마 적용 -->
   <script>
@@ -218,7 +218,7 @@
     <section class="container picks-section" aria-labelledby="picksTitle">
       <div class="section-head">
         <h2 id="picksTitle">🎯 오늘의 추천 딜</h2>
-        <p>에디터가 골라 본 상품입니다. 상단의 <b>사이트 갱신</b> 시각과 카드별 <b>가격 확인</b> 시각은 다를 수 있으니, 카드에 적힌 확인 시각을 기준으로 보세요.</p>
+        <p>겨울 온열·방한, 식품, 생활용품처럼 자주 사는 인기 품목을 먼저 골랐어요. 상단의 상단의 <b>사이트 갱신</b> 시각과 카드별 <b>가격 확인</b> 시각은 다를 수 있으니, 카드에 적힌 확인 시각을 기준으로 보세요.</p>
       </div>
       <div class="picks" id="topPicks" aria-live="polite">
         <article class="pick pick--skeleton" aria-hidden="true"><span class="pick-rank">#1 추천 딜</span><div class="skel skel--thumb"></div><div class="skel skel--line"></div><div class="skel skel--line short"></div><p class="pick-reason">추천 딜을 불러오는 중입니다…</p></article>
@@ -231,12 +231,22 @@
     <!-- ================= 눈여겨볼 특가 ================= -->
     <section class="container popular-section" id="popularSection" aria-labelledby="popularTitle">
       <div class="section-head">
-        <h2 id="popularTitle">🔥 눈여겨볼 특가</h2>
-        <p id="popularDesc">할인율과 최저가 기록을 참고해 골랐어요.</p>
+        <h2 id="popularTitle">🔥 지금 많이 찾는 인기 품목</h2>
+        <p id="popularDesc">겨울 온열·방한, 식품·생활용품처럼 자주 사는 품목을 먼저 보여줘요.</p>
       </div>
       <ol class="popular-list" id="popularList">
         <!-- JS로 채워짐: purchaseCount/popularity가 있으면 그 순, 없으면 할인율·기록 최저가 기준 -->
       </ol>
+    </section>
+
+
+    <!-- ================= 겨울 온열·방한 ================= -->
+    <section class="container season-section" id="seasonSection" aria-labelledby="seasonTitle" hidden>
+      <div class="section-head">
+        <h2 id="seasonTitle">❄️ 겨울 온열·방한 먼저 보기</h2>
+        <p>핫팩·전기요·넥워머처럼 겨울에 많이 찾는 품목을 모았어요. <button type="button" class="text-btn" id="seasonFilterBtn">온열·방한 딜만 전체 보기 →</button></p>
+      </div>
+      <ol class="popular-list" id="seasonList"></ol>
     </section>
 
     <!-- ================= 광고: 상단 배너 ================= -->
@@ -268,6 +278,7 @@
           </select>
         </div>
         <div class="chip-row" id="categoryChips" role="tablist" aria-label="카테고리·찜 필터"></div>
+        <div class="chip-row chip-row--group" id="groupChips" role="group" aria-label="우선 품목 필터"></div>
         <div class="chip-row chip-row--platform" id="platformChips" role="group" aria-label="플랫폼 필터"></div>
         <div class="quick" role="group" aria-label="구매 조건">
           <label><input type="checkbox" id="under10">1만원 이하</label>
@@ -466,6 +477,6 @@
 
   <script src="config.js"></script>
   <script src="assets/common.js?v=20270101-2"></script>
-  <script src="assets/app.js?v=20270101-4"></script>
+  <script src="assets/app.js?v=20270101-5"></script>
 </body>
 </html>

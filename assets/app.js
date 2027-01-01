@@ -218,11 +218,33 @@
     return '<a class="report" target="_blank" rel="noopener noreferrer" href="https://github.com/ondj2022-cell/price-radar/issues/new?title=' +
       encodeURIComponent('[가격 신고] ' + d.name) + '&amp;body=' + encodeURIComponent(body) + '">가격·품절 신고 ↗</a> <small>GitHub 공개 글 · 로그인 필요 · 개인정보 입력 금지</small>';
   }
+  /* 카드별 가격 확인 시점: checkedAt 필드 우선, 없으면 설명 문구의 확인 날짜를 읽는다.
+     사이트 갱신 시각(meta.updatedAt)과 섞지 않는다. */
+  function checkedAtOf(d) {
+    if (d.checkedAt) return String(d.checkedAt);
+    var text = ((d.priceHistory || {}).note || '') + ' ' + (d.summary || '');
+    var m = /가격 확인:?\s*(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)/.exec(text) ||
+      /(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)\s*(?:밤\s*)?확인/.exec(text) ||
+      /(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)/.exec(text);
+    return m ? m[1] : '';
+  }
+  function checkedLabel(d) {
+    var raw = checkedAtOf(d);
+    if (!raw) return '가격 확인일 미표기';
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(raw);
+    if (!m) return '가격 확인: ' + raw;
+    return '가격 확인: ' + m[1] + '.' + m[2] + '.' + m[3] + (m[4] ? ' ' + m[4] + ':' + m[5] : '');
+  }
+  function checkedAgeDays(d) {
+    var raw = checkedAtOf(d);
+    var t = Date.parse(raw.length <= 10 ? raw + 'T23:59:59+09:00' : raw.replace(' ', 'T') + (raw.indexOf('+') === -1 ? '+09:00' : ''));
+    return isNaN(t) ? Infinity : (Date.now() - t) / 86400000;
+  }
   function freshness() {
     var stamp = state.data.meta.updatedAt;
     var mins = Math.floor((Date.now() - Date.parse(stamp)) / 60000);
     var el = $('#heroEyebrowText');
-    el.textContent = formatUpdated(stamp) + ' KST · ' + (mins < 0 ? '기준 시각 확인 필요' : mins < 60 ? mins + '분 전 갱신' : mins < 180 ? Math.floor(mins/60) + '시간 전 갱신' : '가격 재확인 필요');
+    el.textContent = '사이트 갱신: ' + formatUpdated(stamp) + ' KST · ' + (mins < 0 ? '갱신 시각 확인 필요' : mins < 60 ? mins + '분 전' : mins < 180 ? Math.floor(mins/60) + '시간 전' : '오래됨 · 카드별 가격 확인일 참고');
     el.parentElement.classList.toggle('stale', mins >= 180 || mins < 0);
   }
   function applyQuickFilters(d, st) {
@@ -516,8 +538,8 @@
     var url = resolveUrl(d);
     var minis = '';
     if (goals.has(d.id)) minis += '<span class="mini mini--down">' + (reached(d) ? '목표가 도달' : '목표 ' + won(goals.get(d.id))) + '</span>';
-    var checked = /\d{4}-\d{2}-\d{2}/.exec((d.priceHistory || {}).note || '');
-    if (checked) minis += '<span class="mini">' + checked[0].slice(5).replace('-', '/') + ' 확인</span>';
+    minis += '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>';
+    if (!st.ended && checkedAgeDays(d) > 2) minis += '<span class="mini mini--warn">재확인 필요</span>';
     if (d.unitPrice) minis += '<span class="mini">' + esc(d.unitPrice) + '</span>';
     minis += '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>';
 
@@ -557,14 +579,19 @@
   function renderPicks() {
     var wrap = $('#topPicks');
     if (!wrap) return;
-    var picks = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && (d.tags || []).indexOf('todayPick') !== -1; })
-      .sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d); });
+    var byScore = function (a, b) { return ((b.score || 0) - (a.score || 0)) || (checkedAgeDays(a) - checkedAgeDays(b)); };
+    var picks = alive.filter(function (d) { return (d.tags || []).indexOf('todayPick') !== -1; }).sort(byScore).slice(0, 3);
+    if (picks.length < 3) {
+      alive.filter(function (d) { return picks.indexOf(d) === -1; }).sort(byScore)
+        .slice(0, 3 - picks.length).forEach(function (d) { picks.push(d); });
+    }
     wrap.closest('section').hidden = !picks.length;
     wrap.innerHTML = picks.map(function (d, i) {
       var plat = state.platById[d.platform] || { label: d.platform };
       var st = getStatus(d);
       return '<article class="pick" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 오늘의 픽 상세 보기">' +
-        '<span class="pick-rank">#' + (i + 1) + ' 오늘의 픽</span>' +
+        '<span class="pick-rank">#' + (i + 1) + ((d.tags || []).indexOf('todayPick') !== -1 ? ' 오늘의 픽' : ' 추천 딜') + '</span>' +
         '<div class="pick-top">' +
           '<span class="pick-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
           '<div><span class="badge badge-platform" style="--plat: var(--' + esc(d.platform) + ')">' + esc(plat.label) + '</span>' +
@@ -582,6 +609,7 @@
         '<p class="pick-reason">' + esc(d.summary) + '</p>' +
         '<div class="pick-foot">' +
           '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
+          '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>' +
           '<span class="pick-more">자세히 보기 →</span>' +
         '</div>' +
       '</article>';
@@ -640,6 +668,7 @@
             (isAllTimeLow(d) ? '<span class="badge badge-tag--allTimeLow">' + esc(lowLabel(d)) + '</span>' : '') +
             priceBadgeSpans(d) +
             '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
+            '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="popular-price">' +
@@ -760,7 +789,7 @@
       var html = '';
       list.forEach(function (d, i) {
         html += cardHTML(d);
-        if ((i + 1) % BANNER_AD_EVERY === 0 && i !== list.length - 1) {
+        if (CFG.ADSENSE_CLIENT_ID && (CFG.ADSENSE_SLOTS || {}).INFEED && (i + 1) % BANNER_AD_EVERY === 0 && i !== list.length - 1) {
           html += '<div class="ad-slot is-infeed" data-ad-slot="INFEED" aria-label="광고"></div>';
         }
       });
@@ -913,6 +942,7 @@
           '</div>' +
           (d.unitPrice ? '<div class="unit-price">단위가격 · ' + esc(d.unitPrice) + '</div>' : '') +
           '<div class="pp-stats">' + stats + '</div>' +
+          '<p class="checked-line">' + esc(checkedLabel(d)) + (checkedAgeDays(d) > 2 && !st.ended ? ' · 확인일이 오래돼 재확인이 필요합니다' : '') + '</p>' +
           priceChartHTML(d, 'modal') + showHistory(d) + goalForm(d) +
           '<div class="pp-trend">' + trend + '<span>' + esc(ph.note || '') + '</span></div>' +
         '</div>' +
@@ -924,8 +954,8 @@
           (d.cautions || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
         '</ul></div>' +
         '<div class="modal-section"><h4>📊 유사 가격 비교 메모</h4><div class="compare-box">' + esc(d.compare || '') + '</div></div>' +
-        '<div class="modal-section ad-slot" data-ad-slot="DETAIL" aria-label="광고"></div>' +
-        reportLink(d) + '<p class="modal-meta">기준 시각: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' 업데이트 · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
+        (CFG.ADSENSE_CLIENT_ID && (CFG.ADSENSE_SLOTS || {}).DETAIL ? '<div class="modal-section ad-slot" data-ad-slot="DETAIL" aria-label="광고"></div>' : '') +
+        reportLink(d) + '<p class="modal-meta">사이트 갱신: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' · ' + esc(checkedLabel(d)) + ' · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
       '</div>' +
       '<div class="modal-foot">' +
         '<div class="mf-actions">' +
@@ -1194,11 +1224,11 @@
 
     var meta = data.meta || {};
     var e1 = $('#heroEyebrowText');
-    if (e1 && meta.dateLabel) e1.textContent = meta.dateLabel + ' · ' + formatUpdated(meta.updatedAt).slice(-5) + ' 기준 업데이트';
+    if (e1 && meta.updatedAt) e1.textContent = '사이트 갱신: ' + formatUpdated(meta.updatedAt) + ' KST';
     var e2 = $('#dataNoticeText');
     if (e2 && meta.dataNotice) e2.textContent = meta.dataNotice;
     var e3 = $('#footerUpdated');
-    if (e3 && meta.updatedAt) e3.textContent = '데이터 기준: ' + formatUpdated(meta.updatedAt) + ' 업데이트';
+    if (e3 && meta.updatedAt) e3.textContent = '사이트 갱신: ' + formatUpdated(meta.updatedAt) + ' KST · 카드별 가격 확인일은 각 카드에 표시';
 
     freshness();
     var day = formatUpdated(Date.now()).slice(0,10);

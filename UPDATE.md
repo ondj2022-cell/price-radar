@@ -9,9 +9,10 @@
 2. 싼타임 기준: 네이버 최저가보다 실제로 싼 딜만 남긴다.
 3. 그 외 핫딜 커뮤니티·가격추적 공개 페이지에서 후보를 확인하고, 가격·옵션은 판매처에서 1건씩 직접 확인.
 
-## 절차 (매일 09:00 / 18:00 KST)
+## 절차 (60분마다)
+0. **전 품목 재확인**: 기존 딜을 전부 다시 확인한다. 확인한 딜만 `checkedAt`을 이번 갱신 시각(시간대 포함 ISO 형식, 예: 2027-01-01T15:02:00+09:00)으로 갱신한다. 가격이 바뀌면 수정하고, 품절·종료·확인 불가 딜은 제거한다. 확인하지 않은 딜의 `checkedAt`을 임의로 새 시각으로 바꾸지 않는다. 오래된 확인 표시(어제 확인 등)가 남는 딜은 게시하지 않는다.
 1. 후보 수집 (위 기준) → 중복·종료 딜 제거.
-2. `data/deals.json` 갱신: id, name, price, originalPrice, platform, url, tags(allTimeLow/hot/todayPick), deadline, priceHistory.
+2. `data/deals.json` 갱신: id, name, price, originalPrice, platform, url, tags(allTimeLow/hot/todayPick), deadline, priceHistory, checkedAt(이번 갱신에서 실제로 재확인한 시각).
    - 쿠팡 딜은 `productKey`(상품 ID) 또는 상품 직링크(`/vp/products/숫자`)를 반드시 채운다.
      검색 링크만 있으면 파트너스 태그를 넣어도 수수료 링크로 변환되지 않는다.
 3. `meta.updatedAt`, `meta.dateLabel`, `meta.totalDeals`, `meta.sources` 갱신.

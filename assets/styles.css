@@ -948,3 +948,23 @@ button.today-chip{cursor:pointer}
   .badge-group--living{background:#14532d;color:#bbf7d0}
   .season-section .section-head h2{color:#7dd3fc}
 }
+
+/* 클릭률 개선: 절약액·인기 지표·키워드 칩·카운트다운 (2027-01-01) */
+.save-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.basis{color:var(--hot-strong,var(--hot));font-size:14px}
+.price{font-size:23px}
+.mini--pop{color:#92400e;background:#fef3c7}
+.mini--unit{color:var(--brand-strong);background:var(--brand-soft);font-weight:800}
+.mini--urgent{font-variant-numeric:tabular-nums}
+.pick-pop{margin:6px 0 0;font-size:12.5px;font-weight:700;color:#92400e}
+.keyword-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.keyword-chips:empty{display:none}
+.kw-label{font-size:12.5px;font-weight:800;color:var(--muted);margin-right:2px}
+.kw-chip{min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:13.5px;font-weight:700;cursor:pointer}
+.kw-chip b{color:var(--hot-strong,var(--hot))}
+.kw-chip:hover{border-color:var(--brand);color:var(--brand-strong)}
+.today-chip--hot{background:var(--hot-soft);border-color:color-mix(in srgb,var(--hot) 40%,var(--line))}
+button.today-chip:hover{border-color:var(--brand)}
+.deal-card .btn-hot{font-weight:800}
+@media(max-width:600px){.price{font-size:22px}.kw-chip{min-height:40px}}
+@media (prefers-color-scheme:dark){.mini--pop{background:#4a2f0b;color:#fde68a}.pick-pop{color:#fde68a}}

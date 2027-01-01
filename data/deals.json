@@ -2,12 +2,12 @@
   "meta": {
     "site": "가격레이더",
     "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-01T10:03:00+09:00",
+    "updatedAt": "2027-01-01T11:02:00+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
     "dataNotice": "이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트·커뮤니티 핫딜 공개 정보를 후보로 확인하고, 가격레이더용으로 새로 정리한 스냅샷입니다. 쿠팡 딜은 파트너스 링크, 네이버 딜은 직링크(수수료 없음)로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요. 각 딜 설명에 가격 확인 시점을 적었습니다.",
     "currency": "KRW",
-    "totalDeals": 65,
+    "totalDeals": 66,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -64,6 +64,48 @@
     }
   ],
   "deals": [
+    {
+      "id": "vitalplant-rollpan-new-original-gray-25cm",
+      "name": "바이탈플랜트 인덕션 롤팬 뉴오리지널 그레이 25cm",
+      "spec": "25cm · 그레이 · 1개",
+      "brand": "바이탈플랜트",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🍳",
+      "price": 98000,
+      "originalPrice": 109800,
+      "discountRate": 11,
+      "priceNote": null,
+      "unitPrice": "1개당 98,000원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 10.7,
+        "note": "평소 가격 109,800원 대비 11,800원 ↓ · 23일 평균가 109,286원 대비 약 10% ↓ · 네이버 최저가 105,000원보다 7,000원 저렴 · 2027-01-01 11:02 확인 98,000원 (23일 가격 기록 중 최저)",
+        "avgPrice": 109286,
+        "lowPrice": 98000
+      },
+      "url": "https://www.coupang.com/vp/products/8266336555",
+      "productKey": "8266336555",
+      "summary": "바이탈플랜트 인덕션 롤팬 뉴오리지널 그레이 25cm가 평소 109,800원에서 98,000원으로 내려왔습니다. 11,800원(약 11%) 저렴하고 네이버 최저가 105,000원보다도 7,000원 낮으며, 23일 가격 기록 중 가장 낮은 가격입니다. 가격 확인: 2027-01-01 11:02.",
+      "tips": [
+        "인덕션·가스레인지 등 열원 위에 올려 쓰는 자동회전 조리용기입니다.",
+        "그레이 25cm 옵션이 맞는지 확인하세요."
+      ],
+      "cautions": [
+        "가격은 수시로 바뀔 수 있으니 결제 직전 금액을 확인하세요."
+      ],
+      "compare": "평소 가격 109,800원 대비 11,800원(약 11%) 저렴하고, 네이버 최저가 105,000원보다 7,000원 낮습니다.",
+      "score": 86,
+      "addedAt": "2027-01-01",
+      "shippingFee": 0,
+      "popularity": "쿠팡 주방용품 인기 54위"
+    },
     {
       "id": "cuckoo-microwave-cmw-a201dw",
       "name": "쿠쿠 전자레인지 다이얼식 20L CMW-A201DW",

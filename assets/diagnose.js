@@ -2,8 +2,11 @@
    정책 원칙: 쿠팡·네이버 페이지를 자동으로 열거나 수집하지 않는다.
    - 사용자가 붙여넣은 링크에서는 상품번호만 추출해 우리 딜 데이터와 대조한다.
    - 사용자가 직접 입력한 상품명·가격·용량만으로 단위가격을 계산한다.
-   - 판정 근거는 가격레이더에 이미 올라온 딜(확인 시각·평소가·기록 최저가)뿐이다.
-     기준 데이터가 없는 품목은 판정하지 않고 솔직히 표시한다. */
+   - 1순위 판정 근거는 가격레이더에 이미 올라온 딜(확인 시각·평소가·기록 최저가)이다.
+   - 기준 딜이 없는 품목은 사용자가 입력한 정가·평소가 대비 할인율을
+     카테고리별 할인 기준(공개 세일 관행 조사, 2027-01 정리)과 비교하고,
+     판매 시기(시즌오프·신모델 등)로 기준을 보정해 참고 판정한다.
+     정가는 부풀려질 수 있어 이 판정은 한계를 함께 표시한다. */
 (function () {
   'use strict';
 
@@ -59,6 +62,49 @@
   ];
   function groupOf(text) {
     for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].match.test(text || '')) return GROUPS[i];
+    return null;
+  }
+
+  /* ---------- 기준 딜이 없을 때: 카테고리별 할인율 기준 ----------
+     공개 세일 관행 조사(2027-01-01 정리)를 바탕으로 한 참고 기준이다.
+     cheap: 이 할인율 이상이면 할인 폭이 큰 편, normal: 이 이상이면 보통.
+     근거 요지: 가전은 마진이 얇아 15~20%면 좋은 조건, 대형 세일 20~40%.
+     의류는 시즌 세일 20~30%, 시즌오프 30~70%(1월·8월). 뷰티 세일 중앙값 약 30%.
+     식품·소모품은 10~20%가 일반적. 가구·생활용품 세일 20~40%. */
+  var DISCOUNT_BANDS = {
+    'water-drink':       { cheap: 25, normal: 12, note: '음료·생수는 평소 할인이 작아 25% 이상이면 큰 편이에요.' },
+    'food':              { cheap: 25, normal: 12, note: '식품은 10~20% 할인이 일반적이라 25% 이상이면 큰 편이에요.' },
+    'living-consumable': { cheap: 25, normal: 12, note: '생활 소모품은 묶음 단위가격이 할인율보다 정확해요.' },
+    'beauty':            { cheap: 35, normal: 20, note: '뷰티 세일 할인율 중앙값이 약 30%라 35% 이상이면 큰 편이에요.' },
+    'electronics':       { cheap: 20, normal: 10, note: '가전·전자기기는 마진이 얇아 15~20%만 돼도 좋은 조건이고, 대형 세일에서 20~40%까지 가요.' },
+    'living-goods':      { cheap: 30, normal: 15, note: '생활용품·주방은 세일 때 20~40% 할인이 흔해요.' },
+    'fashion':           { cheap: 40, normal: 25, note: '의류는 시즌 세일 20~30%, 시즌오프(1월·8월)에는 30~70%까지 가요.' },
+    'etc':               { cheap: 30, normal: 15, note: '카테고리 기준이 약해 할인 폭만으로 본 참고 판정이에요.' }
+  };
+
+  /* 판매 시기 보정: 시즌오프·이월은 더 큰 할인을 기대할 수 있어 기준을 올리고,
+     신제품 출시 직후는 작은 할인도 보통이라 기준을 내린다. */
+  var TIMING_ADJUST = {
+    normal:    { delta: 0,   label: '그냥 판매 중' },
+    seasonoff: { delta: 10,  label: '시즌오프·이월·재고정리' },
+    newmodel:  { delta: -5,  label: '신제품 출시 직후' },
+    nextmodel: { delta: 5,   label: '다음 모델 출시 임박' }
+  };
+
+  /* ---------- 공개 가격조사 평균이 있는 품목의 참고 단가 ----------
+     우리 딜이 없어도 판정할 수 있게 한 정적 참고값. 2026년 말 공개 조사 기준.
+     라면 5개입 평균 4,172원, 즉석밥 210g 평균 약 1,700원(온라인 묶음 1,200원 안팎),
+     화장지 30롤 평균 30,785원(30m급 1롤 약 1,000원). 물가 변동으로 달라질 수 있다. */
+  var STATIC_REFS = [
+    { id: 'ramen', label: '라면', match: /라면/, unitLabel: '1봉당', hotUnit: 750, usualUnit: 850,
+      basis: '2026년 말 공개 가격조사에서 라면 5개입 평균이 4,172원(1봉 약 830원)이었어요.' },
+    { id: 'instant-rice', label: '즉석밥', match: /즉석밥|햇반|오뚜기밥/, unitLabel: '1개(210g)당', hotUnit: 1200, usualUnit: 1700,
+      basis: '2026년 말 공개 가격조사에서 즉석밥 210g 평균이 약 1,700원, 온라인 묶음은 1,200원 안팎이었어요.' },
+    { id: 'tissue', label: '화장지', match: /화장지|휴지/, unitLabel: '1롤당', hotUnit: 700, usualUnit: 1000,
+      basis: '2026년 말 공개 가격조사에서 화장지 30롤 평균이 30,785원(1롤 약 1,000원)이었어요. 롤 길이(25~35m)와 겹수에 따라 달라요.' }
+  ];
+  function staticRefOf(text) {
+    for (var i = 0; i < STATIC_REFS.length; i++) if (STATIC_REFS[i].match.test(text || '')) return STATIC_REFS[i];
     return null;
   }
 
@@ -223,6 +269,63 @@
     return 'expensive';
   }
 
+  /* 정가·평소가 대비 할인율 판정. 기준 딜이 없을 때의 참고 판정이며,
+     정가 부풀리기 가능성을 항상 함께 알린다. */
+  function discountDiagnose(price, listPrice, cat, timing) {
+    if (!price || !listPrice) return null;
+    var band = DISCOUNT_BANDS[cat.id] || DISCOUNT_BANDS.etc;
+    var adj = TIMING_ADJUST[timing] || TIMING_ADJUST.normal;
+    var cheapAt = Math.max(5, band.cheap + adj.delta);
+    var normalAt = Math.max(3, band.normal + adj.delta);
+    if (listPrice <= price) {
+      return { verdict: 'expensive', pct: 0, lines: [
+        '입력하신 정가·평소가(' + won(listPrice) + ')보다 싸지 않아요. 할인 중인 가격이 아니거나, 정가 입력이 실제 평소가와 다를 수 있어요.'
+      ] };
+    }
+    var pct = Math.round((1 - price / listPrice) * 100);
+    var verdict = pct >= cheapAt ? 'cheap' : (pct >= normalAt ? 'normal' : 'expensive');
+    var lines = [
+      '정가·평소가 ' + won(listPrice) + ' 대비 <b>' + pct + '% 할인</b> (' + won(listPrice - price) + ' 절약)이에요.',
+      esc(cat.label) + ' 기준으로는 ' + normalAt + '% 이상이면 보통, ' + cheapAt + '% 이상이면 할인 폭이 큰 편이에요. ' + band.note
+    ];
+    if (adj.delta !== 0) {
+      lines.push('판매 시기(' + adj.label + ')를 반영해 기준을 ' +
+        (adj.delta > 0 ? adj.delta + '%p 올렸어요. 이 시기에는 더 큰 할인을 기대할 수 있어요.'
+                       : Math.abs(adj.delta) + '%p 내렸어요. 이 시기에는 작은 할인도 보통이에요.'));
+    }
+    if (pct >= 70) {
+      lines.push('⚠️ 70% 이상 할인은 정가를 부풀린 경우가 많아요. 실제 평소 판매가와 비교했는지 꼭 확인하세요.');
+    } else {
+      lines.push('⚠️ 이 판정은 입력하신 정가가 실제 평소가라는 전제예요. 정가만 높게 잡은 상품은 할인율이 커 보여도 실제로는 비쌀 수 있어요.');
+    }
+    return { verdict: verdict, pct: pct, lines: lines };
+  }
+
+  /* 지금 시기(월)와 품목으로 보는 시즌 힌트. 판정을 바꾸지 않고 참고만 준다. */
+  function seasonHint(cat, name, date) {
+    var m = (date || new Date()).getMonth() + 1;
+    var text = name || '';
+    if (cat.id === 'fashion' && /패딩|코트|니트|겨울|방한|넥워머|장갑/.test(text) && (m === 1 || m === 2)) {
+      return '지금은 겨울옷 시즌오프 시기(1~2월)라 40~70% 할인도 흔해요. 할인 폭이 작으면 조금 더 기다리는 것도 방법이에요.';
+    }
+    if (cat.id === 'fashion' && /반팔|반바지|여름|샌들|원피스/.test(text) && (m === 8 || m === 9)) {
+      return '지금은 여름옷 시즌오프 시기(8~9월)라 큰 할인을 기대할 수 있어요.';
+    }
+    if (/에어컨|선풍기|서큘레이터/.test(text) && (m >= 10 || m <= 2)) {
+      return '냉방 가전은 비수기(10~2월)가 연중 싼 시기예요. 여름 성수기보다 20~30% 싸게 나오는 경우가 많아요.';
+    }
+    if (/에어컨|선풍기|서큘레이터/.test(text) && (m === 7 || m === 8)) {
+      return '냉방 가전은 지금이 성수기라 가격이 높은 시기예요. 급하지 않으면 가을 이후가 싸요.';
+    }
+    if (/전기요|전기매트|온수매트|핫팩|히터|온풍기/.test(text) && (m >= 3 && m <= 9)) {
+      return '온열용품은 시즌이 끝난 뒤(봄~여름)에 재고정리로 싸게 나오는 경우가 많아요.';
+    }
+    if (cat.id === 'electronics' && (m === 11)) {
+      return '11월은 블랙프라이데이·코리아세일페스타로 가전·전자기기 할인이 연중 큰 시기예요.';
+    }
+    return null;
+  }
+
   var VERDICTS = {
     cheap: { emoji: '🟢', title: '싸요 — 핫딜 수준이에요', cls: 'diag--cheap' },
     normal: { emoji: '🟡', title: '보통이에요 — 평소 가격대예요', cls: 'diag--normal' },
@@ -266,6 +369,14 @@
     var cat = CATEGORIES.filter(function (c) { return c.id === input.category; })[0] ||
       categoryOf(name);
     var out = { verdict: 'unknown', lines: [], similar: [], cat: cat, matched: null };
+    var listPrice = num(input.listPrice);
+    var hint = seasonHint(cat, name);
+    /* 기준 딜 판정이 이미 있을 때 할인율은 보조 근거로만 붙인다 */
+    function appendDiscount() {
+      var dd = discountDiagnose(price, listPrice, out.cat, input.timing);
+      if (dd && dd.pct > 0) out.lines.push('참고로 정가·평소가 대비 할인율은 ' + dd.pct + '%예요.');
+      if (hint) out.lines.push(hint);
+    }
 
     /* 1) 링크 상품번호가 우리 딜에 있는 경우 */
     if (link && link.productKey) {
@@ -293,6 +404,7 @@
           out.lines.push('지금 올라온 가격이 평소가와 기록 최저가 사이 어디쯤인지로 판정했어요. 판매처에서 본 가격을 입력하면 그 가격 기준으로 다시 진단해요.');
         }
         out.similar = similarDeals(hit.name, deals.filter(function (d) { return d.id !== hit.id; }), 3);
+        appendDiscount();
         return out;
       }
       out.lines.push('링크에서 상품번호를 확인했지만, 가격레이더에 아직 없는 상품이에요. 상품명과 가격을 입력하면 단위가격·비슷한 딜 기준으로 진단해요.');
@@ -303,6 +415,21 @@
     /* 2) 상품명 매칭 */
     var sim = name ? similarDeals(name, deals, 3) : [];
     out.similar = sim;
+
+    /* 2-1) 공개 가격조사 참고 단가가 있는 품목 (라면·즉석밥·화장지) */
+    var sref = staticRefOf(name);
+    var qtyCount = (input.qtyUnit === '개') ? num(input.qty) : null;
+    if (price && sref && qtyCount && !groupOf(name)) {
+      var sUnit = price / qtyCount;
+      out.verdict = sUnit <= sref.hotUnit * 1.05 ? 'cheap'
+        : (sUnit <= sref.usualUnit ? 'normal' : 'expensive');
+      out.lines.push('입력하신 가격의 단위가격은 <b>' + sref.unitLabel + ' ' + won(sUnit) + '</b>이에요.');
+      out.lines.push('기준: ' + esc(sref.label) + ' 핫딜 수준은 ' + sref.unitLabel + ' ' + won(sref.hotUnit) +
+        ' 안팎, 보통 수준은 ' + won(sref.usualUnit) + ' 안팎이에요. ' + sref.basis);
+      out.lines.push('⚠️ 우리 딜 데이터가 아닌 공개 조사 평균 기준이라 브랜드·규격에 따라 달라질 수 있어요.');
+      appendDiscount();
+      return out;
+    }
 
     /* 3) 단위가격 진단 (소모품·식품·뷰티) */
     var qty = num(input.qty);
@@ -320,10 +447,19 @@
           unitLabel + ' ' + won(bench.hotUnit) + ' 안팎' +
           (bench.usualUnit ? ', 평소 수준은 ' + won(bench.usualUnit) + ' 안팎이에요.' : '이에요.'));
         if (!out.similar.length) out.similar = bench.deals.slice(0, 3);
+        appendDiscount();
         return out;
       }
-      out.lines.push('아직 이 품목군의 기준 딜이 없어 단위가격 판정은 못 해요. 단위가격은 ' +
+      out.lines.push('아직 이 품목군의 기준 딜이 없어요. 단위가격은 ' +
         unitLabel + ' ' + won(price / userQty) + '이니, 다른 상품과 이 숫자로 비교해 보세요.');
+      var ddUnit = discountDiagnose(price, listPrice, cat, input.timing);
+      if (ddUnit) {
+        out.verdict = ddUnit.verdict;
+        out.lines = out.lines.concat(ddUnit.lines);
+        if (hint) out.lines.push(hint);
+      } else {
+        out.lines.push('정가·평소가와 판매 시기를 넣으면 할인율 기준으로도 진단해 드려요.');
+      }
       return out;
     }
 
@@ -336,14 +472,27 @@
         (topAvg ? ', 평소가 약 ' + won(topAvg) : '') + '예요.');
       out.lines.push('모델·스펙·구성이 같을 때만 아래 판정이 맞아요. 다르면 참고만 하세요.');
       out.verdict = verdictByDeal(price, top);
+      appendDiscount();
       return out;
     }
 
-    /* 5) 근거 없음 — 솔직히 표시 */
-    if (!out.lines.length) {
-      out.lines.push('이 품목은 아직 가격레이더에 기준 딜이 없어서 싸다·비싸다를 단정할 수 없어요. ' +
-        '상품명을 더 구체적으로 적거나, 아래 비교 요소로 직접 대조해 보세요.');
+    /* 5) 기준 딜 없음 — 할인율 기준으로 참고 판정 */
+    var dd = discountDiagnose(price, listPrice, cat, input.timing);
+    if (dd) {
+      out.verdict = dd.verdict;
+      out.lines.push('이 품목은 아직 가격레이더에 기준 딜이 없어서, 정가·평소가 대비 할인율로 참고 판정했어요.');
+      out.lines = out.lines.concat(dd.lines);
+      if (hint) out.lines.push(hint);
+      return out;
     }
+    if (price && !listPrice) {
+      out.lines.push('이 품목은 아직 가격레이더에 기준 딜이 없어요. <b>정가·평소가와 판매 시기</b>를 넣으면 ' +
+        '카테고리별 할인율 기준(예: 가전 20%, 의류 시즌오프 40% 이상이면 큰 할인)으로 진단해 드려요.');
+    } else if (!out.lines.length) {
+      out.lines.push('이 품목은 아직 가격레이더에 기준 딜이 없어서 싸다·비싸다를 단정할 수 없어요. ' +
+        '상품명·가격·정가를 넣거나, 아래 비교 요소로 직접 대조해 보세요.');
+    }
+    if (hint) out.lines.push(hint);
     return out;
   }
 
@@ -381,14 +530,29 @@
       var unitSel = document.getElementById('diagQtyUnit');
       var all = [['L', 'L (리터)'], ['ml', 'ml'], ['kg', 'kg'], ['g', 'g'], ['개', '개·매·롤']];
       var first = { L: 'L', g100: 'g', ml100: 'ml', count: '개' }[cat.unit];
+      var nameEl = document.getElementById('diagName');
+      if (nameEl && staticRefOf(nameEl.value)) first = '개';
       var opts = all.slice().sort(function (a, b) {
         return (a[0] === first ? -1 : 0) - (b[0] === first ? -1 : 0);
       });
+      var prevUnit = unitSel.value;
       unitSel.innerHTML = opts.map(function (o) {
         return '<option value="' + o[0] + '">' + o[1] + '</option>';
       }).join('');
+      if (prevUnit && opts.some(function (o) { return o[0] === prevUnit; }) &&
+          document.activeElement !== document.getElementById('diagName')) {
+        unitSel.value = prevUnit;
+      }
     }
-    catSel.addEventListener('change', syncQty);
+    var catManual = false;
+    catSel.addEventListener('change', function () { catManual = true; syncQty(); });
+    /* 상품명을 적으면 카테고리를 자동으로 맞춘다 (직접 고른 경우 제외) */
+    document.getElementById('diagName').addEventListener('input', function () {
+      if (!catManual && this.value.trim()) {
+        catSel.value = categoryOf(this.value).id;
+      }
+      syncQty();
+    });
     syncQty();
 
     fetch(CFG.DATA_PATH || 'data/deals.json')
@@ -400,6 +564,7 @@
         if (note && meta) {
           note.textContent = '판정 기준은 가격레이더 딜 ' + deals.length + '건(최근 갱신 ' +
             String(meta.updatedAt || '').slice(0, 16).replace('T', ' ') + ')의 확인가·평소가·기록 최저가예요. ' +
+            '기준 딜이 없는 품목은 입력하신 정가·평소가 대비 할인율을 카테고리별 세일 기준으로 비교해 참고 판정해요. ' +
             '쿠팡·네이버 페이지를 자동으로 열어 조회하지 않아요.';
         }
       })
@@ -413,7 +578,9 @@
         category: catSel.value,
         price: document.getElementById('diagPrice').value,
         qty: document.getElementById('diagQty').value,
-        qtyUnit: document.getElementById('diagQtyUnit').value
+        qtyUnit: document.getElementById('diagQtyUnit').value,
+        listPrice: document.getElementById('diagListPrice').value,
+        timing: document.getElementById('diagTiming').value
       };
       if (!input.link.trim() && !input.name.trim()) {
         resultEl.innerHTML = '<div class="diag-result diag--unknown" role="status">' +
@@ -435,7 +602,8 @@
     module.exports = {
       CATEGORIES: CATEGORIES, parseProductLink: parseProductLink,
       dealTotalQty: dealTotalQty, benchmarkFor: benchmarkFor,
-      similarDeals: similarDeals, diagnose: diagnose, categoryOf: categoryOf, GROUPS: GROUPS, groupOf: groupOf
+      similarDeals: similarDeals, diagnose: diagnose, categoryOf: categoryOf, GROUPS: GROUPS, groupOf: groupOf,
+      DISCOUNT_BANDS: DISCOUNT_BANDS, discountDiagnose: discountDiagnose, seasonHint: seasonHint, STATIC_REFS: STATIC_REFS
     };
   }
 })();

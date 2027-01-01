@@ -33,7 +33,7 @@
   <!-- Pretendard (CDN, 실패 시 시스템 한글 폰트로 자동 대체) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20270101-5">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101-6">
 
   <!-- 테마 깜빡임 방지: 렌더 전에 저장된 테마 적용 -->
   <script>
@@ -189,6 +189,7 @@
             <input id="quickQuery" type="search" maxlength="100" placeholder="상품명 또는 브랜드 검색" aria-label="상품명 또는 브랜드" enterkeyhint="search">
             <button class="btn btn-primary" type="submit">검색</button>
           </form>
+          <div class="keyword-chips" id="keywordChips" aria-label="많이 찾는 품목"></div>
           <div class="personal">
             <button type="button" disabled id="myGoals" aria-pressed="false">목표가</button>
             <button type="button" disabled id="myRecent" aria-pressed="false">최근 본 상품</button>
@@ -218,7 +219,7 @@
     <section class="container picks-section" aria-labelledby="picksTitle">
       <div class="section-head">
         <h2 id="picksTitle">🎯 오늘의 추천 딜</h2>
-        <p>겨울 온열·방한, 식품, 생활용품처럼 자주 사는 인기 품목을 먼저 골랐어요. 상단의 상단의 <b>사이트 갱신</b> 시각과 카드별 <b>가격 확인</b> 시각은 다를 수 있으니, 카드에 적힌 확인 시각을 기준으로 보세요.</p>
+        <p>겨울 온열·방한, 식품, 생활용품처럼 자주 사는 인기 품목을 먼저 골랐어요. 카드마다 가격 확인 시각과 구매 조건을 적어뒀어요.</p>
       </div>
       <div class="picks" id="topPicks" aria-live="polite">
         <article class="pick pick--skeleton" aria-hidden="true"><span class="pick-rank">#1 추천 딜</span><div class="skel skel--thumb"></div><div class="skel skel--line"></div><div class="skel skel--line short"></div><p class="pick-reason">추천 딜을 불러오는 중입니다…</p></article>
@@ -271,7 +272,8 @@
           <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
             <option value="recommend">추천순</option>
             <option value="usual">평소가 하락순</option>
-            <option value="discount">비교가 할인율순</option>
+            <option value="discount">할인율순</option>
+            <option value="save">절약액 큰 순</option>
             <option value="priceAsc">낮은 가격순</option>
             <option value="priceDesc">높은 가격 순</option>
             <option value="deadline">마감 임박 순</option>
@@ -477,6 +479,6 @@
 
   <script src="config.js"></script>
   <script src="assets/common.js?v=20270101-2"></script>
-  <script src="assets/app.js?v=20270101-5"></script>
+  <script src="assets/app.js?v=20270101-6"></script>
 </body>
 </html>

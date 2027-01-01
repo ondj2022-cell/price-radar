@@ -327,6 +327,74 @@
     return isAffiliate(d) ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
   }
 
+
+  /* ---------- 쿠팡 파트너스 검색 추천 (cp-partners-2027-01-01) ----------
+     딜 그리드 인피드(12개마다 1개, 최대 3개)와 상세 모달 하단 박스.
+     딜 카드와 구분되게 '광고' 배지와 대가성 문구를 항상 표시한다. */
+  var CP_SEARCH_POOLS = {
+    all: [
+      { emoji: '🧺', title: '생활용품 인기 검색', desc: '세제·휴지·수납 등 자주 사는 생활용품을 검색으로 비교해보세요.', q: '생활용품' },
+      { emoji: '🍚', title: '식품 인기 검색', desc: '쌀·라면·간식 등 장보기 품목을 검색으로 확인해보세요.', q: '식품' },
+      { emoji: '🔌', title: '가전 인기 검색', desc: '소형가전·주방가전 인기 상품을 검색으로 확인해보세요.', q: '소형가전' }
+    ],
+    electronics: [
+      { emoji: '🔌', title: '소형가전 인기 검색', desc: '생활가전·주방가전을 검색으로 비교해보세요.', q: '소형가전' },
+      { emoji: '🍳', title: '주방가전 인기 검색', desc: '에어프라이어·전기포트 등 주방가전을 검색으로 확인해보세요.', q: '주방가전' },
+      { emoji: '💻', title: '디지털 기기 인기 검색', desc: '노트북 액세서리·충전기 등 디지털 기기를 검색으로 확인해보세요.', q: '디지털 기기' }
+    ],
+    'living-food': [
+      { emoji: '🧺', title: '생활용품 인기 검색', desc: '세제·휴지·수납 등 자주 사는 생활용품을 검색으로 비교해보세요.', q: '생활용품' },
+      { emoji: '🍚', title: '식품 인기 검색', desc: '쌀·라면·간식 등 장보기 품목을 검색으로 확인해보세요.', q: '식품' },
+      { emoji: '🧴', title: '생필품 인기 검색', desc: '매일 쓰는 생필품을 검색으로 한 번에 확인해보세요.', q: '생필품' }
+    ],
+    'beauty-health': [
+      { emoji: '💄', title: '뷰티 인기 검색', desc: '스킨케어·메이크업 인기 상품을 검색으로 확인해보세요.', q: '뷰티' },
+      { emoji: '🧴', title: '건강용품 인기 검색', desc: '생활 건강용품을 검색으로 비교해보세요.', q: '건강용품' },
+      { emoji: '🪥', title: '생활 건강 인기 검색', desc: '구강·위생용품 등 매일 쓰는 품목을 검색으로 확인해보세요.', q: '생활 건강' }
+    ],
+    'fashion-life': [
+      { emoji: '👕', title: '패션 인기 검색', desc: '의류·잡화 인기 상품을 검색으로 확인해보세요.', q: '패션' },
+      { emoji: '🧦', title: '생활 패션 인기 검색', desc: '양말·속옷 등 자주 사는 품목을 검색으로 비교해보세요.', q: '생활 패션' },
+      { emoji: '🧺', title: '생활용품 인기 검색', desc: '수납·청소 등 집안 생활용품을 검색으로 확인해보세요.', q: '생활용품' }
+    ]
+  };
+  function cpPool(cat) { return CP_SEARCH_POOLS[cat] || CP_SEARCH_POOLS.all; }
+  function cpSearchUrl(q) {
+    return 'https://www.coupang.com/np/search?q=' + encodeURIComponent(q) +
+      '&lptag=' + encodeURIComponent(CFG.COUPANG_PARTNERS_TAG || 'AF9746612');
+  }
+  function cpDisclosureHTML() {
+    return '<p class="cp-disclosure partners-disclosure">' +
+      esc(CFG.COUPANG_DISCLOSURE_TEXT || '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.') + '</p>';
+  }
+  function cpEnabled() { return !!(CFG.COUPANG_PARTNERS_ENABLED && CFG.COUPANG_PARTNERS_TAG); }
+  function cpInfeedHTML(idx) {
+    if (!cpEnabled()) return '';
+    var pool = cpPool(state.cat);
+    var it = pool[idx % pool.length];
+    return '<article class="cp-infeed" aria-label="광고 · ' + esc(it.title) + '">' +
+      '<div class="card-top"><span class="badge badge-ad">광고</span>' +
+      '<span class="badge badge-cat">쿠팡 파트너스 추천</span></div>' +
+      '<div class="cp-infeed-emoji" aria-hidden="true">' + it.emoji + '</div>' +
+      '<h3 class="card-title">' + esc(it.title) + '</h3>' +
+      '<p class="card-spec cp-infeed-desc">' + esc(it.desc) + ' 딜이 아닌 쿠팡 검색 결과로 이동합니다.</p>' +
+      cpDisclosureHTML() +
+      '<div class="card-actions"><a class="btn btn-sm btn-hot cp-go" href="' + esc(cpSearchUrl(it.q)) +
+      '" target="_blank" rel="noopener sponsored">쿠팡에서 검색하기 ↗</a></div></article>';
+  }
+  function cpModalBoxHTML(d) {
+    if (!cpEnabled()) return '';
+    var rows = cpPool(d.category).slice(0, 3).map(function (it) {
+      return '<a class="cp-item" href="' + esc(cpSearchUrl(it.q)) + '" target="_blank" rel="noopener sponsored">' +
+        '<span class="cp-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+        '<span class="cp-main"><b>' + esc(it.title) + '</b><small>' + esc(it.desc) + '</small></span>' +
+        '<span class="cp-item-go">쿠팡에서 보기 ↗</span></a>';
+    }).join('');
+    return '<div class="cp-box" aria-label="광고 · 함께 보면 좋은 검색">' +
+      '<div class="cp-head"><span class="badge badge-ad">광고</span><h4>함께 보면 좋은 검색</h4></div>' +
+      '<div class="cp-list">' + rows + '</div>' + cpDisclosureHTML() + '</div>';
+  }
+
   function saveAmount(d) {
     return d.originalPrice && d.originalPrice > d.price ? d.originalPrice - d.price : 0;
   }
@@ -828,6 +896,9 @@
         if (CFG.ADSENSE_CLIENT_ID && (CFG.ADSENSE_SLOTS || {}).INFEED && (i + 1) % BANNER_AD_EVERY === 0 && i !== list.length - 1) {
           html += '<div class="ad-slot is-infeed" data-ad-slot="INFEED" aria-label="광고"></div>';
         }
+        if ((i + 1) % 12 === 0 && i < 36 && i !== list.length - 1) {
+          html += cpInfeedHTML((i + 1) / 12 - 1);
+        }
       });
       grid.innerHTML = html;
       $all('.ad-slot.is-infeed', grid).forEach(fillAdSlot);
@@ -990,6 +1061,7 @@
           (d.cautions || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
         '</ul></div>' +
         '<div class="modal-section"><h4>📊 유사 가격 비교 메모</h4><div class="compare-box">' + esc(d.compare || '') + '</div></div>' +
+        cpModalBoxHTML(d) +
         (CFG.ADSENSE_CLIENT_ID && (CFG.ADSENSE_SLOTS || {}).DETAIL ? '<div class="modal-section ad-slot" data-ad-slot="DETAIL" aria-label="광고"></div>' : '') +
         reportLink(d) + '<p class="modal-meta">사이트 갱신: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' · ' + esc(checkedLabel(d)) + ' · ' + esc(state.data.meta.dataNotice || '') + '</p>' +
       '</div>' +

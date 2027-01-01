@@ -1,1308 +1,406 @@
 {
- "meta": {
-  "site": "가격레이더",
-  "title": "오늘의 핫딜·최저가 스냅샷",
-  "updatedAt": "2027-01-02T06:06:30+09:00",
-  "dateLabel": "2027년 1월 2일 토요일",
-  "dataType": "snapshot",
-  "dataNotice": "모든 카드는 최근 갱신에서 가격을 다시 확인한 딜만 표시합니다. 각 카드에 가격 확인 시각과 와우·쿠폰·배송 조건을 함께 표시합니다. 쿠팡 딜은 파트너스 제휴 링크(구매 시 수수료 제공), 네이버 딜은 직링크(수수료 없음)로 연결됩니다. 가격은 판매처에서 달라질 수 있으니 구매 화면의 최종 금액을 확인하세요.",
-  "currency": "KRW",
-  "totalDeals": 30,
-  "sources": [
-   {
-    "name": "싼타임 핫딜 (네이버 최저가 비교)",
-    "url": "https://ssantime.com/"
-   },
-   {
-    "name": "폴센트 가격 추적",
-    "url": "https://fallcent.com/"
-   },
-   {
-    "name": "싸이렌 가격 추적",
-    "url": "https://ssairen.com/"
-   }
+  "meta": {
+    "site": "가격레이더",
+    "title": "오늘의 핫딜·최저가 스냅샷",
+    "updatedAt": "2027-01-02T07:04:35+09:00",
+    "dateLabel": "2027년 1월 2일 토요일",
+    "dataType": "snapshot",
+    "dataNotice": "모든 카드는 최근 갱신에서 가격을 다시 확인한 딜만 표시합니다. 각 카드에 가격 확인 시각과 와우·쿠폰·배송 조건을 함께 표시합니다. 쿠팡 딜은 파트너스 제휴 링크(구매 시 수수료 제공), 네이버 딜은 직링크(수수료 없음)로 연결됩니다. 가격은 판매처에서 달라질 수 있으니 구매 화면의 최종 금액을 확인하세요.",
+    "currency": "KRW",
+    "totalDeals": 8,
+    "sources": [
+      {
+        "name": "싼타임 핫딜 (네이버 최저가 비교)",
+        "url": "https://ssantime.com/"
+      },
+      {
+        "name": "폴센트 가격 추적",
+        "url": "https://fallcent.com/"
+      },
+      {
+        "name": "싸이렌 가격 추적",
+        "url": "https://ssairen.com/"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "전체",
+      "emoji": "📡"
+    },
+    {
+      "id": "electronics",
+      "label": "가전·디지털",
+      "emoji": "💻"
+    },
+    {
+      "id": "living-food",
+      "label": "생필품·식품",
+      "emoji": "🛒"
+    },
+    {
+      "id": "beauty-health",
+      "label": "뷰티·건강",
+      "emoji": "💚"
+    },
+    {
+      "id": "fashion-life",
+      "label": "패션·생활",
+      "emoji": "🧦"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "all",
+      "label": "전체",
+      "short": "전체"
+    },
+    {
+      "id": "coupang",
+      "label": "쿠팡",
+      "short": "쿠팡"
+    },
+    {
+      "id": "naver",
+      "label": "네이버",
+      "short": "네이버"
+    }
+  ],
+  "deals": [
+    {
+      "id": "bullsone-compound-master-2set-150ml",
+      "name": "불스원 컴파운드 마스터 2종 150ml",
+      "spec": "굵은흠집 150ml + 미세흠집 150ml · 1세트",
+      "brand": "불스원",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🚗",
+      "price": 6470,
+      "originalPrice": 7700,
+      "discountRate": 16,
+      "priceNote": "오늘 가격 인하 · 평소 7,700원 · 로켓배송",
+      "unitPrice": "1세트당 6,470원 · 100ml당 약 2,157원(총 300ml)",
+      "tags": [
+        "hot",
+        "todayPick",
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "popularity": "쿠팡 자동차용품 인기 17위",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 16.0,
+        "note": "평소 7,700원보다 1,230원(약 16%) ↓ · 18일 평균 7,735원보다 약 16% 저렴 · 역대 최저 구간 · 가격 확인: 2027-01-02 07:04 (핫딜온 1/2 04:35 확인가 6,470원)",
+        "avgPrice": 7735,
+        "lowPrice": 6470
+      },
+      "url": "https://www.coupang.com/vp/products/9092536150",
+      "productKey": "9092536150",
+      "summary": "불스원 컴파운드 마스터 2종(굵은흠집·미세흠집 각 150ml)이 6,470원입니다. 평소 7,700원보다 1,230원(약 16%) 낮고 역대 최저 구간입니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "굵은흠집용과 미세흠집용이 각 150ml씩 들어 있어 차량 잔기스를 단계별로 관리하기 좋고, 자동차용품 인기 17위 상품입니다."
+      ],
+      "cautions": [
+        "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 2종 1세트 구성과 최종 금액을 확인하세요."
+      ],
+      "compare": "평소 가격 7,700원 대비 1,230원(약 16%) 저렴하고, 18일 평균 7,735원보다도 약 16% 낮습니다.",
+      "score": 84,
+      "addedAt": "2027-01-02",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "evergrow-dog-petmilk-150ml-10",
+      "name": "에버그로 강아지 펫밀크 150ml 10개",
+      "spec": "150ml · 10개",
+      "brand": "에버그로",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🐶",
+      "price": 10600,
+      "originalPrice": 12500,
+      "discountRate": 15,
+      "priceNote": "오늘 가격 인하 · 평소 12,500원 · 로켓배송",
+      "unitPrice": "1개당 1,060원 · 100ml당 약 707원",
+      "tags": [
+        "hot",
+        "todayPick",
+        "allTimeLow"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "popularity": "쿠팡 반려동물용품 인기 71위",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 15.2,
+        "note": "19일 기록 중 최저 10,600원 · 평소 12,500원보다 1,900원(약 15%) ↓ · 19일 평균 12,400원보다 약 15% 저렴 · 가격 확인: 2027-01-02 07:04",
+        "avgPrice": 12400,
+        "lowPrice": 10600
+      },
+      "url": "https://www.coupang.com/vp/products/8596155488",
+      "productKey": "8596155488",
+      "summary": "에버그로 강아지 펫밀크 150ml 10개가 10,600원입니다. 평소 12,500원보다 1,900원(약 15%) 낮고 1개당 1,060원이며, 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "150ml 10개 구성이라 1개당 1,060원으로 나눠 급여하기 좋고, 반려동물용품 인기 71위 상품입니다."
+      ],
+      "cautions": [
+        "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 10개 구성·맛 옵션과 최종 금액, 유통기한을 확인하세요."
+      ],
+      "compare": "평소 가격 12,500원 대비 1,900원(약 15%) 저렴하고, 19일 평균 12,400원보다도 약 15% 낮습니다.",
+      "score": 82,
+      "addedAt": "2027-01-02",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "smile-mini-hotpack-40",
+      "name": "스마일 미니 핫팩 어린이 휴대용 귀여운 손난로 40개",
+      "spec": "미니 핫팩 · 40개",
+      "brand": "스마일",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🔥",
+      "price": 12110,
+      "originalPrice": 13110,
+      "discountRate": 8,
+      "priceNote": "로켓배송 · 평소 13,110원",
+      "unitPrice": "1개당 약 303원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "popularity": "겨울 핫팩 인기 상품",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 7.6,
+        "note": "19일 기록 중 최저 12,110원 · 평소 13,110원보다 1,000원(약 8%) ↓ · 가격 확인: 2027-01-02 07:04 (핫딜온 1/2 05:35 확인)",
+        "avgPrice": 13110,
+        "lowPrice": 12110
+      },
+      "url": "https://www.coupang.com/vp/products/8471556436",
+      "productKey": "8471556436",
+      "summary": "스마일 미니 핫팩 40개가 12,110원입니다. 1개당 약 303원으로 평소 13,110원보다 약 8% 낮고 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "아이 손에 맞는 미니 사이즈라 등하교·외출용으로 나눠 쓰기 좋습니다."
+      ],
+      "cautions": [
+        "피부에 오래 직접 닿으면 저온화상 위험이 있어 주의하세요.",
+        "가격은 수시로 바뀔 수 있으니 결제 화면에서 40개 구성과 최종 금액을 확인하세요."
+      ],
+      "compare": "평소 가격 13,110원 대비 1,000원(약 8%) 저렴합니다.",
+      "score": 80,
+      "addedAt": "2027-01-02",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "easycan-diaper-trashcan-ez270-refill1",
+      "name": "이지캔 기저귀 쓰레기통 EZ-270 + EZ-280R 리필1롤",
+      "spec": "EZ-270 본체 · 27L · EZ-280R 리필 1롤 포함",
+      "brand": "이지캔",
+      "category": "fashion-life",
+      "platform": "coupang",
+      "emoji": "🗑️",
+      "price": 29800,
+      "originalPrice": 35140,
+      "discountRate": 15,
+      "priceNote": "오늘 가격 인하 · 평소 35,140원 · 로켓배송 표기",
+      "unitPrice": "본체+리필 1세트 29,800원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "popularity": "쿠팡 출산·유아동 인기 베스트 21위",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 15.2,
+        "note": "20일 기록 중 최저 29,800원 · 어제 35,140원에서 5,340원(약 15%) ↓ · 20일 평균 34,403원보다 약 13% 저렴 · 가격 확인: 2027-01-02 07:04",
+        "avgPrice": 34403,
+        "lowPrice": 29800
+      },
+      "url": "https://www.coupang.com/vp/products/240416607",
+      "productKey": "240416607",
+      "summary": "이지캔 기저귀 쓰레기통 EZ-270과 리필 1롤 세트가 29,800원입니다. 평소 35,140원보다 5,340원(약 15%) 낮고 20일 기록 중 최저가입니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "27L 본체에 EZ-280R 리필 1롤이 포함된 구성이라 처음 들이는 집이 바로 쓰기 좋습니다."
+      ],
+      "cautions": [
+        "가격은 수시로 바뀔 수 있으니 결제 화면에서 EZ-270 본체와 리필 1롤 구성, 최종 금액을 확인하세요."
+      ],
+      "compare": "평소 가격 35,140원 대비 5,340원(약 15%) 저렴하고, 20일 평균 34,403원보다도 약 13% 낮습니다.",
+      "score": 86,
+      "addedAt": "2027-01-01",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "naver-tefal-magichands-creme-peach-5set",
+      "name": "테팔 매직핸즈 인덕션 크렘 드 피치 5종",
+      "spec": "프라이팬·볶음팬·냄비·유리뚜껑·분리형 손잡이 5종 세트",
+      "brand": "테팔",
+      "category": "fashion-life",
+      "platform": "naver",
+      "emoji": "🍳",
+      "price": 97000,
+      "originalPrice": 163900,
+      "discountRate": 41,
+      "priceNote": "네이버 테팔 브랜드스토어 할인가 · 무료배송(제주·도서 추가배송비 별도)",
+      "unitPrice": "1세트당 97,000원 · 구성품 1종당 평균 19,400원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 40.8,
+        "note": "정가 163,900원 대비 66,900원(약 41%) ↓ · 2027-01-01 13:06 네이버 테팔 브랜드스토어에서 직접 확인 97,000원 · 2026-12-25에는 90,000원 사례가 있어 더 낮은 사례 있음",
+        "avgPrice": 163900,
+        "lowPrice": 97000
+      },
+      "url": "https://brand.naver.com/tefal/products/12422485949",
+      "productKey": "",
+      "summary": "테팔 매직핸즈 인덕션 크렘 드 피치 5종(프라이팬·볶음팬·냄비·유리뚜껑·분리형 손잡이)이 네이버 테팔 브랜드스토어에서 97,000원입니다. 정가 163,900원보다 66,900원(약 41%) 저렴하고, 1세트당 97,000원·구성품 1종당 평균 19,400원입니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "손잡이를 분리해 겹쳐 보관할 수 있는 매직핸즈 구성이라 수납이 좁은 주방에 맞습니다.",
+        "리뷰 2,907건·평점 4.88로 구매가 많은 편입니다."
+      ],
+      "cautions": [
+        "무료배송이지만 제주 추가 3,000원, 제주 외 도서지역 추가 5,000원이 붙습니다."
+      ],
+      "compare": "정가 163,900원 대비 66,900원(약 41%) 저렴합니다. 최근 90,000원 사례도 있어 가격 흐름을 함께 보면 좋습니다.",
+      "score": 86,
+      "addedAt": "2027-01-01",
+      "popularity": "네이버 리뷰 2,907건 · 평점 4.88",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "comet-original-baby-wipes-100x10",
+      "name": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩",
+      "spec": "100매 × 10팩 · 캡형 · 총 1,000매",
+      "brand": "코멧",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🧻",
+      "price": 10890,
+      "originalPrice": 11265,
+      "discountRate": 3,
+      "priceNote": "무료배송",
+      "unitPrice": "1매당 약 11원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 3.3,
+        "note": "24일 평균가 11,265원 대비 375원 ↓ · 2027-01-02 07:04 재확인 10,890원 (24일 가격 기록 중 최저가와 같은 가격)",
+        "avgPrice": 11265,
+        "lowPrice": 10890
+      },
+      "url": "https://www.coupang.com/vp/products/188227098",
+      "productKey": "188227098",
+      "summary": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩(총 1,000매)이 10,890원입니다. 1매당 약 11원으로, 24일 평균가 11,265원보다 375원(약 3%) 낮고 24일 가격 기록 중 최저가와 같은 가격입니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "100매 캡형 10팩이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 11원으로 단위가격이 낮습니다."
+      ],
+      "cautions": [
+        "옵션에서 100매 10팩 구성이 맞는지 확인하세요."
+      ],
+      "compare": "24일 평균가 11,265원 대비 375원(약 3%) 저렴하고, 24일 기록 중 최저가와 같은 가격입니다.",
+      "score": 84,
+      "addedAt": "2027-01-01",
+      "shippingFee": 0,
+      "popularity": "쿠팡 출산/유아동 인기 13위 · 구매평 약 49만 건",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "cuckoo-microwave-cmw-a201dw",
+      "name": "쿠쿠 전자레인지 다이얼식 20L CMW-A201DW",
+      "spec": "20L · 다이얼식 · 화이트",
+      "brand": "쿠쿠",
+      "category": "electronics",
+      "platform": "coupang",
+      "emoji": "🍚",
+      "price": 52820,
+      "originalPrice": 59900,
+      "discountRate": 12,
+      "priceNote": "상품가 기준",
+      "unitPrice": null,
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 11.8,
+        "note": "평소 판매가 59,900원 대비 7,080원 ↓ · 최근 20일 평소가 57,230원 대비 4,410원 ↓ · 2027-01-02 07:04 재확인 52,820원 (21일 기록 중 최저)",
+        "avgPrice": 57977,
+        "lowPrice": 52820
+      },
+      "url": "https://www.coupang.com/vp/products/6784715012",
+      "productKey": "6784715012",
+      "summary": "자취·원룸에서 많이 쓰는 쿠쿠 20L 다이얼식 전자레인지가 52,820원으로 더 내려왔습니다. 평소가 59,900원 대비 약 12% 저렴하고, 최근 20일 평소가 57,230원보다도 4,410원 낮습니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "다이얼식이라 버튼·디스플레이 고장 걱정이 적고 조작이 단순합니다.",
+        "설치 공간 가로·세로와 회전판 지름이 큰 접시와 맞는지 확인하세요."
+      ],
+      "cautions": [
+        "같은 날 더 낮은 가격 기록도 있어 가격이 자주 움직입니다. 결제 직전 금액을 다시 확인하세요.",
+        "대형 가전은 배송 후 초기 불량 확인 기한을 지키세요."
+      ],
+      "compare": "20L 다이얼식 전자레인지는 보통 6만 원 안팎입니다. 52,820원은 평소가 대비 약 12% 저렴한 구간입니다.",
+      "score": 82,
+      "addedAt": "2027-01-01",
+      "popularity": "한 달간 1만명 이상 구매",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    },
+    {
+      "id": "yangban-perilla-oil-seaweed-48",
+      "name": "양반 들기름 도시락김 4.5g 48개",
+      "spec": "4.5g × 48개 · 총 216g",
+      "brand": "양반",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🍙",
+      "price": 16320,
+      "originalPrice": 29600,
+      "discountRate": 45,
+      "priceNote": "상품가 기준",
+      "unitPrice": "1봉당 340원",
+      "tags": [
+        "hot"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 44.9,
+        "note": "20개 구성 봉당 약 420원과 비교해 단위가격 저렴 · 2027-01-02 07:04 재확인",
+        "avgPrice": null,
+        "lowPrice": 16320
+      },
+      "url": "https://www.coupang.com/vp/products/13937502",
+      "productKey": "13937502",
+      "summary": "양반 들기름 도시락김 4.5g 48개가 16,320원입니다. 1봉당 340원으로, 20개 구성의 봉당 약 420원보다 단위가격이 저렴합니다. 가격 확인: 2027-01-02 07:04.",
+      "tips": [
+        "도시락·주먹밥용으로 나눠 쓰기 좋은 소포장입니다.",
+        "소비기한 표기를 확인하고 서늘한 곳에 보관하세요."
+      ],
+      "cautions": [
+        "표기 정가 29,600원 대비 할인율보다 봉당 단위가격으로 비교하세요."
+      ],
+      "compare": "48개 구성은 20개 구성보다 봉당 약 80원 저렴해, 김을 자주 먹는 집에 유리합니다.",
+      "score": 76,
+      "addedAt": "2027-01-01",
+      "checkedAt": "2027-01-02T07:04:35+09:00"
+    }
   ]
- },
- "categories": [
-  {
-   "id": "all",
-   "label": "전체",
-   "emoji": "📡"
-  },
-  {
-   "id": "electronics",
-   "label": "가전·디지털",
-   "emoji": "💻"
-  },
-  {
-   "id": "living-food",
-   "label": "생필품·식품",
-   "emoji": "🛒"
-  },
-  {
-   "id": "beauty-health",
-   "label": "뷰티·건강",
-   "emoji": "💚"
-  },
-  {
-   "id": "fashion-life",
-   "label": "패션·생활",
-   "emoji": "🧦"
-  }
- ],
- "platforms": [
-  {
-   "id": "all",
-   "label": "전체",
-   "short": "전체"
-  },
-  {
-   "id": "coupang",
-   "label": "쿠팡",
-   "short": "쿠팡"
-  },
-  {
-   "id": "naver",
-   "label": "네이버",
-   "short": "네이버"
-  }
- ],
- "deals": [
-  {
-   "id": "bullsone-compound-master-2set-150ml",
-   "name": "불스원 컴파운드 마스터 2종 150ml",
-   "spec": "굵은흠집 150ml + 미세흠집 150ml · 1세트",
-   "brand": "불스원",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🚗",
-   "price": 6470,
-   "originalPrice": 7700,
-   "discountRate": 16,
-   "priceNote": "오늘 가격 인하 · 평소 7,700원 · 로켓배송",
-   "unitPrice": "1세트당 6,470원 · 100ml당 약 2,157원(총 300ml)",
-   "tags": [
-    "hot",
-    "todayPick",
-    "allTimeLow"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 자동차용품 인기 17위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 16.0,
-    "note": "평소 7,700원보다 1,230원(약 16%) ↓ · 18일 평균 7,735원보다 약 16% 저렴 · 역대 최저 구간 · 가격 확인: 2027-01-02 06:06 (핫딜온 1/2 04:35 확인가 6,470원)",
-    "avgPrice": 7735,
-    "lowPrice": 6470
-   },
-   "url": "https://www.coupang.com/vp/products/9092536150",
-   "productKey": "9092536150",
-   "summary": "불스원 컴파운드 마스터 2종(굵은흠집·미세흠집 각 150ml)이 6,470원입니다. 평소 7,700원보다 1,230원(약 16%) 낮고 역대 최저 구간입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "굵은흠집용과 미세흠집용이 각 150ml씩 들어 있어 차량 잔기스를 단계별로 관리하기 좋고, 자동차용품 인기 17위 상품입니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 2종 1세트 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 7,700원 대비 1,230원(약 16%) 저렴하고, 18일 평균 7,735원보다도 약 16% 낮습니다.",
-   "score": 84,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "evergrow-dog-petmilk-150ml-10",
-   "name": "에버그로 강아지 펫밀크 150ml 10개",
-   "spec": "150ml · 10개",
-   "brand": "에버그로",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🐶",
-   "price": 10600,
-   "originalPrice": 12500,
-   "discountRate": 15,
-   "priceNote": "오늘 가격 인하 · 평소 12,500원 · 로켓배송",
-   "unitPrice": "1개당 1,060원 · 100ml당 약 707원",
-   "tags": [
-    "hot",
-    "todayPick",
-    "allTimeLow"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 반려동물용품 인기 71위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 15.2,
-    "note": "19일 기록 중 최저 10,600원 · 평소 12,500원보다 1,900원(약 15%) ↓ · 19일 평균 12,400원보다 약 15% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 12400,
-    "lowPrice": 10600
-   },
-   "url": "https://www.coupang.com/vp/products/8596155488",
-   "productKey": "8596155488",
-   "summary": "에버그로 강아지 펫밀크 150ml 10개가 10,600원입니다. 평소 12,500원보다 1,900원(약 15%) 낮고 1개당 1,060원이며, 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "150ml 10개 구성이라 1개당 1,060원으로 나눠 급여하기 좋고, 반려동물용품 인기 71위 상품입니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 10개 구성·맛 옵션과 최종 금액, 유통기한을 확인하세요."
-   ],
-   "compare": "평소 가격 12,500원 대비 1,900원(약 15%) 저렴하고, 19일 평균 12,400원보다도 약 15% 낮습니다.",
-   "score": 82,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "evertonhouse-egg-cooker-dihy-es38-yellow",
-   "name": "에버튼하우스 에그쿠커 DIHY-ES38 옐로우",
-   "spec": "DIHY-ES38 · 옐로우 · 1개",
-   "brand": "에버튼하우스",
-   "category": "electronics",
-   "platform": "coupang",
-   "emoji": "🥚",
-   "price": 7400,
-   "originalPrice": 7900,
-   "discountRate": 6,
-   "priceNote": "오늘 가격 인하 · 평소 7,900원 · 직전 8,400원 · 로켓배송",
-   "unitPrice": "1개당 7,400원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 가전디지털 인기 1위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 6.3,
-    "note": "21일 기록 중 최저 7,400원 · 평소 7,900원보다 500원(약 6%) ↓ · 직전 8,400원보다 1,000원(약 12%) ↓ · 21일 평균 8,042원보다 약 8% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 8042,
-    "lowPrice": 7400
-   },
-   "url": "https://www.coupang.com/vp/products/283693738",
-   "productKey": "283693738",
-   "summary": "에버튼하우스 에그쿠커 DIHY-ES38 옐로우가 7,400원입니다. 평소 7,900원보다 500원(약 6%) 낮고 직전 8,400원보다 1,000원 내려, 21일 기록 중 최저가와 같은 가격입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "가전디지털 인기 1위 상품이라 아침 계란 요리를 자주 해 먹는 집에서 많이 찾는 모델입니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 DIHY-ES38 옐로우 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 7,900원 대비 500원(약 6%) 저렴하고, 21일 평균 8,042원보다도 약 8% 낮습니다.",
-   "score": 80,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "thebasic-mens-sports-cover-socks-12",
-   "name": "더베이직 남성용 스포츠 커버 중목 양말 12켤레",
-   "spec": "남성용 · 스포츠 커버 중목 · 12켤레",
-   "brand": "더베이직",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🧦",
-   "price": 11080,
-   "originalPrice": 11850,
-   "discountRate": 6,
-   "priceNote": "오늘 가격 인하 · 평소 11,850원 · 로켓배송",
-   "unitPrice": "1켤레당 약 923원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 남성패션 인기 36위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 6.5,
-    "note": "16일 기록 중 최저 11,080원 · 평소 11,850원보다 770원(약 6%) ↓ · 16일 평균 11,801원보다 약 6% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 11801,
-    "lowPrice": 11080
-   },
-   "url": "https://www.coupang.com/vp/products/8618912",
-   "productKey": "8618912",
-   "summary": "더베이직 남성용 스포츠 커버 중목 양말 12켤레가 11,080원입니다. 평소 11,850원보다 770원(약 6%) 낮고 1켤레당 약 923원이며, 16일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "12켤레 묶음이라 겨울철 운동·일상용으로 나눠 신기 좋고, 남성패션 인기 36위 상품입니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 12켤레 구성·색상과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 11,850원 대비 770원(약 6%) 저렴하고, 16일 평균 11,801원보다도 약 6% 낮습니다.",
-   "score": 78,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "vuca-scent-classic-diffuser-510ml-2",
-   "name": "뷰카 센트 클래식 대용량 디퓨저 화이트머스크 510ml 2개",
-   "spec": "510ml · 2개 · 화이트머스크",
-   "brand": "뷰카",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🌸",
-   "price": 12670,
-   "originalPrice": 16900,
-   "discountRate": 25,
-   "priceNote": "오늘 골드박스 와우회원가 · 일반회원가 16,900원 · 평소 평균 약 16,575원 · 1/2 07:00까지(조기 종료 가능)",
-   "unitPrice": "100ml당 약 1,242원 · 1병당 약 6,335원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "popularity": "상품평 47,291건 · 평점 4.5",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 25.0,
-    "note": "일반회원가 16,900원보다 4,230원(약 25%) ↓ · 평소 평균 약 16,575원보다 약 24% 저렴 · 역대 최저 기록(12,640~12,670원)에 근접 · 가격 확인: 2027-01-02 06:06(골드박스 07:00까지)",
-    "avgPrice": 16575,
-    "lowPrice": 12640
-   },
-   "url": "https://www.coupang.com/vp/products/7308098821",
-   "productKey": "7308098821",
-   "summary": "뷰카 센트 클래식 대용량 디퓨저 화이트머스크 510ml 2개가 골드박스 와우회원가 12,670원입니다. 일반회원가 16,900원보다 4,230원(약 25%) 낮고 100ml당 약 1,242원입니다. 가격 확인: 2027-01-02 06:06(골드박스 07:00까지).",
-   "tips": [
-    "510ml 두 병 구성이라 거실·화장실 두 곳에 나눠 두기 좋고, 상품평이 47,291건으로 많은 인기 디퓨저입니다."
-   ],
-   "cautions": [
-    "와우회원가 기준이라 일반회원은 16,900원으로 보일 수 있습니다. 향 옵션(화이트머스크 등)과 최종 금액을 결제 화면에서 확인하세요. 골드박스는 재고 소진 시 조기 종료될 수 있습니다."
-   ],
-   "compare": "일반회원가 16,900원 대비 4,230원(약 25%) 저렴하고, 평소 평균 약 16,575원보다도 약 24% 낮습니다. 표시 정가 31,200원 기준으로는 59% 할인입니다.",
-   "score": 83,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "smile-mini-hotpack-40",
-   "name": "스마일 미니 핫팩 어린이 휴대용 귀여운 손난로 40개",
-   "spec": "미니 핫팩 · 40개",
-   "brand": "스마일",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🔥",
-   "price": 12110,
-   "originalPrice": 13110,
-   "discountRate": 8,
-   "priceNote": "로켓배송 · 평소 13,110원",
-   "unitPrice": "1개당 약 303원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "겨울 핫팩 인기 상품",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 7.6,
-    "note": "19일 기록 중 최저 12,110원 · 평소 13,110원보다 1,000원(약 8%) ↓ · 가격 확인: 2027-01-02 06:06 (핫딜온 1/2 05:35 확인)",
-    "avgPrice": 13110,
-    "lowPrice": 12110
-   },
-   "url": "https://www.coupang.com/vp/products/8471556436",
-   "productKey": "8471556436",
-   "summary": "스마일 미니 핫팩 40개가 12,110원입니다. 1개당 약 303원으로 평소 13,110원보다 약 8% 낮고 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "아이 손에 맞는 미니 사이즈라 등하교·외출용으로 나눠 쓰기 좋습니다."
-   ],
-   "cautions": [
-    "피부에 오래 직접 닿으면 저온화상 위험이 있어 주의하세요.",
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 40개 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 13,110원 대비 1,000원(약 8%) 저렴합니다.",
-   "score": 80,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "saenggwabang-blended-traditional-tea-gift-24",
-   "name": "생과방 블렌딩 전통차 선물세트 24개입 기본포장 쇼핑백포함",
-   "spec": "24개입 · 1세트 · 기본포장 · 쇼핑백 포함",
-   "brand": "생과방",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🍵",
-   "price": 35500,
-   "originalPrice": 42000,
-   "discountRate": 15,
-   "priceNote": "오늘 가격 인하 · 평소 42,000원 · 어제 45,500원 · 로켓배송",
-   "unitPrice": "1개입당 약 1,479원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 15.5,
-    "note": "12일 기록 중 최저 35,500원 · 평소 42,000원보다 6,500원(약 15%) ↓ · 12일 평균 42,333원보다 약 16% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 42333,
-    "lowPrice": 35500
-   },
-   "url": "https://www.coupang.com/vp/products/9296200089",
-   "productKey": "9296200089",
-   "summary": "생과방 블렌딩 전통차 선물세트 24개입(기본포장·쇼핑백 포함)이 35,500원입니다. 평소 42,000원보다 6,500원(약 15%) 낮고 1개입당 약 1,479원이며, 12일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "설 선물로 준비하기 좋은 전통차 선물세트이고 쇼핑백이 포함돼 있어요."
-   ],
-   "cautions": [
-    "보자기 고급 선물포장 구성은 별도 상품이니, 결제 화면에서 기본포장·쇼핑백 포함 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 42,000원 대비 6,500원(약 15%) 저렴하고, 12일 평균 42,333원보다도 약 16% 낮습니다.",
-   "score": 82,
-   "addedAt": "2027-01-02",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "persil-deepclean-lavender-gel-2p5l",
-   "name": "퍼실 딥클린 초미세세탁 라벤더젤 맥스 드럼용 액체세제 본품 2.5L",
-   "spec": "2.5L · 1개 · 본품",
-   "brand": "퍼실",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🧼",
-   "price": 12240,
-   "originalPrice": 17000,
-   "discountRate": 28,
-   "priceNote": "오늘 골드박스 와우회원가 · 일반회원가 17,000원 · 1/2 07:00까지(조기 종료 가능)",
-   "unitPrice": "100ml당 약 490원 · 1L당 4,896원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 28.0,
-    "note": "일반회원가 17,000원보다 4,760원(약 28%) ↓ · 표시 정가 31,900원 기준 61% 할인 · 1/1 저녁 골드박스 확인, 1/2 01:02 재확인(07:00까지)",
-    "avgPrice": 17000,
-    "lowPrice": 12240
-   },
-   "url": "https://www.coupang.com/vp/products/9412210192",
-   "productKey": "9412210192",
-   "summary": "퍼실 딥클린 초미세세탁 라벤더젤 맥스 드럼용 액체세제 본품 2.5L가 골드박스 와우회원가 12,240원입니다. 일반회원가 17,000원보다 4,760원(약 28%) 낮고 100ml당 약 490원입니다. 가격 확인: 2027-01-02 06:06(골드박스 07:00까지).",
-   "tips": [
-    "본품 통이 필요한 집이면 리필보다 먼저 챙길 구성이에요. 한 달간 9,000명 이상 구매로 표시된 인기 상품입니다."
-   ],
-   "cautions": [
-    "드럼용 표기 상품이라 세탁기 종류와 권장 사용량을 확인하세요. 골드박스는 재고 소진 시 조기 종료될 수 있고, 와우회원가가 아닌 일반회원가는 17,000원입니다."
-   ],
-   "compare": "일반회원가 17,000원 대비 4,760원(약 28%) 저렴합니다. 다만 이미 있는 리필 2L×3개(100ml당 315원)보다 단위가격은 높으니, 본품 통이 필요 없을 땐 리필 쪽이 쌉니다.",
-   "score": 84,
-   "addedAt": "2027-01-02",
-   "popularity": "한 달간 9,000명 이상 구매 · 상품평 12,870건",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "unix-ceramic-flat-iron-uci-a2521n",
-   "name": "유닉스 세라믹 판고데기 UCI-A2521N",
-   "spec": "혼합색상 · 1개 · 세라믹 판고데기",
-   "brand": "유닉스",
-   "category": "electronics",
-   "platform": "coupang",
-   "emoji": "💇",
-   "price": 17500,
-   "originalPrice": 24900,
-   "discountRate": 30,
-   "priceNote": "오늘 골드박스 와우회원가 · 일반회원가 22,500원 · 평소 24,900원 · 1/2 07:00까지(조기 종료 가능)",
-   "unitPrice": "1개당 17,500원",
-   "tags": [
-    "allTimeLow",
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "popularity": "쿠팡 가전디지털 인기 15위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 29.7,
-    "note": "추적 37회 기록 중 최저 17,500원 · 평소 24,900원보다 7,400원(약 30%) ↓ · 추적 평균 24,237원보다 약 28% 저렴 · 일반회원가 22,500원 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 24237,
-    "lowPrice": 17500
-   },
-   "url": "https://www.coupang.com/vp/products/8729115745",
-   "productKey": "8729115745",
-   "summary": "유닉스 세라믹 판고데기 UCI-A2521N이 오늘 골드박스 와우회원가 17,500원입니다. 평소 24,900원보다 7,400원(약 30%) 낮고 일반회원가는 22,500원이며, 추적 37회 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "가전디지털 인기 15위 제품이라 겨울철 정전기·붕뜬 머리 정리용으로 많이 찾는 모델입니다."
-   ],
-   "cautions": [
-    "와우회원가 기준이라 일반회원은 22,500원으로 보일 수 있습니다. 골드박스는 하루 특가라 2027-01-02 07:00 이후 가격이 오를 수 있으니 결제 화면에서 UCI-A2521N 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 24,900원 대비 7,400원(약 30%) 저렴하고, 추적 평균 24,237원보다도 약 28% 낮습니다. 표시 정가 35,000원 기준으로는 50% 할인입니다.",
-   "score": 88,
-   "addedAt": "2027-01-01",
-   "shippingFee": 0,
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "bunnyblossom-terry-biground-bib-3set",
-   "name": "바니블라썸 테리 타올 빅라운드 턱받이 세트 3개입",
-   "spec": "크림+카멜+치즈 · 3개입 · 1세트",
-   "brand": "바니블라썸",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "👶",
-   "price": 18300,
-   "originalPrice": 22100,
-   "discountRate": 17,
-   "priceNote": "오늘 가격 인하 · 평소 22,100원 · 어제 22,100원",
-   "unitPrice": "1개당 6,100원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 출산·유아동 인기 59위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 17.2,
-    "note": "22일 기록 중 최저 18,300원 · 어제 22,100원에서 3,800원(약 17%) ↓ · 22일 평균 20,545원보다 약 11% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 20545,
-    "lowPrice": 18300
-   },
-   "url": "https://www.coupang.com/vp/products/8223032769",
-   "productKey": "8223032769",
-   "summary": "바니블라썸 테리 타올 빅라운드 턱받이 3개입 세트가 18,300원입니다. 평소 22,100원보다 3,800원(약 17%) 낮고 1개당 6,100원이며, 22일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "크림·카멜·치즈 3색 구성이라 이유식 때마다 갈아 쓰기 좋습니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 3개입 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 22,100원 대비 3,800원(약 17%) 저렴하고, 22일 평균 20,545원보다도 약 11% 낮습니다.",
-   "score": 84,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "alchamcham-egg-30gu",
-   "name": "알참참 무항생제 초란 생란 계란 30구",
-   "spec": "30구 · 1개 · 파손보상 · HACCP",
-   "brand": "알참참",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🥚",
-   "price": 8490,
-   "originalPrice": 9490,
-   "discountRate": 11,
-   "priceNote": "오늘 가격 인하 · 평소 9,490원",
-   "unitPrice": "1구당 283원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 10.5,
-    "note": "13일 기록 중 최저 8,490원 · 평소 9,490원에서 1,000원(약 11%) ↓ · 13일 평균 9,413원보다 약 10% 저렴 · 계란 비교 9개 중 1구당 가장 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 9413,
-    "lowPrice": 8490
-   },
-   "url": "https://www.coupang.com/vp/products/9534039401",
-   "productKey": "9534039401",
-   "summary": "알참참 무항생제 초란 생란 계란 30구가 8,490원입니다. 평소 9,490원보다 1,000원(약 11%) 낮고 1구당 283원이며, 13일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "초란이라 한입 크기로 삶아 먹기 좋고, 파손보상 상품입니다."
-   ],
-   "cautions": [
-    "초란은 일반 특란보다 크기가 작습니다. 가격은 수시로 바뀔 수 있으니 결제 화면에서 30구 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 9,490원 대비 1,000원(약 11%) 저렴하고, 13일 평균 9,413원보다도 약 10% 낮습니다.",
-   "score": 83,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "addedAt": "2027-01-01",
-   "brand": "선진포크한돈",
-   "category": "living-food",
-   "cautions": [
-    "냉장 식품이라 받자마자 냉장 보관하고, 가격은 수시로 바뀔 수 있으니 결제 화면에서 300g 구성과 최종 금액을 확인하세요."
-   ],
-   "checkedAt": "2027-01-02T06:06:30+09:00",
-   "compare": "평소 가격 6,820원 대비 1,160원(약 17%) 저렴하고, 13일 평균 6,633원보다도 약 15% 낮습니다.",
-   "deadline": null,
-   "discountRate": 17,
-   "emoji": "🥩",
-   "id": "sunjinpork-handon-pork-loin-curry-300g",
-   "name": "선진포크한돈 등심 카레용 (냉장) 300g",
-   "originalPrice": 6820,
-   "platform": "coupang",
-   "price": 5660,
-   "priceHistory": {
-    "avgPrice": 6633,
-    "changePct": 17.0,
-    "direction": "down",
-    "lowPrice": 5660,
-    "note": "13일 기록 중 최저 5,660원 · 어제 6,820원에서 1,160원(약 17%) ↓ · 13일 평균 6,633원보다 약 15% 저렴 · 가격 확인: 2027-01-02 06:06"
-   },
-   "priceNote": "오늘 가격 인하 · 평소 6,820원 · 어제 6,820원",
-   "productKey": "8982139018",
-   "score": 84,
-   "spec": "300g · 1개 · 냉장",
-   "stock": "normal",
-   "summary": "선진포크한돈 등심 카레용 (냉장) 300g이 5,660원입니다. 평소 6,820원보다 1,160원(약 17%) 낮고 100g당 약 1,887원이며, 13일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "tips": [
-    "카레·짜장용으로 썰어 나온 등심이라 따로 손질할 필요 없이 바로 볶기 좋습니다."
-   ],
-   "unitPrice": "100g당 약 1,887원",
-   "url": "https://www.coupang.com/vp/products/8982139018"
-  },
-  {
-   "id": "kleannara-daily-pulp-kitchen-towel-8rolls",
-   "name": "깨끗한나라 데일리 천연펄프 키친타월 8롤",
-   "spec": "150매 · 8롤 · 1개",
-   "brand": "깨끗한나라",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🧻",
-   "price": 6060,
-   "originalPrice": 7370,
-   "discountRate": 18,
-   "priceNote": "오늘 골드박스 와우회원가 · 평소 7,370원 · 1/2 07:00까지(조기 종료 가능)",
-   "unitPrice": "1롤당 약 758원 · 10매당 약 50원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "popularity": "쿠팡 생활용품 인기 29위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 17.8,
-    "note": "24일 기록 중 최저 5,900원에 근접한 6,060원 · 어제 7,490원에서 1,430원(약 19%) ↓ · 평소 7,370원보다 1,310원(약 18%) 저렴 · 24일 평균 7,167원보다 약 15% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 7167,
-    "lowPrice": 5900
-   },
-   "url": "https://www.coupang.com/vp/products/7660554607",
-   "productKey": "7660554607",
-   "summary": "깨끗한나라 데일리 천연펄프 키친타월 150매 8롤이 오늘 골드박스 와우회원가 6,060원입니다. 평소 7,370원보다 1,310원(약 18%) 낮고 1롤당 약 758원이며, 24일 기록 최저 5,900원에 가까운 가격입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "키친타월은 쟁여두기 좋은 생필품이라 평소 가격보다 18% 낮을 때 사두면 좋습니다."
-   ],
-   "cautions": [
-    "와우회원가 기준이라 일반회원은 더 비싸게 보일 수 있습니다. 골드박스 딜이라 2027-01-02 07:00 이후 가격이 오를 수 있으니 결제 화면에서 150매 8롤 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 7,370원 대비 1,310원(약 18%) 저렴하고, 24일 평균 7,167원보다도 약 15% 낮습니다.",
-   "score": 85,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "bullsone-3step-compound-75ml-2set",
-   "name": "불스원 3스텝 컴파운드 단계별 복원 솔루션 75ml 2세트",
-   "spec": "75ml · 2세트 · 굵은흠집·미세흠집·광택복원 3단계",
-   "brand": "불스원",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🚗",
-   "price": 6980,
-   "originalPrice": 8190,
-   "discountRate": 15,
-   "priceNote": "오늘 가격 인하 · 평소 8,190원 · 어제 9,100원",
-   "unitPrice": "1세트당 3,490원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 자동차용품 인기 목록 61위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 14.8,
-    "note": "24일 기록 중 최저 6,980원 · 어제 9,100원에서 2,120원(약 23%) ↓ · 평소 8,190원보다 1,210원(약 15%) 저렴 · 24일 평균 8,323원보다 약 16% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 8323,
-    "lowPrice": 6980
-   },
-   "url": "https://www.coupang.com/vp/products/354732",
-   "productKey": "354732",
-   "summary": "불스원 3스텝 컴파운드 단계별 복원 솔루션 75ml 2세트가 6,980원입니다. 평소 8,190원보다 1,210원(약 15%) 낮고 1세트당 3,490원이며, 24일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "굵은흠집·미세흠집·광택복원 3단계로 나뉘어 있어 잔기스 부위만 골라 쓰기 좋습니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 75ml 2세트 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 8,190원 대비 1,210원(약 15%) 저렴하고, 24일 평균 8,323원보다도 약 16% 낮습니다.",
-   "score": 84,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "easycan-diaper-trashcan-ez270-refill1",
-   "name": "이지캔 기저귀 쓰레기통 EZ-270 + EZ-280R 리필1롤",
-   "spec": "EZ-270 본체 · 27L · EZ-280R 리필 1롤 포함",
-   "brand": "이지캔",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🗑️",
-   "price": 29800,
-   "originalPrice": 35140,
-   "discountRate": 15,
-   "priceNote": "오늘 가격 인하 · 평소 35,140원 · 로켓배송 표기",
-   "unitPrice": "본체+리필 1세트 29,800원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 출산·유아동 인기 베스트 21위",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 15.2,
-    "note": "20일 기록 중 최저 29,800원 · 어제 35,140원에서 5,340원(약 15%) ↓ · 20일 평균 34,403원보다 약 13% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 34403,
-    "lowPrice": 29800
-   },
-   "url": "https://www.coupang.com/vp/products/240416607",
-   "productKey": "240416607",
-   "summary": "이지캔 기저귀 쓰레기통 EZ-270과 리필 1롤 세트가 29,800원입니다. 평소 35,140원보다 5,340원(약 15%) 낮고 20일 기록 중 최저가입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "27L 본체에 EZ-280R 리필 1롤이 포함된 구성이라 처음 들이는 집이 바로 쓰기 좋습니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 EZ-270 본체와 리필 1롤 구성, 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 35,140원 대비 5,340원(약 15%) 저렴하고, 20일 평균 34,403원보다도 약 13% 낮습니다.",
-   "score": 86,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "salimbackseo-deepclean-toothbrush-40",
-   "name": "살림백서 딥클린 이중 미세모 칫솔 총40개입",
-   "spec": "딥클린 20개 + 딥그레이쉬 20개 · 총 40개입",
-   "brand": "살림백서",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🪥",
-   "price": 19900,
-   "originalPrice": 23230,
-   "discountRate": 14,
-   "priceNote": "오늘 가격 인하 · 평소 23,230원 · 무료배송 표기",
-   "unitPrice": "칫솔 1개당 약 498원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 14.3,
-    "note": "18일 기록 중 최저가와 같은 19,900원 · 어제 23,230원에서 3,330원(약 14%) ↓ · 18일 평균 21,750원보다 약 9% 저렴 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 21750,
-    "lowPrice": 19900
-   },
-   "url": "https://www.coupang.com/vp/products/8501276798",
-   "productKey": "8501276798",
-   "summary": "살림백서 딥클린 이중 미세모 칫솔 총40개입이 19,900원입니다. 평소 23,230원보다 3,330원(약 14%) 낮고 칫솔 1개당 약 498원입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "딥클린 20개와 딥그레이쉬 20개를 합친 40개입이라 가족용으로 쟁여두기 좋습니다."
-   ],
-   "cautions": [
-    "가격은 수시로 바뀔 수 있으니 결제 화면에서 40개입 구성과 최종 금액을 확인하세요."
-   ],
-   "compare": "평소 가격 23,230원 대비 3,330원(약 14%) 저렴하고, 18일 평균 21,750원보다도 약 9% 낮습니다.",
-   "score": 85,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "illiyoon-ceramide-ato-cream-230ml",
-   "name": "일리윤 세라마이드 아토 집중크림 230ml",
-   "spec": "230ml · 1개",
-   "brand": "일리윤",
-   "category": "beauty-health",
-   "platform": "coupang",
-   "emoji": "🧴",
-   "price": 10590,
-   "originalPrice": 13300,
-   "discountRate": 20,
-   "priceNote": "오늘 골드박스가 · 가격추적 일반가 13,300원 · 1/2 07:00까지(조기 종료 가능)",
-   "unitPrice": "100ml당 약 4,604원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 20.4,
-    "note": "17일 동안 13,300원으로 유지되던 가격 대비 2,710원(약 20%) ↓ · 2027-01-01 골드박스 10,590원 확인(오전 골드박스 정리·15:09 핫딜 채널) · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 13300,
-    "lowPrice": 10590
-   },
-   "url": "https://www.coupang.com/vp/products/9262395587",
-   "productKey": "9262395587",
-   "summary": "일리윤 세라마이드 아토 집중크림 230ml가 오늘 골드박스에서 10,590원입니다. 17일 동안 13,300원으로 유지되던 평소 가격보다 2,710원(약 20%) 낮고, 100ml당 약 4,604원입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "230ml 대용량이라 얼굴·몸에 함께 쓰기 좋고, 평소 100ml당 약 5,783원에서 약 4,604원으로 내려갔습니다."
-   ],
-   "cautions": [
-    "골드박스는 하루 특가라 재고 소진 시 조기 종료되거나 가격이 바뀔 수 있습니다. 결제 화면에서 와우·쿠폰 적용 후 최종 금액과 230ml 1개 구성을 확인하세요."
-   ],
-   "compare": "평소 가격 13,300원(17일 유지) 대비 2,710원(약 20%) 저렴합니다. 표시 정가 22,900원 기준으로는 53% 할인입니다.",
-   "score": 86,
-   "addedAt": "2027-01-01",
-   "shippingFee": 0,
-   "popularity": "쿠팡 뷰티 인기 29위 · 상품평 약 2.9만 개",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "hanil-carbon-electric-blanket-hl-d205",
-   "name": "한일의료기 탄소열선 고급 전기요 HL-D205(25) 북극곰",
-   "spec": "M 100×180cm · 탄소열선 · 150W",
-   "brand": "한일의료기",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🛏️",
-   "price": 27900,
-   "originalPrice": 79500,
-   "discountRate": 65,
-   "priceNote": "일반판매가 27,900원",
-   "unitPrice": "1장 27,900원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "popularity": "쿠팡 상품평 약 8만 개 · 평점 4.6",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 64.9,
-    "note": "가격추적 자료 재확인 · 일반판매가 27,900원 · 가격 확인: 2027-01-02 06:06",
-    "avgPrice": 27898,
-    "lowPrice": 20900
-   },
-   "url": "https://www.coupang.com/vp/products/9150828084?vendorItemId=70964612078",
-   "productKey": "9150828084",
-   "summary": "겨울 대표 온열 품목인 한일의료기 탄소열선 전기요 M 사이즈가 27,900원입니다. 상품평이 약 8만 개 쌓인 인기 상품입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "와우회원은 20,900원으로 살 수 있어요.",
-    "크기 옵션(S/M/L)에 따라 가격이 달라지니 100×180cm인지 확인하세요."
-   ],
-   "cautions": [
-    "접거나 구긴 상태로 사용하면 과열 위험이 있어 평평하게 펴서 사용하세요."
-   ],
-   "compare": "최근 평균가 약 27,898원과 비슷한 수준이며, 기록 최저가는 2026-12-17의 20,900원입니다.",
-   "score": 88,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "fissler-ceramic-pan-set-24-28",
-   "name": "휘슬러 인덕션 시아믹 세라믹 팬 세트 2종",
-   "spec": "세라믹 팬 24cm + 28cm · 블랙 · 1세트",
-   "brand": "휘슬러",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🍳",
-   "price": 41900,
-   "originalPrice": 59900,
-   "discountRate": 30,
-   "priceNote": "쿠팡 골드박스 와우회원가 · 일반회원가 59,900원 · 로켓배송 · 1/2 07:00까지(조기 종료 가능)",
-   "unitPrice": "팬 1장당 평균 20,950원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 30.1,
-    "note": "골드박스 와우회원가 41,900원 · 일반회원가 59,900원 대비 18,000원(약 30%) ↓ · 2027-01-02 06:06 재확인",
-    "avgPrice": 59900,
-    "lowPrice": 41900
-   },
-   "url": "https://www.coupang.com/vp/products/9644084272",
-   "productKey": "9644084272",
-   "summary": "휘슬러 인덕션 시아믹 세라믹 팬 24cm+28cm 2종 세트가 쿠팡 골드박스 와우회원가 41,900원입니다. 일반회원가 59,900원보다 18,000원(약 30%) 낮습니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "24cm는 반찬·계란, 28cm는 고기·전처럼 나눠 쓰기 좋은 두 크기 구성입니다.",
-    "인덕션 사용 가능 표기 상품입니다."
-   ],
-   "cautions": [
-    "골드박스는 하루 특가라 재고 소진 시 조기 종료되거나 가격이 바뀔 수 있습니다.",
-    "세라믹 코팅팬은 금속 조리도구 사용 여부를 상품 안내에서 확인하세요."
-   ],
-   "compare": "일반회원가 59,900원 대비 18,000원(약 30%) 저렴합니다. 와우회원 전용 골드박스 가격이라 결제 화면에서 회원 조건과 최종 금액을 확인하세요.",
-   "score": 84,
-   "addedAt": "2027-01-01",
-   "shippingFee": 0,
-   "popularity": "쿠팡 골드박스 상품",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "naver-tefal-magichands-creme-peach-5set",
-   "name": "테팔 매직핸즈 인덕션 크렘 드 피치 5종",
-   "spec": "프라이팬·볶음팬·냄비·유리뚜껑·분리형 손잡이 5종 세트",
-   "brand": "테팔",
-   "category": "fashion-life",
-   "platform": "naver",
-   "emoji": "🍳",
-   "price": 97000,
-   "originalPrice": 163900,
-   "discountRate": 41,
-   "priceNote": "네이버 테팔 브랜드스토어 할인가 · 무료배송(제주·도서 추가배송비 별도)",
-   "unitPrice": "1세트당 97,000원 · 구성품 1종당 평균 19,400원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 40.8,
-    "note": "정가 163,900원 대비 66,900원(약 41%) ↓ · 2027-01-01 13:06 네이버 테팔 브랜드스토어에서 직접 확인 97,000원 · 2026-12-25에는 90,000원 사례가 있어 더 낮은 사례 있음",
-    "avgPrice": 163900,
-    "lowPrice": 97000
-   },
-   "url": "https://brand.naver.com/tefal/products/12422485949",
-   "productKey": "",
-   "summary": "테팔 매직핸즈 인덕션 크렘 드 피치 5종(프라이팬·볶음팬·냄비·유리뚜껑·분리형 손잡이)이 네이버 테팔 브랜드스토어에서 97,000원입니다. 정가 163,900원보다 66,900원(약 41%) 저렴하고, 1세트당 97,000원·구성품 1종당 평균 19,400원입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "손잡이를 분리해 겹쳐 보관할 수 있는 매직핸즈 구성이라 수납이 좁은 주방에 맞습니다.",
-    "리뷰 2,907건·평점 4.88로 구매가 많은 편입니다."
-   ],
-   "cautions": [
-    "무료배송이지만 제주 추가 3,000원, 제주 외 도서지역 추가 5,000원이 붙습니다."
-   ],
-   "compare": "정가 163,900원 대비 66,900원(약 41%) 저렴합니다. 최근 90,000원 사례도 있어 가격 흐름을 함께 보면 좋습니다.",
-   "score": 86,
-   "addedAt": "2027-01-01",
-   "popularity": "네이버 리뷰 2,907건 · 평점 4.88",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "comet-original-baby-wipes-100x10",
-   "name": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩",
-   "spec": "100매 × 10팩 · 캡형 · 총 1,000매",
-   "brand": "코멧",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🧻",
-   "price": 10890,
-   "originalPrice": 11265,
-   "discountRate": 3,
-   "priceNote": "무료배송",
-   "unitPrice": "1매당 약 11원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 3.3,
-    "note": "24일 평균가 11,265원 대비 375원 ↓ · 2027-01-02 06:06 재확인 10,890원 (24일 가격 기록 중 최저가와 같은 가격)",
-    "avgPrice": 11265,
-    "lowPrice": 10890
-   },
-   "url": "https://www.coupang.com/vp/products/188227098",
-   "productKey": "188227098",
-   "summary": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩(총 1,000매)이 10,890원입니다. 1매당 약 11원으로, 24일 평균가 11,265원보다 375원(약 3%) 낮고 24일 가격 기록 중 최저가와 같은 가격입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "100매 캡형 10팩이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 11원으로 단위가격이 낮습니다."
-   ],
-   "cautions": [
-    "옵션에서 100매 10팩 구성이 맞는지 확인하세요."
-   ],
-   "compare": "24일 평균가 11,265원 대비 375원(약 3%) 저렴하고, 24일 기록 중 최저가와 같은 가격입니다.",
-   "score": 84,
-   "addedAt": "2027-01-01",
-   "shippingFee": 0,
-   "popularity": "쿠팡 출산/유아동 인기 13위 · 구매평 약 49만 건",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "vitalplant-rollpan-new-original-gray-25cm",
-   "name": "바이탈플랜트 인덕션 롤팬 뉴오리지널 그레이 25cm",
-   "spec": "25cm · 그레이 · 1개",
-   "brand": "바이탈플랜트",
-   "category": "fashion-life",
-   "platform": "coupang",
-   "emoji": "🍳",
-   "price": 98000,
-   "originalPrice": 109800,
-   "discountRate": 11,
-   "priceNote": "와우회원가 98,000원 · 일반 109,800원 · 골드박스",
-   "unitPrice": "1개당 98,000원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 10.7,
-    "note": "평소 가격 109,800원 대비 11,800원 ↓ · 23일 평균가 109,286원 대비 약 10% ↓ · 네이버 최저가 105,000원보다 7,000원 저렴 · 2027-01-02 06:06 재확인 98,000원 (23일 가격 기록 중 최저)",
-    "avgPrice": 109286,
-    "lowPrice": 98000
-   },
-   "url": "https://www.coupang.com/vp/products/8266336555",
-   "productKey": "8266336555",
-   "summary": "바이탈플랜트 인덕션 롤팬 뉴오리지널 그레이 25cm가 평소 109,800원에서 98,000원으로 내려왔습니다. 11,800원(약 11%) 저렴하고 네이버 최저가 105,000원보다도 7,000원 낮으며, 23일 가격 기록 중 가장 낮은 가격입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "인덕션·가스레인지 등 열원 위에 올려 쓰는 자동회전 조리용기입니다.",
-    "그레이 25cm 옵션이 맞는지 확인하세요."
-   ],
-   "cautions": [],
-   "compare": "평소 가격 109,800원 대비 11,800원(약 11%) 저렴하고, 네이버 최저가 105,000원보다 7,000원 낮습니다.",
-   "score": 86,
-   "addedAt": "2027-01-01",
-   "shippingFee": 0,
-   "popularity": "쿠팡 주방용품 인기 54위",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "cuckoo-microwave-cmw-a201dw",
-   "name": "쿠쿠 전자레인지 다이얼식 20L CMW-A201DW",
-   "spec": "20L · 다이얼식 · 화이트",
-   "brand": "쿠쿠",
-   "category": "electronics",
-   "platform": "coupang",
-   "emoji": "🍚",
-   "price": 52820,
-   "originalPrice": 59900,
-   "discountRate": 12,
-   "priceNote": "상품가 기준",
-   "unitPrice": null,
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 11.8,
-    "note": "평소 판매가 59,900원 대비 7,080원 ↓ · 최근 20일 평소가 57,230원 대비 4,410원 ↓ · 2027-01-02 06:06 재확인 52,820원 (21일 기록 중 최저)",
-    "avgPrice": 57977,
-    "lowPrice": 52820
-   },
-   "url": "https://www.coupang.com/vp/products/6784715012",
-   "productKey": "6784715012",
-   "summary": "자취·원룸에서 많이 쓰는 쿠쿠 20L 다이얼식 전자레인지가 52,820원으로 더 내려왔습니다. 평소가 59,900원 대비 약 12% 저렴하고, 최근 20일 평소가 57,230원보다도 4,410원 낮습니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "다이얼식이라 버튼·디스플레이 고장 걱정이 적고 조작이 단순합니다.",
-    "설치 공간 가로·세로와 회전판 지름이 큰 접시와 맞는지 확인하세요."
-   ],
-   "cautions": [
-    "같은 날 더 낮은 가격 기록도 있어 가격이 자주 움직입니다. 결제 직전 금액을 다시 확인하세요.",
-    "대형 가전은 배송 후 초기 불량 확인 기한을 지키세요."
-   ],
-   "compare": "20L 다이얼식 전자레인지는 보통 6만 원 안팎입니다. 52,820원은 평소가 대비 약 12% 저렴한 구간입니다.",
-   "score": 82,
-   "addedAt": "2027-01-01",
-   "popularity": "한 달간 1만명 이상 구매",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "kerasys-ceramide-treatment-1l",
-   "name": "케라시스 케라마이드 극손상 헤어트리트먼트 1L",
-   "spec": "1L · 1개",
-   "brand": "케라시스",
-   "category": "beauty-health",
-   "platform": "coupang",
-   "emoji": "🧴",
-   "price": 6460,
-   "originalPrice": 9500,
-   "discountRate": 32,
-   "priceNote": "오늘 골드박스 와우회원가 · 일반회원가 9,500원 · 1/2 07:00까지",
-   "unitPrice": "100ml당 646원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 32.0,
-    "note": "평소 판매가 9,500원 대비 3,040원 ↓ · 19일 평균가 9,341원 대비 31% ↓ · 2027-01-01 골드박스 와우회원가 6,460원(일반회원가 9,500원) · 가격추적 자료로 2027-01-02 06:06 재확인 (19일 기록 중 최저)",
-    "avgPrice": 9341,
-    "lowPrice": 6460
-   },
-   "url": "https://www.coupang.com/vp/products/6789548230",
-   "productKey": "6789548230",
-   "summary": "케라시스 케라마이드 극손상 헤어트리트먼트 1L가 오늘 골드박스 와우회원가 6,460원입니다. 일반회원가는 9,500원입니다. 100ml당 646원으로 19일 가격 기록 중 가장 낮은 가격입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "대용량 1L라 가족이 함께 쓰기 좋고, 100ml당 646원으로 단위가격이 낮습니다."
-   ],
-   "cautions": [
-    "와우회원이 아니면 9,500원으로 보입니다. 골드박스 딜이라 2027-01-02 07:00 이후 가격이 오를 수 있습니다.",
-    "옵션에서 1L 1개 구성이 맞는지 확인하세요."
-   ],
-   "compare": "평소가 9,500원 대비 3,040원(32%) 저렴하고, 19일 평균가 9,341원보다도 31% 낮습니다.",
-   "score": 90,
-   "addedAt": "2027-01-01",
-   "popularity": "한 달간 2만명 이상 구매",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "coca-cola-original-190ml-x30",
-   "name": "코카콜라 오리지널 190ml 30개",
-   "spec": "190ml × 30캔",
-   "brand": "코카콜라",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🥤",
-   "price": 13440,
-   "originalPrice": 15900,
-   "discountRate": 15,
-   "priceNote": "오늘 골드박스 와우회원가 · 일반회원가 15,900원 · 1/2 07:00까지",
-   "unitPrice": "1캔당 448원 · 1L당 2,357원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": "2027-01-02T07:00:00+09:00",
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 15.5,
-    "note": "평소 가격 15,900원 대비 2,460원 ↓ · 2027-01-01 골드박스 와우회원가 13,440원(일반회원가 15,900원) · 가격추적·핫딜 채널로 2027-01-02 06:06 재확인 (17일 가격 기록 중 최저)",
-    "avgPrice": 15900,
-    "lowPrice": 13440
-   },
-   "url": "https://www.coupang.com/vp/products/9371774",
-   "productKey": "9371774",
-   "summary": "코카콜라 오리지널 190ml 미니캔 30개가 오늘 골드박스 와우회원가 13,440원입니다. 일반회원가는 15,900원이니 와우회원가로 표시된 가격입니다. 1캔당 448원·1L당 2,357원, 17일 가격 기록 중 가장 낮은 가격입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "와우회원으로 로그인해야 13,440원이 보입니다. 일반회원가는 15,900원입니다.",
-    "골드박스 딜이라 2027-01-02 07:00 이후에는 가격이 오를 수 있습니다.",
-    "옵션에서 190ml 30개 구성이 맞는지 확인하세요."
-   ],
-   "cautions": [
-    "와우회원이 아니면 15,900원으로 보입니다. 결제 직전 금액과 회원 조건을 확인하세요."
-   ],
-   "compare": "일반회원가·평소 가격 15,900원 대비 와우회원가 13,440원은 2,460원(약 15%) 저렴합니다.",
-   "score": 88,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "minix-the-blender-mini",
-   "name": "미닉스 더 플렌더 mini 건조분쇄 음식물처리기",
-   "spec": "더 플렌더 mini",
-   "brand": "미닉스",
-   "category": "electronics",
-   "platform": "coupang",
-   "emoji": "♻️",
-   "price": 274350,
-   "originalPrice": 277000,
-   "discountRate": 1,
-   "priceNote": "로켓배송 · 쿠팡 확인가",
-   "unitPrice": null,
-   "tags": [
-    "watch"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "up",
-    "changePct": 1.0,
-    "note": "네이버 최저가 277,000원 대비 2,650원 ↓ · 2026-12-29 256,160원에서 2027-01-01 11:36 274,350원으로 상승 확인(외부 비교글)",
-    "avgPrice": 277000,
-    "lowPrice": 256160
-   },
-   "url": "https://www.coupang.com/vp/products/9566612948?itemId=28551367254&vendorItemId=95496111107",
-   "productKey": "9566612948",
-   "summary": "미닉스 더 플렌더 mini는 음식물의 수분을 말리고 잘게 분쇄해 부피를 줄여주는 가정용 음식물처리기예요. 쿠팡 확인가는 274,350원입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "건조·분쇄 방식이라 전기 사용량과 소음 수준을 확인하세요.",
-    "설치 공간과 배수 필요 여부를 상품 상세에서 확인하세요."
-   ],
-   "cautions": [
-    "가격이 256,160원에서 274,350원으로 올랐습니다. 결제 전 현재 가격을 확인하세요.",
-    "설치·소모품 비용을 함께 따져보세요."
-   ],
-   "compare": "네이버 최저가 277,000원보다 2,650원 낮아요.",
-   "score": 74,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "coca-cola-original-1-8l-x8",
-   "name": "코카콜라 오리지널 1.8L 8개",
-   "spec": "1.8L × 8병",
-   "brand": "코카콜라",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🥤",
-   "price": 14970,
-   "originalPrice": 20280,
-   "discountRate": 26,
-   "priceNote": "와우 기준 실결제가 · 가격 변동 잦음",
-   "unitPrice": "1병당 1,871원 · 100ml당 104원",
-   "tags": [
-    "hot",
-    "todayPick"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 26.2,
-    "note": "최근 60일 평균가 20,280원 대비 5,310원 ↓ · 2027-01-01 09:10 가격추적 자료 확인 14,970원 (당일 최저 관측 14,860원)",
-    "avgPrice": 20280,
-    "lowPrice": 14860
-   },
-   "url": "https://www.coupang.com/vp/products/8114968257?itemId=24911032190&vendorItemId=96004976714",
-   "productKey": "8114968257",
-   "summary": "코카콜라 오리지널 1.8L 8병이 14,970원입니다. 최근 60일 평균가 20,280원보다 5,310원 낮은 와우 기준 가격으로, 하루 안에도 가격이 오르내리고 있습니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "가격 변동이 잦은 상품이라 결제 직전 금액을 꼭 확인하세요.",
-    "1.8L 페트 8병은 부피가 크니 보관 공간을 확인하세요."
-   ],
-   "cautions": [],
-   "compare": "최근 60일 평균가 20,280원보다 약 26% 저렴합니다.",
-   "score": 93,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "yangban-perilla-oil-seaweed-48",
-   "name": "양반 들기름 도시락김 4.5g 48개",
-   "spec": "4.5g × 48개 · 총 216g",
-   "brand": "양반",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🍙",
-   "price": 16320,
-   "originalPrice": 29600,
-   "discountRate": 45,
-   "priceNote": "상품가 기준",
-   "unitPrice": "1봉당 340원",
-   "tags": [
-    "hot"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "down",
-    "changePct": 44.9,
-    "note": "20개 구성 봉당 약 420원과 비교해 단위가격 저렴 · 2027-01-02 06:06 재확인",
-    "avgPrice": null,
-    "lowPrice": 16320
-   },
-   "url": "https://www.coupang.com/vp/products/13937502",
-   "productKey": "13937502",
-   "summary": "양반 들기름 도시락김 4.5g 48개가 16,320원입니다. 1봉당 340원으로, 20개 구성의 봉당 약 420원보다 단위가격이 저렴합니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "도시락·주먹밥용으로 나눠 쓰기 좋은 소포장입니다.",
-    "소비기한 표기를 확인하고 서늘한 곳에 보관하세요."
-   ],
-   "cautions": [
-    "표기 정가 29,600원 대비 할인율보다 봉당 단위가격으로 비교하세요."
-   ],
-   "compare": "48개 구성은 20개 구성보다 봉당 약 80원 저렴해, 김을 자주 먹는 집에 유리합니다.",
-   "score": 76,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "pulmuone-rice-tteokguk-500g",
-   "name": "풀무원 쌀 떡국떡 500g",
-   "spec": "500g × 1개 · 로켓프레시",
-   "brand": "풀무원",
-   "category": "living-food",
-   "platform": "coupang",
-   "emoji": "🍲",
-   "price": 2500,
-   "originalPrice": 2500,
-   "discountRate": 0,
-   "priceNote": "로켓프레시",
-   "unitPrice": "100g당 500원",
-   "tags": [
-    "watch"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "flat",
-    "changePct": 0.0,
-    "note": "2027-01-01 가격추적 자료 확인 2,500원 · 2,280원 특가는 끝나 평소가로 복귀",
-    "avgPrice": 2485,
-    "lowPrice": 2280
-   },
-   "url": "https://www.coupang.com/vp/products/7718451606",
-   "productKey": "7718451606",
-   "summary": "풀무원 쌀 떡국떡 500g이 2,500원, 100g당 500원이에요. 떡국·떡볶이 재료로 바로 쓰기 좋은 구성이에요. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "500g이면 3~4인분 떡국에 맞는 양으로 안내됩니다.",
-    "찬물에 10~20분 불렸다 넣으면 식감이 좋습니다."
-   ],
-   "cautions": [
-    "로켓프레시라 지역·주문 시간에 따라 도착이 다를 수 있습니다.",
-    "원재료 원산지 표기는 상품 페이지에서 확인하세요."
-   ],
-   "compare": "100g당 500원으로, 필요한 만큼 담기 좋은 500g 구성이에요.",
-   "score": 77,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  },
-  {
-   "id": "naver-freshwell-water-2lx24",
-   "name": "프레시웰 생수 2L × 24병",
-   "spec": "2L × 24병 · 특가 행사 무료배송",
-   "brand": "프레시웰",
-   "category": "living-food",
-   "platform": "naver",
-   "emoji": "💧",
-   "price": 9900,
-   "originalPrice": 9900,
-   "discountRate": 0,
-   "shippingFee": 0,
-   "priceNote": "특가 행사 · 무료배송",
-   "unitPrice": "1병당 약 413원",
-   "tags": [
-    "hot"
-   ],
-   "deadline": null,
-   "stock": "normal",
-   "priceHistory": {
-    "direction": "flat",
-    "changePct": 0,
-    "note": "어미새 핫딜 확인 · 가격 확인: 2027-01-02 06:06· 네이버 직링크(수수료 없음)",
-    "avgPrice": 9900,
-    "lowPrice": 9900
-   },
-   "url": "https://m.smartstore.naver.com/mulhana/products/11162879968",
-   "productKey": "",
-   "summary": "프레시웰 생수 2L 24병이 9,900원 무료배송입니다. 1병당 약 413원입니다. 가격 확인: 2027-01-02 06:06.",
-   "tips": [
-    "쿠폰·알림받기 할인을 적용하면 이 가격으로 살 수 있어요."
-   ],
-   "cautions": [],
-   "compare": "표시 가격 9,900원 기준입니다. 옵션·배송비를 함께 비교하세요.",
-   "score": 84,
-   "addedAt": "2027-01-01",
-   "checkedAt": "2027-01-02T06:06:30+09:00"
-  }
- ]
 }

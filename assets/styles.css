@@ -930,3 +930,21 @@ button.today-chip{cursor:pointer}
 .cp-main small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
 .cp-item-go{flex:none;color:var(--brand-strong);font-weight:800;font-size:12px;white-space:nowrap}
 @media(max-width:600px){.cp-item-go{font-size:11px}.cp-infeed-emoji{height:84px}}
+
+/* 우선 품목 그룹 (겨울 온열·방한/식품/생활용품) */
+.badge-group{font-weight:800}
+.badge-group--winter{background:#e0f2fe;color:#075985}
+.badge-group--food{background:#fef3c7;color:#92400e}
+.badge-group--living{background:#dcfce7;color:#166534}
+.chip-row--group .chip{font-weight:800}
+.chip-row--group .chip[data-group="winter"].is-active{background:#075985;border-color:#075985;color:#fff}
+.chip-row--group .chip[data-group="food"].is-active{background:#92400e;border-color:#92400e;color:#fff}
+.chip-row--group .chip[data-group="living"].is-active{background:#166534;border-color:#166534;color:#fff}
+.season-section{padding-top:6px}
+.season-section .section-head h2{color:#075985}
+@media (prefers-color-scheme:dark){
+  .badge-group--winter{background:#0c3a54;color:#bae6fd}
+  .badge-group--food{background:#4a2f0b;color:#fde68a}
+  .badge-group--living{background:#14532d;color:#bbf7d0}
+  .season-section .section-head h2{color:#7dd3fc}
+}

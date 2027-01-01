@@ -2,12 +2,12 @@
   "meta": {
     "site": "가격레이더",
     "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-01T14:03:00+09:00",
+    "updatedAt": "2027-01-01T14:35:00+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
     "dataNotice": "사이트 갱신 시각과 카드별 가격 확인 시각은 다릅니다. 각 딜의 가격은 카드에 적힌 가격 확인 시점 기준이며, 확인일이 오래된 딜은 재확인 필요로 표시합니다. 쿠팡 딜은 파트너스 제휴 링크(구매 시 수수료 제공), 네이버 딜은 직링크(수수료 없음)로 연결됩니다. 가격·재고·쿠폰·회원 조건은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요.",
     "currency": "KRW",
-    "totalDeals": 69,
+    "totalDeals": 65,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -79,13 +79,13 @@
       "price": 59900,
       "originalPrice": 68900,
       "discountRate": 13,
-      "priceNote": "쿠팡 골드박스 특가 · 로켓배송",
+      "priceNote": "쿠팡 골드박스 특가 · 로켓배송 · 1/2 07:00까지(조기 종료 가능)",
       "unitPrice": "팬 1장당 평균 29,950원",
       "tags": [
         "hot",
         "todayPick"
       ],
-      "deadline": null,
+      "deadline": "2027-01-02T07:00:00+09:00",
       "stock": "normal",
       "priceHistory": {
         "direction": "down",
@@ -168,7 +168,7 @@
       "price": 10890,
       "originalPrice": 11265,
       "discountRate": 3,
-      "priceNote": null,
+      "priceNote": "무료배송 · 쿠폰·와우 조건 표기 없음(결제 전 확인)",
       "unitPrice": "1매당 약 11원",
       "tags": [
         "hot",
@@ -211,7 +211,7 @@
       "price": 98000,
       "originalPrice": 109800,
       "discountRate": 11,
-      "priceNote": null,
+      "priceNote": "무료배송 · 쿠폰·와우 조건 표기 없음(결제 전 확인)",
       "unitPrice": "1개당 98,000원",
       "tags": [
         "hot",
@@ -254,7 +254,7 @@
       "price": 52820,
       "originalPrice": 59900,
       "discountRate": 12,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": null,
       "tags": [
         "hot",
@@ -381,7 +381,7 @@
       "price": 7780,
       "originalPrice": 11870,
       "discountRate": 34,
-      "priceNote": null,
+      "priceNote": "회원 등급별 금액 상이 가능 · 쿠폰 조건 표기 없음",
       "unitPrice": "100g당 778원",
       "tags": [
         "hot"
@@ -421,7 +421,7 @@
       "price": 17060,
       "originalPrice": 25900,
       "discountRate": 34,
-      "priceNote": null,
+      "priceNote": "와우회원 기준(30일 내 최저가 표기)",
       "unitPrice": "1봉당 8,530원",
       "tags": [
         "allTimeLow",
@@ -462,7 +462,7 @@
       "price": 15720,
       "originalPrice": 24790,
       "discountRate": 37,
-      "priceNote": null,
+      "priceNote": "10,730원 쿠폰 적용가",
       "unitPrice": "1봉당 2,620원",
       "tags": [
         "allTimeLow",
@@ -503,7 +503,7 @@
       "price": 18140,
       "originalPrice": 22960,
       "discountRate": 21,
-      "priceNote": null,
+      "priceNote": "와우회원 최저가 기준",
       "unitPrice": "1봉당 3,023원",
       "tags": [
         "allTimeLow"
@@ -543,7 +543,7 @@
       "price": 13930,
       "originalPrice": 17300,
       "discountRate": 19,
-      "priceNote": null,
+      "priceNote": "와우회원 할인가",
       "unitPrice": "1병당 580원",
       "tags": [
         "watch"
@@ -583,7 +583,7 @@
       "price": 11600,
       "originalPrice": 15520,
       "discountRate": 25,
-      "priceNote": null,
+      "priceNote": "와우회원 전용 할인가",
       "unitPrice": "1병당 967원",
       "tags": [
         "hot"
@@ -623,7 +623,7 @@
       "price": 8250,
       "originalPrice": 12490,
       "discountRate": 34,
-      "priceNote": null,
+      "priceNote": "와우 전용 할인 · 배송비 결제 전 확인",
       "unitPrice": "1박스당 2,750원",
       "tags": [
         "hot"
@@ -663,7 +663,7 @@
       "price": 31410,
       "originalPrice": 48780,
       "discountRate": 36,
-      "priceNote": null,
+      "priceNote": "할인 기한 있음 · 쿠폰·와우 조건 표기 없음",
       "unitPrice": null,
       "tags": [
         "hot"
@@ -703,7 +703,7 @@
       "price": 39840,
       "originalPrice": 49800,
       "discountRate": 20,
-      "priceNote": null,
+      "priceNote": "타임할인 적용가 · 기한 결제 전 확인",
       "unitPrice": null,
       "tags": [
         "hot"
@@ -733,47 +733,6 @@
       "checkedAt": "2026-12-30"
     },
     {
-      "id": "britz-bt4000-anc-plus",
-      "name": "브리츠 블루투스 스테레오 헤드폰 BT4000 ANC Plus",
-      "spec": "BT4000 ANC Plus · 블랙/아이보리",
-      "brand": "브리츠",
-      "category": "electronics",
-      "platform": "coupang",
-      "emoji": "🎧",
-      "price": 69900,
-      "originalPrice": 84900,
-      "discountRate": 18,
-      "priceNote": "와우회원가 기준 · 일반회원가 84,900원 (2026-12-29 확인)",
-      "unitPrice": null,
-      "tags": [
-        "watch"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 18.0,
-        "note": "네이버 최저가 84,900원 대비 15,000원 ↓ · 2026-12-29 골드박스 와우회원가 확인 · 이후 재확인 자료가 없어 추천에서 제외",
-        "avgPrice": 84900,
-        "lowPrice": 69900
-      },
-      "url": "https://www.coupang.com/vp/products/8774143981?itemId=25524323621&vendorItemId=91733357205",
-      "productKey": "8774143981",
-      "summary": "브리츠 BT4000 ANC Plus는 노이즈 캔슬링과 최대 49시간 재생을 지원하는 블루투스 헤드폰입니다. 69,900원은 2026-12-29 골드박스 와우회원가로, 지금은 일반회원가 84,900원 수준으로 올랐을 수 있습니다. 가격 확인: 2026-12-29.",
-      "tips": [
-        "와우회원 할인가 기준이며 삼성카드 3개월 무이자도 가능합니다.",
-        "색상은 블랙·아이보리 중 선택할 수 있습니다."
-      ],
-      "cautions": [
-        "가격 확인일이 2026-12-29로 오래됐습니다. 결제 전 현재 가격을 꼭 확인하세요.",
-        "노이즈 캔슬링 성능과 착용감은 개인차가 있으니 반품 규정을 확인하세요."
-      ],
-      "compare": "네이버 최저가 84,900원 대비 15,000원 저렴합니다.",
-      "score": 91,
-      "addedAt": "2027-01-01",
-      "checkedAt": "2026-12-29"
-    },
-    {
       "id": "georgia-low-sugar-latte-470x24",
       "name": "조지아 저당라떼 커피 470ml 24개",
       "spec": "470ml × 24병",
@@ -784,7 +743,7 @@
       "price": 18170,
       "originalPrice": 26890,
       "discountRate": 32,
-      "priceNote": null,
+      "priceNote": "8,730원 와우쿠폰 적용가(26,900원→18,170원)",
       "unitPrice": "1병당 757원",
       "tags": [
         "coupon",
@@ -825,7 +784,7 @@
       "price": 8870,
       "originalPrice": 13400,
       "discountRate": 34,
-      "priceNote": null,
+      "priceNote": "와우회원 할인가",
       "unitPrice": "1병당 4,435원",
       "tags": [
         "hot"
@@ -865,7 +824,7 @@
       "price": 20670,
       "originalPrice": 26500,
       "discountRate": 22,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": "1캔당 431원",
       "tags": [
         "watch"
@@ -905,7 +864,7 @@
       "price": 23040,
       "originalPrice": 36480,
       "discountRate": 37,
-      "priceNote": null,
+      "priceNote": "색상 옵션별 가격 상이 · 쿠폰 조건 표기 없음",
       "unitPrice": null,
       "tags": [
         "hot"
@@ -945,7 +904,7 @@
       "price": 18900,
       "originalPrice": 25800,
       "discountRate": 27,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": "100ml당 315원",
       "tags": [
         "hot"
@@ -985,7 +944,7 @@
       "price": 25480,
       "originalPrice": 38000,
       "discountRate": 33,
-      "priceNote": null,
+      "priceNote": "1,010원 쿠폰 적용가(26,490원→25,480원)",
       "unitPrice": "1봉당 472원",
       "tags": [
         "coupon",
@@ -1026,7 +985,7 @@
       "price": 10830,
       "originalPrice": 13860,
       "discountRate": 22,
-      "priceNote": null,
+      "priceNote": "1L 3개 옵션 와우할인가",
       "unitPrice": "1병당 3,610원",
       "tags": [
         "watch"
@@ -1066,7 +1025,7 @@
       "price": 20300,
       "originalPrice": 29000,
       "discountRate": 30,
-      "priceNote": null,
+      "priceNote": "와우회원 할인가 · 쿠페이머니 캐시백 최대 1,015원",
       "unitPrice": null,
       "tags": [
         "hot"
@@ -1096,46 +1055,6 @@
       "checkedAt": "2026-12-31"
     },
     {
-      "id": "leshastra-fabric-softener-2l-x2",
-      "name": "르샤트라1802 인퓨전 초고농축 실내건조 섬유유연제 피오니부케향 리필 2L 2개",
-      "spec": "2L × 2개 (총 4L)",
-      "brand": "르샤트라1802",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🌸",
-      "price": 10650,
-      "originalPrice": 15720,
-      "discountRate": 32,
-      "priceNote": null,
-      "unitPrice": "100ml당 266원",
-      "tags": [
-        "hot"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 32.0,
-        "note": "네이버 최저가 15,720원 대비 5,070원 ↓ · 2026-12-31 확인 기준",
-        "avgPrice": 15720,
-        "lowPrice": 10650
-      },
-      "url": "https://www.coupang.com/vp/products/6612343792",
-      "productKey": "6612343792",
-      "summary": "르샤트라1802 인퓨전 초고농축 실내건조 섬유유연제 피오니부케향 리필 2L 두 개, 총 4L가 10,650원입니다. 실내 건조용이라 비 오는 날에도 냄새 걱정이 덜합니다.",
-      "tips": [
-        "쿠팡 골드박스 와우회원 할인가 기준이며 일반판매가는 15,900원입니다.",
-        "로켓배송 상품은 19,800원 이상 구매 시 무료배송입니다."
-      ],
-      "cautions": [
-        "더운 곳을 피해 보관하고 어린이 손이 닿지 않게 하세요."
-      ],
-      "compare": "네이버 최저가 15,720원 대비 5,070원 저렴합니다.",
-      "score": 80,
-      "addedAt": "2027-01-01",
-      "checkedAt": "2026-12-31"
-    },
-    {
       "id": "drpepper-original-500x24",
       "name": "닥터페퍼 오리지널 500ml 24개",
       "spec": "500ml × 24병",
@@ -1146,7 +1065,7 @@
       "price": 18200,
       "originalPrice": 25500,
       "discountRate": 29,
-      "priceNote": null,
+      "priceNote": "와우회원 전용가 · 일반판매가 20,000원",
       "unitPrice": "100ml당 152원",
       "tags": [
         "watch"
@@ -1186,7 +1105,7 @@
       "price": 799000,
       "originalPrice": 966000,
       "discountRate": 17,
-      "priceNote": null,
+      "priceNote": "120,000원 와우쿠폰 적용가 · 사전예약 표기",
       "unitPrice": null,
       "tags": [
         "coupon",
@@ -1225,10 +1144,10 @@
       "category": "electronics",
       "platform": "coupang",
       "emoji": "♻️",
-      "price": 256160,
+      "price": 274350,
       "originalPrice": 277000,
-      "discountRate": 8,
-      "priceNote": null,
+      "discountRate": 1,
+      "priceNote": "2027-01-01 11:36 외부 비교글의 쿠팡 확인가 · 로켓배송, 무료배송 표기 없음",
       "unitPrice": null,
       "tags": [
         "watch"
@@ -1236,68 +1155,27 @@
       "deadline": null,
       "stock": "normal",
       "priceHistory": {
-        "direction": "down",
-        "changePct": 8.0,
-        "note": "네이버 최저가 277,000원 대비 20,840원 ↓ · 2026-12-29 확인 기준",
+        "direction": "up",
+        "changePct": 1.0,
+        "note": "네이버 최저가 277,000원 대비 2,650원 ↓ · 2026-12-29 256,160원에서 2027-01-01 11:36 274,350원으로 상승 확인(외부 비교글)",
         "avgPrice": 277000,
         "lowPrice": 256160
       },
       "url": "https://www.coupang.com/vp/products/9566612948?itemId=28551367254&vendorItemId=95496111107",
       "productKey": "9566612948",
-      "summary": "미닉스 더 플렌더 mini는 음식물의 수분을 말리고 잘게 분쇄해 부피를 줄여주는 가정용 음식물처리기입니다. 256,160원으로 2만 원가량 할인된 가격입니다.",
+      "summary": "미닉스 더 플렌더 mini는 음식물의 수분을 말리고 잘게 분쇄해 부피를 줄여주는 가정용 음식물처리기입니다. 2026-12-29 확인가 256,160원에서 올라 2027-01-01 11:36 외부 비교글 기준 쿠팡 확인가는 274,350원입니다. 가격 확인: 2027-01-01 11:36.",
       "tips": [
         "건조·분쇄 방식이라 전기 사용량과 소음 수준을 확인하세요.",
         "설치 공간과 배수 필요 여부를 상품 상세에서 확인하세요."
       ],
       "cautions": [
+        "가격이 256,160원에서 274,350원으로 올랐습니다. 결제 전 현재 가격을 확인하세요.",
         "설치·소모품 비용을 함께 따져보세요."
       ],
-      "compare": "네이버 최저가 277,000원 대비 20,840원 저렴합니다.",
+      "compare": "네이버 최저가 277,000원 대비 2,650원(약 1%) 저렴해 가격 차이는 작습니다. 급하지 않으면 다시 내려가는지 지켜보세요.",
       "score": 74,
       "addedAt": "2027-01-01",
-      "checkedAt": "2026-12-29"
-    },
-    {
-      "id": "bose-qc-ultra-gen1-sandstone",
-      "name": "보스 QC 울트라 헤드폰 1세대 (샌드스톤)",
-      "spec": "QC Ultra · 샌드스톤 · 1세대",
-      "brand": "보스",
-      "category": "electronics",
-      "platform": "coupang",
-      "emoji": "🎧",
-      "price": 309000,
-      "originalPrice": 368000,
-      "discountRate": 16,
-      "priceNote": null,
-      "unitPrice": null,
-      "tags": [
-        "coupon",
-        "hot"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 16.0,
-        "note": "네이버 최저가 368,000원 대비 59,000원 ↓ · 2026-12-28 확인 기준",
-        "avgPrice": 368000,
-        "lowPrice": 309000
-      },
-      "url": "https://www.coupang.com/vp/products/7662468776",
-      "productKey": "7662468776",
-      "summary": "보스 QC 울트라 1세대 노이즈 캔슬링 헤드폰을 309,000원에 판매합니다. 499,000원 정가에서 19만 원 쿠폰이 적용된 가격이고, 현재 샌드스톤 색상만 남아 있습니다.",
-      "tips": [
-        "상품 페이지의 190,000원 쿠폰을 받아 적용해야 309,000원이 됩니다.",
-        "1세대 모델이므로 최신 QC 울트라와 기능 차이를 확인하세요."
-      ],
-      "cautions": [
-        "색상·재고가 한정돼 있어 결제 직전 품절될 수 있습니다.",
-        "정품 보증과 A/S 조건을 판매자 정보에서 확인하세요."
-      ],
-      "compare": "네이버 최저가 368,000원 대비 59,000원 저렴합니다.",
-      "score": 88,
-      "addedAt": "2027-01-01",
-      "checkedAt": "2026-12-28"
+      "checkedAt": "2027-01-01T11:36:00+09:00"
     },
     {
       "id": "qdiz-winter-neck-warmer-1plus1",
@@ -1310,7 +1188,7 @@
       "price": 5900,
       "originalPrice": 9130,
       "discountRate": 35,
-      "priceNote": null,
+      "priceNote": "1+1 구성 · 쿠폰 조건 표기 없음 · 배송비 확인",
       "unitPrice": "1개당 2,950원",
       "tags": [
         "hot"
@@ -1350,7 +1228,7 @@
       "price": 17050,
       "originalPrice": 24830,
       "discountRate": 31,
-      "priceNote": null,
+      "priceNote": "와우회원 할인가",
       "unitPrice": "1병당 568원",
       "tags": [
         "hot"
@@ -1390,7 +1268,7 @@
       "price": 6550,
       "originalPrice": 9900,
       "discountRate": 34,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": "1봉당 655원",
       "tags": [
         "hot"
@@ -1430,7 +1308,7 @@
       "price": 7600,
       "originalPrice": 10900,
       "discountRate": 30,
-      "priceNote": null,
+      "priceNote": "17,000원 쿠폰 적용가",
       "unitPrice": "100g당 152원",
       "tags": [
         "coupon",
@@ -1472,7 +1350,7 @@
       "price": 10670,
       "originalPrice": 13680,
       "discountRate": 22,
-      "priceNote": null,
+      "priceNote": "와우회원 할인가 · 배송비 결제 전 확인",
       "unitPrice": "1봉당 1,334원",
       "tags": [
         "watch"
@@ -1512,7 +1390,7 @@
       "price": 13600,
       "originalPrice": 19230,
       "discountRate": 29,
-      "priceNote": null,
+      "priceNote": "4,900원 쿠폰 적용가",
       "unitPrice": "1개당 1,700원",
       "tags": [
         "coupon"
@@ -1552,7 +1430,7 @@
       "price": 9150,
       "originalPrice": 12270,
       "discountRate": 25,
-      "priceNote": null,
+      "priceNote": "2,670원 쿠폰 적용가 · 배송비 결제 전 확인",
       "unitPrice": "1개당 763원",
       "tags": [
         "coupon"
@@ -1582,47 +1460,6 @@
       "checkedAt": "2026-12-26"
     },
     {
-      "id": "twix-minis-990g",
-      "name": "트윅스 미니스 초코바 990g 1팩",
-      "spec": "990g · 1팩",
-      "brand": "트윅스",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🍫",
-      "price": 12170,
-      "originalPrice": 18190,
-      "discountRate": 33,
-      "priceNote": "와우할인가 · 2026-12-28 07:00 특가 종료",
-      "unitPrice": "100g당 1,229원",
-      "tags": [
-        "watch"
-      ],
-      "deadline": "2026-12-28T07:00:00+09:00",
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 33.0,
-        "note": "네이버 최저가 18,190원 대비 6,020원 ↓ · 2026-12-27 확인 · 특가는 2026-12-28 07:00 종료돼 현재 가격은 다를 수 있음",
-        "avgPrice": 18190,
-        "lowPrice": 12170
-      },
-      "url": "https://www.coupang.com/vp/products/6444374892?itemId=13961586052&vendorItemId=5356459890",
-      "productKey": "6444374892",
-      "summary": "트윅스 미니스 초코바 990g 12,170원 특가는 2026-12-28 07:00에 끝났습니다. 지금은 가격이 올랐을 수 있으니 판매처에서 먼저 확인하세요. 가격 확인: 2026-12-27.",
-      "tips": [
-        "와우회원 할인 기준가입니다.",
-        "개별 포장 여부와 유통기한을 상품 상세에서 확인하세요."
-      ],
-      "cautions": [
-        "특가 종료 딜입니다. 현재 판매가와 유통기한을 상품 페이지에서 확인하세요.",
-        "초콜릿이 녹지 않게 서늘한 곳에 보관하세요."
-      ],
-      "compare": "네이버 최저가 18,190원 대비 6,020원 저렴합니다.",
-      "score": 74,
-      "addedAt": "2027-01-01",
-      "checkedAt": "2026-12-27"
-    },
-    {
       "id": "milka-bubbly-90x12",
       "name": "밀카 버블리 90g 12개",
       "spec": "90g × 12개",
@@ -1633,7 +1470,7 @@
       "price": 27580,
       "originalPrice": 37050,
       "discountRate": 26,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": "1개당 2,298원",
       "tags": [
         "watch"
@@ -1673,7 +1510,7 @@
       "price": 14770,
       "originalPrice": 20900,
       "discountRate": 29,
-      "priceNote": null,
+      "priceNote": "990g 2개 옵션가 · 로켓 19,800원 이상 무료배송",
       "unitPrice": "10g당 75원",
       "tags": [
         "watch"
@@ -1713,7 +1550,7 @@
       "price": 10250,
       "originalPrice": 15250,
       "discountRate": 33,
-      "priceNote": null,
+      "priceNote": "로켓직구 · 배송 기간 결제 전 확인",
       "unitPrice": "1봉당 854원",
       "tags": [
         "watch"
@@ -1753,7 +1590,7 @@
       "price": 20790,
       "originalPrice": 29290,
       "discountRate": 29,
-      "priceNote": null,
+      "priceNote": "해외 제품 · 쿠폰·와우 조건 표기 없음",
       "unitPrice": "1개당 1,733원",
       "tags": [
         "watch"
@@ -1796,7 +1633,6 @@
       "priceNote": "와우 기준 실결제가 · 가격 변동 잦음",
       "unitPrice": "1병당 1,871원 · 100ml당 104원",
       "tags": [
-        "allTimeLow",
         "hot",
         "todayPick"
       ],
@@ -1835,7 +1671,7 @@
       "price": 5880,
       "originalPrice": 10298,
       "discountRate": 43,
-      "priceNote": null,
+      "priceNote": "로켓프레시 · 쿠폰·와우 조건 표기 없음",
       "unitPrice": "1개당 2,940원",
       "tags": [
         "allTimeLow",
@@ -2001,7 +1837,7 @@
       "price": 16320,
       "originalPrice": 29600,
       "discountRate": 45,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": "1봉당 340원",
       "tags": [
         "hot"
@@ -2041,7 +1877,7 @@
       "price": 5200,
       "originalPrice": 8900,
       "discountRate": 42,
-      "priceNote": null,
+      "priceNote": "쿠폰·와우 조건 표기 없음 · 배송비 결제 전 확인",
       "unitPrice": "1개당 약 347원",
       "tags": [
         "hot"
@@ -2082,7 +1918,7 @@
       "price": 2500,
       "originalPrice": 2500,
       "discountRate": 0,
-      "priceNote": null,
+      "priceNote": "로켓프레시 · 쿠폰·와우 조건 표기 없음",
       "unitPrice": "100g당 500원",
       "tags": [
         "watch"
@@ -2123,7 +1959,7 @@
       "price": 3690,
       "originalPrice": 4910,
       "discountRate": 25,
-      "priceNote": null,
+      "priceNote": "신선식품 · 쿠폰·와우 조건 표기 없음",
       "unitPrice": "100g당 369원",
       "tags": [
         "hot"
@@ -2164,7 +2000,7 @@
       "price": 24640,
       "originalPrice": 29000,
       "discountRate": 15,
-      "priceNote": null,
+      "priceNote": "로켓배송 옵션 확인 · 쿠폰 조건 표기 없음",
       "unitPrice": "1개당 약 2,053원 · 100ml당 약 622원",
       "tags": [
         "hot"
@@ -2204,7 +2040,7 @@
       "price": 29500,
       "originalPrice": 32604,
       "discountRate": 10,
-      "priceNote": null,
+      "priceNote": "모델·색상 옵션별 가격 상이 · 쿠폰 조건 표기 없음",
       "unitPrice": null,
       "tags": [
         "allTimeLow",

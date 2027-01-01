@@ -19,6 +19,7 @@
     catById: {},
     platById: {},
     cat: 'all',
+    group: 'all', // 우선 품목 그룹: winter|food|living|other
     plat: 'all',
     view: 'all', // 'all' | 'bookmarks'
     q: '',
@@ -532,6 +533,23 @@
         (p.id === 'all' ? '' : ' style="--plat: var(--' + esc(p.id) + ')"') + '>' + dot + esc(p.short || p.label) + '</button>';
     });
     platWrap.innerHTML = platHtml;
+
+    var groupWrap = $('#groupChips');
+    if (groupWrap) {
+      var groupCounts = { all: state.deals.length, winter: 0, food: 0, living: 0 };
+      state.deals.forEach(function (d) { var g = priorityGroup(d); if (groupCounts[g] != null) groupCounts[g]++; });
+      var groupOrder = [
+        { id: 'all', label: '우선 품목 전체', emoji: '⭐' },
+        { id: 'winter', label: GROUP_META.winter.label, emoji: GROUP_META.winter.emoji },
+        { id: 'food', label: GROUP_META.food.label, emoji: GROUP_META.food.emoji },
+        { id: 'living', label: GROUP_META.living.label, emoji: GROUP_META.living.emoji }
+      ];
+      groupWrap.innerHTML = groupOrder.map(function (g) {
+        var active = state.group === g.id;
+        return '<button type="button" class="chip chip--group' + (active ? ' is-active' : '') + '" data-group="' + g.id + '" aria-pressed="' + active + '">' +
+          '<span aria-hidden="true">' + g.emoji + '</span> ' + esc(g.label) + ' <span class="chip-count">' + groupCounts[g.id] + '</span></button>';
+      }).join('');
+    }
   }
 
   /* ---------- 렌더: 카드 ---------- */
@@ -556,6 +574,83 @@
   function popularityOf(d) {
     var n = Number(d.popularity);
     return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  /* ---------- 우선 배치: 판매 인기 품목 그룹 ----------
+     식품·생활용품은 늘, 온열·방한은 겨울(11~2월)에 가중치를 크게 줘
+     첫 화면 추천·인기 목록·기본 정렬에서 먼저 보이게 한다.
+     데이터 파일이 시간마다 갱신돼도 유지되도록 이름·규격 키워드로 판정한다. */
+  var GROUP_META = {
+    winter: { label: '겨울 온열·방한', emoji: '❄️', cls: 'badge-group--winter' },
+    food: { label: '식품', emoji: '🍚', cls: 'badge-group--food' },
+    living: { label: '생활용품', emoji: '🧺', cls: 'badge-group--living' },
+    other: { label: '기타', emoji: '📦', cls: 'badge-group--other' }
+  };
+  var GROUP_KEYWORDS = {
+    winter: ['핫팩','전기요','온수매트','전기매트','전기장판','탄소매트','카본매트','온열','넥워머','방한','패딩','기모','수면양말','장갑','귀마개','바라클라바','히터','온풍기','컨벡터','전기담요','목도리','점퍼','비니','털모자','방한화','손난로','찜질'],
+    food: ['만두','콜라','라면','햅쌀','백미','도시락김','김치','우유','바나나','떡볶이','커피','이온음료','레몬주스','토마토주스','자몽에이드','딸기쨈','머스타드','소시지','초코','버터링','신짱','크런키','밀카','콜라비','떡국떡','토닉워터','두유','탄산','과자','시리얼','카레','치킨너겟','분유','햄','참치','오트밀','음료','라떼','피자','감자'],
+    living: ['물티슈','화장지','세제','생수','섬유유연제','수세미','청소','휴지','키친타월','칫솔','치약','생리대','기저귀','렌즈세정액','설거지','리빙박스','수납함','수납박스','롤팬','프라이팬','팬 세트','냄비','주방','전자레인지','텀블러','의자','선반','청소솔','세정티슈','고무장갑']
+  };
+  function priorityGroup(d) {
+    if (d.priorityGroup && GROUP_META[d.priorityGroup]) return d.priorityGroup;
+    var text = ((d.name || '') + ' ' + (d.spec || '')).toLowerCase();
+    var order = ['winter', 'food', 'living'];
+    for (var i = 0; i < order.length; i++) {
+      var words = GROUP_KEYWORDS[order[i]];
+      for (var j = 0; j < words.length; j++) if (text.indexOf(words[j]) !== -1) return order[i];
+    }
+    return 'other';
+  }
+  function isWinterSeason() {
+    var m = new Date().getMonth() + 1;
+    return m >= 11 || m <= 2;
+  }
+  function groupWeight(d) {
+    var g = priorityGroup(d);
+    if (g === 'winter') return isWinterSeason() ? 30 : 8;
+    if (g === 'food') return 22;
+    if (g === 'living') return 18;
+    return 0;
+  }
+  function popularityBonus(d) {
+    var bonus = 0;
+    if (purchaseCountOf(d) > 0) bonus += 8;
+    var pop = String(d.popularity || '');
+    if (/만\s*명|만명/.test(pop)) bonus += 8;
+    else if (/구매평|상품평|리뷰/.test(pop)) bonus += 6;
+    else if (/인기/.test(pop)) bonus += 5;
+    else if (/골드박스/.test(pop)) bonus += 4;
+    var n = popularityOf(d);
+    if (n > 0) bonus += Math.min(10, n / 10);
+    return bonus;
+  }
+  /* 우선 배치 점수: 기본 점수 + 품목 그룹 가중치 + 실제 인기 지표 보너스 */
+  function priorityScore(d) {
+    return (Number(d.score) || 0) + groupWeight(d) + popularityBonus(d) +
+      ((d.tags || []).indexOf('todayPick') !== -1 ? 4 : 0);
+  }
+  function byPriority(a, b) {
+    return (priorityScore(b) - priorityScore(a)) || (checkedAgeDays(a) - checkedAgeDays(b));
+  }
+  function groupBadge(d) {
+    var g = priorityGroup(d);
+    if (g === 'other') return '';
+    var meta = GROUP_META[g];
+    return '<span class="badge badge-group ' + meta.cls + '">' + meta.emoji + ' ' + esc(meta.label) + '</span>';
+  }
+  /* 추천 3칸: 겨울 온열·방한 / 식품 / 생활용품에서 한 개씩 먼저 뽑아
+     인기 품목이 첫 화면에 골고루 보이게 하고, 모자라면 우선 점수순으로 채운다. */
+  function pickDeals(alive) {
+    var sorted = alive.slice().sort(byPriority);
+    var picks = [];
+    ['winter', 'food', 'living'].forEach(function (g) {
+      var found = sorted.filter(function (d) { return priorityGroup(d) === g && picks.indexOf(d) === -1; })[0];
+      if (found) picks.push(found);
+    });
+    sorted.forEach(function (d) {
+      if (picks.length < 3 && picks.indexOf(d) === -1) picks.push(d);
+    });
+    return picks.slice(0, 3).sort(byPriority);
   }
 
   /* 가격 배지: 근거 필드가 있을 때만 표시한다.
@@ -620,7 +715,7 @@
     return '' +
       '<article class="deal-card' + (isBm ? ' is-bookmarked' : '') + (st.ended ? ' is-ended' : '') + '" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 상세 보기">' +
         '<div class="card-top">' +
-          '<span class="badge badge-cat">' + esc(cat.label) + '</span>' +
+          '<span class="badge badge-cat">' + esc(cat.label) + '</span>' + groupBadge(d) +
           '<span class="badge badge-platform" style="--plat: var(--' + esc(d.platform) + ')">' + esc(plat.label) + '</span>' +
           tagsBadges(d, ptag) +
         '</div>' +
@@ -648,18 +743,13 @@
     var wrap = $('#topPicks');
     if (!wrap) return;
     var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && checkedAgeDays(d) <= 2; });
-    var byScore = function (a, b) { return ((b.score || 0) - (a.score || 0)) || (checkedAgeDays(a) - checkedAgeDays(b)); };
-    var picks = alive.filter(function (d) { return (d.tags || []).indexOf('todayPick') !== -1; }).sort(byScore).slice(0, 3);
-    if (picks.length < 3) {
-      alive.filter(function (d) { return picks.indexOf(d) === -1; }).sort(byScore)
-        .slice(0, 3 - picks.length).forEach(function (d) { picks.push(d); });
-    }
+    var picks = pickDeals(alive);
     wrap.closest('section').hidden = !picks.length;
     wrap.innerHTML = picks.map(function (d, i) {
       var plat = state.platById[d.platform] || { label: d.platform };
       var st = getStatus(d);
       return '<article class="pick" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 오늘의 픽 상세 보기">' +
-        '<span class="pick-rank">#' + (i + 1) + ((d.tags || []).indexOf('todayPick') !== -1 ? ' 오늘의 픽' : ' 추천 딜') + '</span>' +
+        '<span class="pick-rank">#' + (i + 1) + ' ' + GROUP_META[priorityGroup(d)].emoji + ' ' + esc(GROUP_META[priorityGroup(d)].label) + '</span>' +
         '<div class="pick-top">' +
           '<span class="pick-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
           '<div><span class="badge badge-platform" style="--plat: var(--' + esc(d.platform) + ')">' + esc(plat.label) + '</span>' +
@@ -688,65 +778,65 @@
      purchaseCount/popularity 데이터가 있으면 그 순서, 없으면 할인율 큰 순 +
      기록 최저가 가산으로 자동 선별한다. 데이터가 없을 때는 섹션 설명에
      선별 기준을 그대로 밝혀 구매 건수처럼 보이지 않게 한다. */
+  function listItemHTML(d, i) {
+    var plat = state.platById[d.platform] || { label: d.platform };
+    var st = getStatus(d);
+    return '<li><article class="popular-item" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 상세 보기">' +
+      '<span class="popular-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<span class="popular-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
+      '<div class="popular-main">' +
+        '<h3 class="popular-name">' + esc(d.name) + '</h3>' +
+        '<p class="popular-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + ' · ' + esc(plat.label) + '</p>' +
+        '<div class="popular-badges">' + groupBadge(d) +
+          (isAllTimeLow(d) ? '<span class="badge badge-tag--allTimeLow">' + esc(lowLabel(d)) + '</span>' : '') +
+          priceBadgeSpans(d) +
+          '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
+          '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="popular-price">' +
+        (d.originalPrice ? '<span class="popular-disc">' + dealLabel(d) + '</span>' : '') +
+        '<span class="popular-now">' + won(payable(d)) + '</span>' +
+        (!shipping(d) && d.originalPrice ? '<s class="popular-orig">' + won(d.originalPrice) + '</s>' : '') +
+      '</div>' +
+    '</article></li>';
+  }
+
   function renderPopular() {
     var wrap = $('#popularList');
     var section = $('#popularSection');
     if (!wrap || !section) return;
     var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && checkedAgeDays(d) <= 2; });
-    var hasCount = alive.some(function (d) { return purchaseCountOf(d) > 0; });
-    var hasPop = alive.some(function (d) { return popularityOf(d) > 0; });
-    var list;
-    if (hasCount || hasPop) {
-      list = alive.slice().sort(function (a, b) {
-        return (purchaseCountOf(b) - purchaseCountOf(a)) ||
-          (popularityOf(b) - popularityOf(a)) ||
-          ((b.discountRate || 0) - (a.discountRate || 0));
-      }).slice(0, 5);
-    } else {
-      list = alive.filter(function (d) { return !getStatus(d).ended && comparable(d) && (d.tags || []).indexOf('todayPick') === -1; })
-        .sort(function (a, b) {
-          var sa = (a.discountRate || 0) + (isAllTimeLow(a) ? 15 : 0);
-          var sb = (b.discountRate || 0) + (isAllTimeLow(b) ? 15 : 0);
-          return (sb - sa) || ((b.score || 0) - (a.score || 0)) || (saveAmount(b) - saveAmount(a));
-        }).slice(0, 5);
-    }
+    var pickIds = pickDeals(alive).map(function (d) { return d.id; });
+    var list = alive.filter(function (d) { return pickIds.indexOf(d.id) === -1; })
+      .sort(byPriority).slice(0, 6);
     if (!list.length) { section.hidden = true; return; }
     section.hidden = false;
-
-    $('#popularTitle').textContent = hasCount ? '오늘 많이 구매한 딜' : hasPop ? '인기 추천 상품' : '눈여겨볼 특가';
+    $('#popularTitle').textContent = '🔥 지금 많이 찾는 인기 품목';
     var desc = $('#popularDesc');
     if (desc) {
-      desc.textContent = hasCount
-        ? '오늘 구매 건수가 많은 순서예요. 카드를 누르면 구매 팁과 주의사항이 열립니다.'
-        : hasPop
-          ? '인기도가 높은 순서예요. 카드를 누르면 구매 팁과 주의사항이 열립니다.'
-          : '할인율과 최저가 기록을 참고해 골랐어요.';
+      desc.textContent = (isWinterSeason() ? '겨울 온열·방한, ' : '') +
+        '식품·생활용품처럼 자주 사는 품목을 먼저 보여줘요. 구매 건수·상품평 같은 인기 지표가 있으면 함께 반영합니다.';
     }
+    wrap.innerHTML = list.map(listItemHTML).join('');
+  }
 
-    wrap.innerHTML = list.map(function (d, i) {
-      var plat = state.platById[d.platform] || { label: d.platform };
-      var st = getStatus(d);
-      return '<li><article class="popular-item" data-id="' + esc(d.id) + '" tabindex="0" role="button" aria-label="' + esc(d.name) + ' 상세 보기">' +
-        '<span class="popular-rank" aria-hidden="true">' + (i + 1) + '</span>' +
-        '<span class="popular-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
-        '<div class="popular-main">' +
-          '<h3 class="popular-name">' + esc(d.name) + '</h3>' +
-          '<p class="popular-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + ' · ' + esc(plat.label) + '</p>' +
-          '<div class="popular-badges">' +
-            (isAllTimeLow(d) ? '<span class="badge badge-tag--allTimeLow">' + esc(lowLabel(d)) + '</span>' : '') +
-            priceBadgeSpans(d) +
-            '<span class="mini mini--' + st.tone + '">' + esc(st.label) + '</span>' +
-            '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="popular-price">' +
-
-          (d.originalPrice ? '<span class="popular-disc">' + dealLabel(d) + '</span>' : '') +
-          '<span class="popular-now">' + won(payable(d)) + '</span>' +
-          (!shipping(d) && d.originalPrice ? '<s class="popular-orig">' + won(d.originalPrice) + '</s>' : '') +
-        '</div>' +
-      '</article></li>';
-    }).join('');
+  /* ---------- 겨울 온열·방한 섹션 ---------- */
+  function renderSeason() {
+    var wrap = $('#seasonList');
+    var section = $('#seasonSection');
+    if (!wrap || !section) return;
+    if (!isWinterSeason()) { section.hidden = true; return; }
+    var list = state.deals.filter(function (d) {
+      return !getStatus(d).ended && priorityGroup(d) === 'winter'; // 할인 없는 겨울 품목도 시즌 섹션에는 보여준다
+    }).sort(function (a, b) {
+      var sa = priorityScore(a) - (checkedAgeDays(a) > 2 ? 100 : 0);
+      var sb = priorityScore(b) - (checkedAgeDays(b) > 2 ? 100 : 0);
+      return sb - sa;
+    }).slice(0, 6);
+    if (!list.length) { section.hidden = true; return; }
+    section.hidden = false;
+    wrap.innerHTML = list.map(listItemHTML).join('');
   }
 
   /* ---------- 오늘 기준 요약 (첫 화면) ---------- */
@@ -814,7 +904,7 @@
     var cat = state.catById[d.category] || {};
     var plat = state.platById[d.platform] || {};
     var tagWords = (comparable(d) ? d.tags || [] : []).map(function (t) { return TAG_META[t] ? TAG_META[t].label : t; }).join(' ');
-    return [d.name, d.spec, d.brand, cat.label, plat.label, plat.short || '', d.summary, condition(d), d.unitPrice || '', tagWords, isAllTimeLow(d) ? lowLabel(d) + ' 역대 최저가' : ''].join(' ').toLowerCase();
+    return [d.name, d.spec, d.brand, cat.label, GROUP_META[priorityGroup(d)].label, plat.label, plat.short || '', d.summary, condition(d), d.unitPrice || '', tagWords, isAllTimeLow(d) ? lowLabel(d) + ' 역대 최저가' : ''].join(' ').toLowerCase();
   }
 
   function visibleDeals() {
@@ -829,6 +919,7 @@
       if (state.view === 'goals' && !goals.has(d.id)) return false;
       if (state.view === 'bookmarks' && !state.bookmarks.has(d.id)) return false;
       if (state.view === 'all' && state.cat !== 'all' && d.category !== state.cat) return false;
+      if (state.group !== 'all' && priorityGroup(d) !== state.group) return false;
       if (state.plat !== 'all' && d.platform !== state.plat) return false;
       if (!applyQuickFilters(d, x.st)) return false;
       if (state.hideEnded && x.st.ended) return false;
@@ -854,9 +945,9 @@
       if (sort === 'discount') return ((shipping(db) ? 0 : db.discountRate || 0) - (shipping(da) ? 0 : da.discountRate || 0)) || ((db.score || 0) - (da.score || 0));
       if (sort === 'priceAsc') return (payable(da) - payable(db)) || ((db.score || 0) - (da.score || 0));
       if (sort === 'priceDesc') return (payable(db) - payable(da)) || ((db.score || 0) - (da.score || 0));
-      // recommend: 확인일 2일 초과(재확인 필요) 딜은 뒤로 보낸다
-      var sa = (da.score || 0) - (checkedAgeDays(da) > 2 ? 100 : 0);
-      var sb = (db.score || 0) - (checkedAgeDays(db) > 2 ? 100 : 0);
+      // recommend: 인기 품목(겨울 온열·방한/식품/생활용품) 우선, 확인일 2일 초과는 뒤로
+      var sa = priorityScore(da) - (checkedAgeDays(da) > 2 ? 100 : 0);
+      var sb = priorityScore(db) - (checkedAgeDays(db) > 2 ? 100 : 0);
       return (sb - sa) || ((db.discountRate || 0) - (da.discountRate || 0));
     });
 
@@ -912,12 +1003,13 @@
       if (state.view === 'recent') bits.push('최근 본 상품');
       if (state.view === 'bookmarks') bits.push('찜한 딜');
       else if (state.cat !== 'all') bits.push((state.catById[state.cat] || {}).label || state.cat);
+      if (state.group !== 'all') bits.push(GROUP_META[state.group].label);
       if (state.plat !== 'all') bits.push((state.platById[state.plat] || {}).label || state.plat);
       if (state.q.trim()) bits.push('“' + state.q.trim() + '” 검색');
       countEl.innerHTML = '총 <b>' + list.length + '</b>개 딜' + (bits.length ? ' · ' + esc(bits.join(' · ')) : '');
     }
     var resetBtn = $('#resetFilters');
-    var dirty = !!$('.quick input:checked') || state.cat !== 'all' || state.plat !== 'all' || state.q.trim() !== '' || state.view !== 'all' || state.sort !== 'recommend' || state.hideEnded;
+    var dirty = !!$('.quick input:checked') || state.cat !== 'all' || state.group !== 'all' || state.plat !== 'all' || state.q.trim() !== '' || state.view !== 'all' || state.sort !== 'recommend' || state.hideEnded;
     if (resetBtn) resetBtn.hidden = !dirty;
   }
 
@@ -1221,6 +1313,35 @@
         if (dealsEl && window.scrollY > dealsEl.offsetTop + 200) dealsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
+    // 우선 품목 그룹 (겨울 온열·방한/식품/생활용품)
+    var groupWrap = $('#groupChips');
+    if (groupWrap) {
+      groupWrap.addEventListener('click', function (e) {
+        var chip = e.target.closest('.chip');
+        if (!chip) return;
+        state.group = chip.getAttribute('data-group');
+        if (state.group !== 'all') state.view = 'all';
+        render();
+      });
+    }
+    var season = $('#seasonList');
+    if (season) {
+      season.addEventListener('click', function (e) {
+        var item = e.target.closest('.popular-item');
+        if (item) openModal(item.getAttribute('data-id'));
+      });
+      season.addEventListener('keydown', function (e) {
+        if (e.target.classList && e.target.classList.contains('popular-item') && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); openModal(e.target.getAttribute('data-id'));
+        }
+      });
+    }
+    var seasonBtn = $('#seasonFilterBtn');
+    if (seasonBtn) seasonBtn.addEventListener('click', function () {
+      state.group = 'winter'; state.view = 'all';
+      render();
+      var sec = $('#deals'); if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    });
     // 플랫폼
     var platWrap = $('#platformChips');
     if (platWrap) {
@@ -1315,7 +1436,7 @@
   function resetAll() {
     $all('.quick input').forEach(function (input) { input.checked = false; });
     $('#quickQuery').value = '';
-    state.cat = 'all'; state.plat = 'all'; state.view = 'all'; state.q = ''; state.sort = 'recommend'; state.hideEnded = false;
+    state.cat = 'all'; state.group = 'all'; state.plat = 'all'; state.view = 'all'; state.q = ''; state.sort = 'recommend'; state.hideEnded = false;
     var input = $('#searchInput'); if (input) input.value = '';
     var clearBtn = $('#searchClear'); if (clearBtn) clearBtn.hidden = true;
     var sortSel = $('#sortSelect'); if (sortSel) sortSel.value = 'recommend';
@@ -1348,7 +1469,7 @@
       var today = formatUpdated(Date.now()).slice(0,10);
       if (day !== today || expired !== next()) {
         expired = next(); day = today;
-        renderTodayStrip(); renderStats(); renderPicks(); renderPopular(); render();
+        renderTodayStrip(); renderStats(); renderPicks(); renderPopular(); renderSeason(); render();
         if (state.modalId) {
           var previousFocus = state.lastFocused;
           openModal(state.modalId, {fromUrl:true});
@@ -1360,6 +1481,7 @@
     renderStats();
     renderPicks();
     renderPopular();
+    renderSeason();
     render();
   }
 

@@ -33,7 +33,7 @@
   <!-- Pretendard (CDN, 실패 시 시스템 한글 폰트로 자동 대체) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/styles.css?v=20270101-2">
+  <link rel="stylesheet" href="assets/styles.css?v=20270101-3">
 
   <!-- 테마 깜빡임 방지: 렌더 전에 저장된 테마 적용 -->
   <script>
@@ -181,7 +181,7 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> <span id="heroEyebrowText">가격 확인 시각을 불러오는 중</span></p>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> <span id="heroEyebrowText">사이트 갱신 시각을 불러오는 중</span></p>
           <button type="button" class="text-btn" id="newDeals" hidden>새 가격이 있습니다 · 페이지 새로고침</button>
           <h1 id="heroTitle">지금 사면 <span class="hl">얼마나 쌀까?</span></h1>
           <p class="hero-desc">쿠팡과 네이버의 가격, 할인 조건, 단위당 가격을 비교하세요.</p>
@@ -216,11 +216,14 @@
     <section class="container picks-section" aria-labelledby="picksTitle">
       <div class="section-head">
         <h2 id="picksTitle">🎯 오늘의 추천 딜</h2>
-        <p>에디터가 골라 본 상품입니다. 카드를 누르면 구매 팁과 주의사항이 열립니다.</p>
+        <p>에디터가 골라 본 상품입니다. 상단의 <b>사이트 갱신</b> 시각과 카드별 <b>가격 확인</b> 시각은 다를 수 있으니, 카드에 적힌 확인 시각을 기준으로 보세요.</p>
       </div>
-      <div class="picks" id="topPicks">
-        <!-- JS로 채워짐 -->
+      <div class="picks" id="topPicks" aria-live="polite">
+        <article class="pick pick--skeleton" aria-hidden="true"><span class="pick-rank">#1 추천 딜</span><div class="skel skel--thumb"></div><div class="skel skel--line"></div><div class="skel skel--line short"></div><p class="pick-reason">추천 딜을 불러오는 중입니다…</p></article>
+        <article class="pick pick--skeleton" aria-hidden="true"><span class="pick-rank">#2 추천 딜</span><div class="skel skel--thumb"></div><div class="skel skel--line"></div><div class="skel skel--line short"></div><p class="pick-reason">가격 확인일을 함께 표시합니다.</p></article>
+        <article class="pick pick--skeleton" aria-hidden="true"><span class="pick-rank">#3 추천 딜</span><div class="skel skel--thumb"></div><div class="skel skel--line"></div><div class="skel skel--line short"></div><p class="pick-reason">잠시만 기다려 주세요.</p></article>
       </div>
+      <noscript><p class="price-notice">추천 딜과 전체 딜 목록은 자바스크립트를 켜야 표시됩니다.</p></noscript>
     </section>
 
     <!-- ================= 눈여겨볼 특가 ================= -->
@@ -236,7 +239,7 @@
 
     <!-- ================= 광고: 상단 배너 ================= -->
     <div class="container">
-      <div class="ad-slot" id="adTop" data-ad-slot="TOP_BANNER" aria-label="광고"></div>
+      <div class="ad-slot" id="adTop" data-ad-slot="TOP_BANNER" aria-label="광고" hidden></div>
     </div>
 
     <!-- ================= 오늘의 핫딜·최저가 전체 ================= -->
@@ -281,6 +284,7 @@
       </div>
 
       <p class="price-notice" role="note">💡 판매처 가격이 표시 가격과 다르게 보이면 마감됐거나 옵션이 다른 딜일 수 있어요. 수량·용량과 쿠폰·카드할인 조건을 확인하세요.</p>
+      <p class="affiliate-notice" role="note"><b>제휴 고지</b> — 쿠팡 딜 링크는 쿠팡 파트너스 제휴 링크로, 구매 시 일정액의 수수료를 제공받습니다. 네이버 딜은 직링크로 수수료가 없습니다.</p>
 
       <div class="deal-grid" id="dealGrid" aria-live="polite"></div>
 
@@ -294,7 +298,7 @@
 
     <!-- ================= 광고: 하단 ================= -->
     <div class="container">
-      <div class="ad-slot" id="adBottom" data-ad-slot="BOTTOM" aria-label="광고"></div>
+      <div class="ad-slot" id="adBottom" data-ad-slot="BOTTOM" aria-label="광고" hidden></div>
     </div>
 
     <!-- ================= 가이드 / 큐레이션 ================= -->
@@ -315,7 +319,7 @@
               <li><strong>정가가 아니라 '평소가'와 비교하기</strong> — 할인율은 판매자가 적은 정가 기준이라 커 보일 수 있습니다. 카드의 '평소가·시세'와 '기록 최저가'를 함께 보고, 과거 최저가보다 비싸면 '지켜보기'로 분류합니다.</li>
               <li><strong>단위가격 계산하기</strong> — 100g당·1개당·1개입당 가격을 표시한 딜은 단위가격으로 비교하세요. 10개입이 1개입보다 비싼 경우도 있습니다.</li>
               <li><strong>쿠폰·카드 할인까지 얹기</strong> — 상품가만 보고 결제하면 손해입니다. 결제창에서 와우회원·중복쿠폰·카드 청구할인을 차례로 확인하세요.</li>
-              <li><strong>결제 직전 금액 다시 확인</strong> — 이 사이트의 가격은 가장 최근 갱신 시점 기준입니다. '딜 보러가기'로 이동한 판매처 상품 페이지에서 최종 결제 금액과 옵션을 반드시 확인하세요.</li>
+              <li><strong>결제 직전 금액 다시 확인</strong> — 각 카드의 가격은 카드에 적힌 '가격 확인' 시점 기준입니다. 상단의 '사이트 갱신' 시각과 다를 수 있습니다. '딜 보러가기'로 이동한 판매처 상품 페이지에서 최종 결제 금액과 옵션을 반드시 확인하세요.</li>
             </ol>
             <div class="example">예: 정가 16,500원 → <b>9,970원(40% 할인)</b>이어도 과거 최저가가 4,900원이었다면 '지켜보기' 배지가 붙습니다. 할인율만 보고 사지 않는 것이 핵심입니다.</div>
           </article>
@@ -446,7 +450,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> 가격레이더 (Price Radar). 본 사이트는 판매자가 아니며 모든 거래는 판매처에서 이루어집니다.</span>
-        <span id="footerUpdated">데이터 기준: 2027.01.01 00:55 업데이트</span>
+        <span id="footerUpdated">사이트 갱신 시각을 불러오는 중 · 카드별 가격 확인일은 각 카드에 표시</span>
       </div>
     </div>
   </footer>
@@ -460,6 +464,6 @@
 
   <script src="config.js"></script>
   <script src="assets/common.js?v=20270101-2"></script>
-  <script src="assets/app.js?v=20270101-2"></script>
+  <script src="assets/app.js?v=20270101-3"></script>
 </body>
 </html>

@@ -2,12 +2,12 @@
   "meta": {
     "site": "가격레이더",
     "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-01T11:02:00+09:00",
+    "updatedAt": "2027-01-01T12:02:00+09:00",
     "dateLabel": "2027년 1월 1일 금요일",
     "dataType": "snapshot",
     "dataNotice": "이 데이터는 2027-01-01 새벽(KST) 기준 싼타임·폴센트·커뮤니티 핫딜 공개 정보를 후보로 확인하고, 가격레이더용으로 새로 정리한 스냅샷입니다. 쿠팡 딜은 파트너스 링크, 네이버 딜은 직링크(수수료 없음)로 연결되며, 가격·재고·쿠폰은 수시로 바뀔 수 있으니 결제 전 판매처에서 최종 금액을 꼭 확인하세요. 각 딜 설명에 가격 확인 시점을 적었습니다.",
     "currency": "KRW",
-    "totalDeals": 66,
+    "totalDeals": 67,
     "sources": [
       {
         "name": "싼타임 핫딜 (네이버 최저가 비교)",
@@ -64,6 +64,48 @@
     }
   ],
   "deals": [
+    {
+      "id": "comet-original-baby-wipes-100x10",
+      "name": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩",
+      "spec": "100매 × 10팩 · 캡형 · 총 1,000매",
+      "brand": "코멧",
+      "category": "living-food",
+      "platform": "coupang",
+      "emoji": "🧻",
+      "price": 10890,
+      "originalPrice": 11265,
+      "discountRate": 3,
+      "priceNote": null,
+      "unitPrice": "1매당 약 11원",
+      "tags": [
+        "hot",
+        "todayPick"
+      ],
+      "deadline": null,
+      "stock": "normal",
+      "priceHistory": {
+        "direction": "down",
+        "changePct": 3.3,
+        "note": "24일 평균가 11,265원 대비 375원 ↓ · 2027-01-01 12:02 확인 10,890원 (24일 가격 기록 중 최저가와 같은 가격)",
+        "avgPrice": 11265,
+        "lowPrice": 10890
+      },
+      "url": "https://www.coupang.com/vp/products/188227098",
+      "productKey": "188227098",
+      "summary": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩(총 1,000매)이 10,890원입니다. 1매당 약 11원으로, 24일 평균가 11,265원보다 375원(약 3%) 낮고 24일 가격 기록 중 최저가와 같은 가격입니다. 가격 확인: 2027-01-01 12:02.",
+      "tips": [
+        "100매 캡형 10팩이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 11원으로 단위가격이 낮습니다."
+      ],
+      "cautions": [
+        "가격은 수시로 바뀔 수 있으니 결제 직전 금액을 확인하세요.",
+        "옵션에서 100매 10팩 구성이 맞는지 확인하세요."
+      ],
+      "compare": "24일 평균가 11,265원 대비 375원(약 3%) 저렴하고, 24일 기록 중 최저가와 같은 가격입니다.",
+      "score": 84,
+      "addedAt": "2027-01-01",
+      "shippingFee": 0,
+      "popularity": "쿠팡 출산/유아동 인기 13위 · 구매평 약 49만 건"
+    },
     {
       "id": "vitalplant-rollpan-new-original-gray-25cm",
       "name": "바이탈플랜트 인덕션 롤팬 뉴오리지널 그레이 25cm",

@@ -902,3 +902,10 @@ html{scroll-padding-top:calc(var(--header-h) + var(--tabs-h) + 12px)}
 .skel--line.short { width: 55%; }
 @keyframes skel-pulse { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+/* 오늘 기준 요약 + 모바일 터치 보강 */
+.today-strip{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.today-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:13.5px;font-weight:700}
+button.today-chip{cursor:pointer}
+.today-chip--warn{background:var(--warn-soft)}
+@media(max-width:600px){.today-chip{flex:1 1 100%;justify-content:center;font-size:14px}.btn-sm{min-height:44px;padding:10px 14px;font-size:14px}.chip{min-height:40px}.quick label{min-height:44px}.sister-tab{height:38px;font-size:13.5px}}

@@ -251,7 +251,7 @@
     return (!$('#under10').checked || payable(d) <= 10000) &&
       (!$('#freeOnly').checked || shipping(d) === 0) &&
       (!$('#lowOnly').checked || isAllTimeLow(d)) &&
-      (!$('#todayOnly').checked || st.key === 'today');
+      (!$('#todayOnly').checked || (!st.ended && st.endedAt - Date.now() <= 86400000));
   }
 
 
@@ -579,7 +579,7 @@
   function renderPicks() {
     var wrap = $('#topPicks');
     if (!wrap) return;
-    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d); });
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && checkedAgeDays(d) <= 2; });
     var byScore = function (a, b) { return ((b.score || 0) - (a.score || 0)) || (checkedAgeDays(a) - checkedAgeDays(b)); };
     var picks = alive.filter(function (d) { return (d.tags || []).indexOf('todayPick') !== -1; }).sort(byScore).slice(0, 3);
     if (picks.length < 3) {
@@ -624,7 +624,7 @@
     var wrap = $('#popularList');
     var section = $('#popularSection');
     if (!wrap || !section) return;
-    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d); });
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && checkedAgeDays(d) <= 2; });
     var hasCount = alive.some(function (d) { return purchaseCountOf(d) > 0; });
     var hasPop = alive.some(function (d) { return popularityOf(d) > 0; });
     var list;
@@ -679,6 +679,40 @@
         '</div>' +
       '</article></li>';
     }).join('');
+  }
+
+  /* ---------- 오늘 기준 요약 (첫 화면) ---------- */
+  function renderTodayStrip() {
+    var wrap = $('#todayStrip');
+    if (!wrap) return;
+    var now = Date.now();
+    var today = formatUpdated(now).slice(0, 10);
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended; });
+    var soon = alive.filter(function (d) { return getStatus(d).endedAt - now <= 86400000; }).length;
+    var checkedToday = alive.filter(function (d) { return formatUpdated(checkedAtOf(d)).slice(0, 10) === today; }).length;
+    var stale = alive.filter(function (d) { return checkedAgeDays(d) > 2; }).length;
+    wrap.innerHTML =
+      '<button type="button" class="today-chip" id="todaySoon">⏰ 24시간 내 마감 <b>' + soon + '개</b></button>' +
+      '<span class="today-chip">✅ 오늘 가격 확인 <b>' + checkedToday + '개</b></span>' +
+      '<span class="today-chip today-chip--warn">⚠️ 재확인 필요(확인 2일 초과) <b>' + stale + '개</b> · 추천에서 제외</span>';
+    var btn = $('#todaySoon');
+    if (btn) btn.addEventListener('click', function () {
+      var box = $('#todayOnly'); if (box) box.checked = true;
+      render();
+      var sec = $('#deals'); if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  function shareSite() {
+    var url = location.origin + location.pathname;
+    var text = '가격레이더 — 오늘의 쿠팡·네이버 핫딜·최저가';
+    if (navigator.share) {
+      navigator.share({ title: text, text: text, url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        PR.copyText(url).then(function (ok) { PR.toast(ok === false ? '복사하지 못했습니다.' : '링크가 복사되었습니다'); });
+      });
+      return;
+    }
+    PR.copyText(url).then(function (ok) { PR.toast(ok === false ? '복사하지 못했습니다.' : '링크가 복사되었습니다'); });
   }
 
   /* ---------- 렌더: 통계 ---------- */
@@ -752,8 +786,10 @@
       if (sort === 'discount') return ((shipping(db) ? 0 : db.discountRate || 0) - (shipping(da) ? 0 : da.discountRate || 0)) || ((db.score || 0) - (da.score || 0));
       if (sort === 'priceAsc') return (payable(da) - payable(db)) || ((db.score || 0) - (da.score || 0));
       if (sort === 'priceDesc') return (payable(db) - payable(da)) || ((db.score || 0) - (da.score || 0));
-      // recommend
-      return ((db.score || 0) - (da.score || 0)) || ((db.discountRate || 0) - (da.discountRate || 0));
+      // recommend: 확인일 2일 초과(재확인 필요) 딜은 뒤로 보낸다
+      var sa = (da.score || 0) - (checkedAgeDays(da) > 2 ? 100 : 0);
+      var sb = (db.score || 0) - (checkedAgeDays(db) > 2 ? 100 : 0);
+      return (sb - sa) || ((db.discountRate || 0) - (da.discountRate || 0));
     });
 
     return list.map(function (x) { return x.d; });
@@ -1042,6 +1078,7 @@
   }
 
   function bindEvents() {
+    var shareBtn = $('#shareSite'); if (shareBtn) shareBtn.addEventListener('click', shareSite);
     $('#myGoals').addEventListener('click', function () { personalView('goals'); });
     $('#myRecent').addEventListener('click', function () { personalView('recent'); });
     $('.quick').addEventListener('change', render);
@@ -1239,7 +1276,7 @@
       var today = formatUpdated(Date.now()).slice(0,10);
       if (day !== today || expired !== next()) {
         expired = next(); day = today;
-        renderStats(); renderPicks(); renderPopular(); render();
+        renderTodayStrip(); renderStats(); renderPicks(); renderPopular(); render();
         if (state.modalId) {
           var previousFocus = state.lastFocused;
           openModal(state.modalId, {fromUrl:true});
@@ -1247,6 +1284,7 @@
         }
       }
     }, 30000);
+    renderTodayStrip();
     renderStats();
     renderPicks();
     renderPopular();

@@ -37,6 +37,8 @@ for (const d of data.deals) {
   assert(points.every(([t,v],i)=>v>0 && (!i || Date.parse(t)>Date.parse(points[i-1][0]))));
   if ('shippingFee' in d) assert(Number.isSafeInteger(d.shippingFee) && d.shippingFee>=0);
   assert(Number.isSafeInteger(d.price) && d.price>0);
+  assert(d.priceNote && d.checkedAt && 'deadline' in d, d.id+' priceNote/checkedAt/deadline missing');
+  assert(!d.deadline || Date.parse(d.deadline)>Date.now(), d.id+' expired deadline kept');
   assert.equal(new URL(api.resolveUrl(d)).protocol,'https:');
   const card = api.cardHTML(d), modal = api.modalHTML(d);
   assert(!/NaN|undefined|config\.js/.test(card+modal),d.id);
@@ -49,7 +51,7 @@ for (const d of data.deals) {
 for (const [flag,predicate] of Object.entries({
   under10:d=>d.price+(d.shippingFee||0)<=10000,
   freeOnly:d=>d.shippingFee===0,
-  todayOnly:d=>api.getStatus(d).key==='today',
+  todayOnly:d=>{const st=api.getStatus(d);return !st.ended && st.endedAt-Date.now()<=86400000;},
   lowOnly:d=>api.isAllTimeLow(d)
 })) {
   flags['#'+flag] = true;

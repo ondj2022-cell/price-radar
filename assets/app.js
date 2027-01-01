@@ -73,7 +73,7 @@
     allTimeLow: { label: '기록 최저가', badge: 'badge-tag--allTimeLow', ribbon: '🔥 기록 최저가', ribbonCls: 'ribbon' },
     hot: { label: '핫딜', badge: 'badge-tag--hot', ribbon: '오늘의 핫딜', ribbonCls: 'ribbon ribbon--hot' },
     todayPick: { label: '오늘의 픽', badge: 'badge-tag--todayPick', ribbon: '오늘의 픽', ribbonCls: 'ribbon ribbon--pick' },
-    watch: { label: '지켜보기', badge: 'badge-tag--watch', ribbon: '지켜보기', ribbonCls: 'ribbon ribbon--watch' },
+    watch: { label: '할인 중', badge: 'badge-tag--watch', ribbon: '할인 중', ribbonCls: 'ribbon ribbon--watch' },
     tip: { label: '절약 팁', badge: 'badge-tag--tip', ribbon: '절약 팁', ribbonCls: 'ribbon ribbon--tip' },
     coupon: { label: '쿠폰 중복', badge: 'badge-tag--coupon', ribbon: '쿠폰 중복', ribbonCls: 'ribbon ribbon--pick' }
   };
@@ -189,11 +189,28 @@
       .trim();
   }
   function condition(d) {
-    var note = cleanText(d.priceNote || '');
-    if (!note && /와우/.test(d.summary)) note = /쿠폰/.test(d.summary) ? '와우회원 쿠폰 적용가' : '와우회원가';
-    if (!note && /쿠폰/.test(d.summary)) note = '쿠폰 적용가';
+    var note = cleanText(d.priceNote || '').split(' · ').map(function (part) {
+      part = part.trim()
+        .replace(/회원 등급별 금액 상이 가능/g, '회원 등급별 가격')
+        .replace(/색상 옵션별 가격 상이/g, '색상 옵션별 가격')
+        .replace(/모델·색상 옵션별 가격 상이/g, '모델·색상 옵션별 가격')
+        .replace(/로켓배송 옵션 확인/g, '로켓배송 옵션')
+        .replace(/,?\s*무료배송 표기 없음/g, '')
+        .trim();
+      if (!part) return '';
+      if (part === '배송비 결제 전 확인' || part === '배송비 확인') return '상품가 기준';
+      if (part === '기한 결제 전 확인' || part === '배송 기간 결제 전 확인') return '';
+      return part;
+    }).filter(Boolean).join(' · ');
+    if (!note && /와우/.test(d.summary || '')) note = /쿠폰/.test(d.summary || '') ? '와우회원 쿠폰 적용가' : '와우회원가';
+    if (!note && /쿠폰/.test(d.summary || '')) note = '쿠폰 적용가';
     if (shipping(d) > 0) return '상품 ' + won(d.price) + ' + 배송 ' + won(shipping(d)) + (note ? ' · ' + note : '');
-    return note || (shipping(d) === 0 ? '무료배송' : '');
+    if (shipping(d) === 0 && note.indexOf('무료배송') === -1) note = note ? note + ' · 무료배송' : '무료배송';
+    return note;
+  }
+  function popularityLabel(d) {
+    var pop = String(d.popularity || '').trim();
+    return pop && !/^\d+(\.\d+)?$/.test(pop) ? pop : '';
   }
   function usualDrop(d) {
     var avg = Number((d.priceHistory || {}).avgPrice);
@@ -211,11 +228,15 @@
     return saveAmount(d);
   }
   function dealLabel(d) {
-    if (shipping(d)) return '배송비 포함';
     var drop = usualDrop(d);
     if (drop >= 5) return '평소보다 ' + drop + '% 저렴';
-    if (avgDiffers(d)) return '오늘 확인한 특가';
-    return d.discountRate > 0 && d.originalPrice > d.price ? d.discountRate + '% 할인' : '오늘 확인한 특가';
+    var wow = /와우(?:회원)?(?:할인)?가\s*([\d,]+)원/.exec(d.priceNote || '');
+    if (wow && Number(wow[1].replace(/,/g, '')) < d.price) return '와우회원 ' + wow[1] + '원';
+    if (avgDiffers(d)) return d.unitPrice || '오늘 확인한 특가';
+    if (d.discountRate > 0 && d.originalPrice > d.price) return d.discountRate + '% 할인';
+    if (d.unitPrice) return d.unitPrice;
+    if (shipping(d) === 0) return '무료배송 특가';
+    return '오늘 확인한 특가';
   }
   function showHistory(d) {
     var item = archive[d.id];
@@ -340,12 +361,26 @@
   }
 
   function primaryTag(d) {
-    if (!comparable(d)) return null;
-    if (isAllTimeLow(d)) return 'allTimeLow';
+    if (isAllTimeLow(d) && comparable(d)) return 'allTimeLow';
     for (var i = 0; i < TAG_ORDER.length; i++) {
-      if (d.tags && d.tags.indexOf(TAG_ORDER[i]) !== -1) return TAG_ORDER[i];
+      var t = TAG_ORDER[i];
+      if (t === 'allTimeLow') continue;
+      if (d.tags && d.tags.indexOf(t) !== -1) {
+        if (t === 'watch' && !(d.discountRate >= 10 && d.originalPrice > d.price)) continue;
+        return t;
+      }
     }
     return null;
+  }
+  function tagLabel(d, t) {
+    if (t === 'allTimeLow') return lowLabel(d);
+    if (t === 'watch') return d.discountRate >= 10 && d.originalPrice > d.price ? d.discountRate + '% 할인 중' : '';
+    return TAG_META[t] ? TAG_META[t].label : t;
+  }
+  function tagRibbon(d, t) {
+    if (t === 'allTimeLow') return TAG_META[t].ribbon;
+    if (t === 'watch') return d.discountRate >= 10 && d.originalPrice > d.price ? d.discountRate + '% 할인 중' : '';
+    return TAG_META[t] ? TAG_META[t].ribbon : '';
   }
 
   /* productKey가 비어 있어도 상품 직링크(/vp/products/숫자)에서 자동 추출한다.
@@ -607,12 +642,10 @@
 
   /* ---------- 렌더: 카드 ---------- */
   function tagsBadges(d, exclude) {
-    if (!comparable(d)) return '';
-    var html = (d.tags || []).filter(function (t) { return t !== exclude && TAG_META[t]; })
-      .map(function (t) { return '<span class="badge ' + TAG_META[t].badge + '">' + esc(t === 'allTimeLow' ? lowLabel(d) : TAG_META[t].label) + '</span>'; })
+    var html = (d.tags || []).filter(function (t) { return t !== exclude && TAG_META[t] && tagLabel(d, t) && (t !== 'allTimeLow' || comparable(d)); })
+      .map(function (t) { return '<span class="badge ' + TAG_META[t].badge + '">' + esc(tagLabel(d, t)) + '</span>'; })
       .join('');
-    // 필드로만 기록 최저가가 표시된 딜도 배지가 보이게 한다 (리본과 중복되는 카드 상단에서는 exclude로 걸러짐)
-    if (exclude !== 'allTimeLow' && isAllTimeLow(d) && (d.tags || []).indexOf('allTimeLow') === -1) {
+    if (exclude !== 'allTimeLow' && isAllTimeLow(d) && comparable(d) && (d.tags || []).indexOf('allTimeLow') === -1) {
       html = '<span class="badge badge-tag--allTimeLow">' + esc(lowLabel(d)) + '</span>' + html;
     }
     return html;
@@ -755,7 +788,7 @@
     var minis = '';
     if (goals.has(d.id)) minis += '<span class="mini mini--down">' + (reached(d) ? '목표가 도달' : '목표 ' + won(goals.get(d.id))) + '</span>';
     if (checkedLabel(d)) minis += '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>';
-    if (d.unitPrice) minis += '<span class="mini mini--unit">' + esc(d.unitPrice) + '</span>';
+    if (d.unitPrice && dealLabel(d) !== d.unitPrice) minis += '<span class="mini mini--unit">' + esc(d.unitPrice) + '</span>';
     if (typeof d.popularity === 'string' && d.popularity) minis += '<span class="mini mini--pop">⭐ ' + esc(d.popularity) + '</span>';
     minis += statusMini(st);
 
@@ -776,7 +809,7 @@
         '<button type="button" class="bookmark-btn js-bookmark' + (isBm ? ' is-on' : '') + '" data-id="' + esc(d.id) + '" aria-pressed="' + isBm + '" aria-label="' + (isBm ? '찜 해제' : '찜하기') + '" title="' + (isBm ? '찜 해제' : '찜하기') + '">' + I.heartLine + I.heartFill + '</button>' +
         '<div class="card-thumb" data-cat="' + esc(d.category) + '">' +
           artwork(d) +
-          (tm ? '<span class="' + tm.ribbonCls + '">' + esc(ptag === 'allTimeLow' ? lowLabel(d) : tm.ribbon) + '</span>' : '') +
+          (tm && tagRibbon(d, ptag) ? '<span class="' + tm.ribbonCls + '">' + esc(tagRibbon(d, ptag)) + '</span>' : '') +
         '</div>' +
         '<h3 class="card-title">' + esc(d.name) + '</h3>' +
         '<p class="card-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + '</p>' +
@@ -787,7 +820,7 @@
         '<div class="mini-row">' + minis + '</div>' +
         '<div class="card-actions">' +
           '<button type="button" class="btn btn-sm btn-outline btn-icon js-share" data-id="' + esc(d.id) + '" aria-label="링크 공유" title="링크 공유">' + I.share + '</button>' +
-          '<a class="btn btn-sm btn-hot js-go" href="' + esc(url) + '" target="_blank" rel="' + relOf(d) + '" data-id="' + esc(d.id) + '">딜 보러가기 ' + I.arrow + '</a>' +
+          '<a class="btn btn-sm btn-hot js-go" href="' + esc(url) + '" target="_blank" rel="' + relOf(d) + '" data-id="' + esc(d.id) + '">' + esc(plat.label) + '에서 가격 보기 ' + I.arrow + '</a>' +
         '</div>' +
       '</article>';
   }
@@ -796,7 +829,7 @@
   function renderPicks() {
     var wrap = $('#topPicks');
     if (!wrap) return;
-    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && checkedAgeDays(d) <= 2; });
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && (comparable(d) || d.unitPrice || popularityLabel(d)) && checkedAgeDays(d) <= 2; });
     var picks = pickDeals(alive);
     wrap.closest('section').hidden = !picks.length;
     wrap.innerHTML = picks.map(function (d, i) {
@@ -807,7 +840,7 @@
         '<div class="pick-top">' +
           '<span class="pick-thumb" data-cat="' + esc(d.category) + '" aria-hidden="true">' + artwork(d) + '</span>' +
           '<div><span class="badge badge-platform" style="--plat: var(--' + esc(d.platform) + ')">' + esc(plat.label) + '</span>' +
-          (d.originalPrice ? ' <span class="pick-disc">' + dealLabel(d) + '</span>' : '') +
+          ' <span class="pick-disc">' + esc(dealLabel(d)) + '</span>' +
           '<div class="pick-spec">' + esc(d.brand) + ' · ' + esc(d.spec) + '</div></div>' +
         '</div>' +
         '<h3 class="pick-name">' + esc(d.name) + '</h3>' +
@@ -824,7 +857,7 @@
         '<div class="pick-foot">' +
           statusMini(st) +
           (checkedLabel(d) ? '<span class="mini mini--checked">' + esc(checkedLabel(d)) + '</span>' : '') +
-          '<span class="pick-more">자세히 보기 →</span>' +
+          '<span class="pick-more">왜 싼지 보기 →</span>' +
         '</div>' +
       '</article>';
     }).join('');
@@ -852,7 +885,7 @@
         '</div>' +
       '</div>' +
       '<div class="popular-price">' +
-        (d.originalPrice ? '<span class="popular-disc">' + dealLabel(d) + '</span>' : '') +
+        '<span class="popular-disc">' + esc(dealLabel(d)) + '</span>' +
         '<span class="popular-now">' + won(payable(d)) + '</span>' +
         (!shipping(d) && d.originalPrice ? '<s class="popular-orig">' + won(d.originalPrice) + '</s>' : '') +
       '</div>' +
@@ -863,7 +896,7 @@
     var wrap = $('#popularList');
     var section = $('#popularSection');
     if (!wrap || !section) return;
-    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && comparable(d) && checkedAgeDays(d) <= 2; });
+    var alive = state.deals.filter(function (d) { return !getStatus(d).ended && (comparable(d) || d.unitPrice || popularityLabel(d)) && checkedAgeDays(d) <= 2; });
     var pickIds = pickDeals(alive).map(function (d) { return d.id; });
     var list = alive.filter(function (d) { return pickIds.indexOf(d.id) === -1; })
       .sort(byPriority).slice(0, 6);
@@ -985,7 +1018,7 @@
   function haystack(d) {
     var cat = state.catById[d.category] || {};
     var plat = state.platById[d.platform] || {};
-    var tagWords = (comparable(d) ? d.tags || [] : []).map(function (t) { return TAG_META[t] ? TAG_META[t].label : t; }).join(' ');
+    var tagWords = (d.tags || []).map(function (t) { return tagLabel(d, t); }).join(' ');
     return [d.name, d.spec, d.brand, cat.label, GROUP_META[priorityGroup(d)].label, plat.label, plat.short || '', d.summary, condition(d), d.unitPrice || '', tagWords, isAllTimeLow(d) ? lowLabel(d) + ' 역대 최저가' : ''].join(' ').toLowerCase();
   }
 
@@ -1219,7 +1252,7 @@
             '<span class="basis">' + dealLabel(d) + '</span>' +
             '<span class="pp-price">' + won(payable(d)) + '</span>' +
             (save > 0 && !shipping(d) ? '<s class="pp-orig">' + won(d.originalPrice) + '</s>' : '') +
-            (save > 0 && !shipping(d) ? '<span class="pp-save">' + won(save) + ' 절약</span>' : '') +
+            (save > 0 && !shipping(d) ? '<span class="pp-save">' + won(save) + ' 아껴요</span>' : '') +
             (condition(d) ? '<span class="price-note">' + esc(condition(d)) + '</span>' : '') +
           '</div>' +
           (d.unitPrice ? '<div class="unit-price">단위가격 · ' + esc(d.unitPrice) + '</div>' : '') +
@@ -1232,17 +1265,17 @@
         '<div class="modal-section"><h4>✅ 구매 팁 체크포인트</h4><ul class="tip-list">' +
           (d.tips || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
         '</ul></div>' +
-        '<div class="modal-section"><h4>⚠️ 주의사항</h4><ul class="caution-list">' +
+        '<div class="modal-section"><h4>📌 사기 전 체크</h4><ul class="caution-list">' +
           (d.cautions || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
         '</ul></div>' +
-        '<div class="modal-section"><h4>📊 유사 가격 비교 메모</h4><div class="compare-box">' + esc(cleanText(d.compare || '')) + '</div></div>' +
+        (cleanText(d.compare || '') ? '<div class="modal-section"><h4>📊 가격 포인트</h4><div class="compare-box">' + esc(cleanText(d.compare)) + '</div></div>' : '') +
         cpModalBoxHTML(d) +
         (CFG.ADSENSE_CLIENT_ID && (CFG.ADSENSE_SLOTS || {}).DETAIL ? '<div class="modal-section ad-slot" data-ad-slot="DETAIL" aria-label="광고"></div>' : '') +
         reportLink(d) + '<p class="modal-meta">사이트 갱신: ' + esc(formatUpdated(state.data.meta.updatedAt)) + ' · ' + esc(checkedLabel(d)) + ' · ' + esc(cleanText(state.data.meta.dataNotice || '')) + '</p>' +
       '</div>' +
       '<div class="modal-foot">' +
         '<div class="mf-actions">' +
-          '<a class="btn btn-primary js-go" href="' + esc(url) + '" target="_blank" rel="' + relOf(d) + '" data-id="' + esc(d.id) + '">딜 보러가기 ' + I.arrow + '</a>' +
+          '<a class="btn btn-primary js-go" href="' + esc(url) + '" target="_blank" rel="' + relOf(d) + '" data-id="' + esc(d.id) + '">' + esc(plat.label) + '에서 가격 보기 ' + I.arrow + '</a>' +
           '<button type="button" class="btn btn-outline btn-icon js-share" data-id="' + esc(d.id) + '" aria-label="링크 공유" title="링크 공유">' + I.shareFill + '</button>' +
           '<button type="button" class="btn btn-outline btn-icon' + (isBm ? ' is-on' : '') + '" id="modalBookmark" data-id="' + esc(d.id) + '" aria-pressed="' + isBm + '" aria-label="' + (isBm ? '찜 해제' : '찜하기') + '">' + (isBm ? I.heartFill.replace('class="ico-fill"', '') : I.heartLine.replace('class="ico-line"', '')) + '</button>' +
         '</div>' +

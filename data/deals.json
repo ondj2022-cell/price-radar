@@ -1,1002 +1,960 @@
 {
-  "meta": {
-    "site": "가격레이더",
-    "title": "오늘의 핫딜·최저가 스냅샷",
-    "updatedAt": "2027-01-02T19:10:00+09:00",
-    "dateLabel": "2027년 1월 2일 토요일",
-    "dataType": "snapshot",
-    "dataNotice": "모든 카드는 최근 갱신에서 가격을 다시 확인한 딜만 표시합니다. 각 카드에 가격 확인 시각과 와우·쿠폰·배송 조건을 함께 표시합니다. 쿠팡 딜은 파트너스 제휴 링크(구매 시 수수료 제공), 네이버 딜은 직링크(수수료 없음)로 연결됩니다. 가격은 판매처에서 달라질 수 있으니 구매 화면의 최종 금액을 확인하세요.",
-    "currency": "KRW",
-    "totalDeals": 22,
-    "sources": [
-      {
-        "name": "싼타임 핫딜 (네이버 최저가 비교)",
-        "url": "https://ssantime.com/"
-      },
-      {
-        "name": "폴센트 가격 추적",
-        "url": "https://fallcent.com/"
-      },
-      {
-        "name": "싸이렌 가격 추적",
-        "url": "https://ssairen.com/"
-      },
-      {
-        "name": "핫딜온 가격 추적",
-        "url": "https://hotdealon.co.kr/"
-      }
-    ]
-  },
-  "categories": [
-    {
-      "id": "all",
-      "label": "전체",
-      "emoji": "📡"
-    },
-    {
-      "id": "electronics",
-      "label": "가전·디지털",
-      "emoji": "💻"
-    },
-    {
-      "id": "living-food",
-      "label": "생필품·식품",
-      "emoji": "🛒"
-    },
-    {
-      "id": "beauty-health",
-      "label": "뷰티·건강",
-      "emoji": "💚"
-    },
-    {
-      "id": "fashion-life",
-      "label": "패션·생활",
-      "emoji": "🧦"
-    }
-  ],
-  "platforms": [
-    {
-      "id": "all",
-      "label": "전체",
-      "short": "전체"
-    },
-    {
-      "id": "coupang",
-      "label": "쿠팡",
-      "short": "쿠팡"
-    },
-    {
-      "id": "naver",
-      "label": "네이버",
-      "short": "네이버"
-    }
-  ],
-  "deals": [
-    {
-      "id": "smile-mini-hotpack-40",
-      "name": "스마일 미니 핫팩 어린이 휴대용 귀여운 손난로 40개",
-      "spec": "미니 핫팩 · 40개",
-      "brand": "스마일",
-      "category": "fashion-life",
-      "platform": "coupang",
-      "emoji": "🔥",
-      "price": 12110,
-      "originalPrice": 13110,
-      "discountRate": 8,
-      "priceNote": "로켓배송 · 평소 13,110원",
-      "unitPrice": "1개당 약 303원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "겨울 핫팩 인기 상품",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 7.6,
-        "note": "20일 기록 중 최저 12,110원 · 평소 13,110원보다 1,000원(약 8%) ↓ · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 12,110원)",
-        "avgPrice": 13110,
-        "lowPrice": 12110
-      },
-      "url": "https://www.coupang.com/vp/products/8471556436",
-      "productKey": "8471556436",
-      "summary": "스마일 미니 핫팩 40개가 12,110원입니다. 1개당 약 303원으로 평소 13,110원보다 약 8% 낮고 20일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 12,110원).",
-      "tips": [
-        "아이 손에 맞는 미니 사이즈라 등하교·외출용으로 나눠 쓰기 좋습니다."
-      ],
-      "cautions": [
-        "피부에 오래 직접 닿으면 저온화상 위험이 있어 주의하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 40개 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "평소 가격 13,110원 대비 1,000원(약 8%) 저렴합니다.",
-      "score": 80,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "myhot-pocket-hotpack-90g-20",
-      "name": "다봉산업 국내생산 마이핫 주머니난로 핫팩 90g 20개",
-      "spec": "90g × 20개 · 주머니난로형",
-      "brand": "마이핫",
-      "category": "fashion-life",
-      "platform": "coupang",
-      "emoji": "🔥",
-      "price": 8060,
-      "originalPrice": 8220,
-      "discountRate": 2,
-      "priceNote": "로켓배송 · 핫팩 단위가격 1위 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1개당 403원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "핫팩 7종 중 1개당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 1.9,
-        "note": "9일 기록 중 최저 8,060원 · 9일 평균 8,220원보다 160원(약 2%) ↓ · 최고 기록 9,500원 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 8,060원)",
-        "avgPrice": 8220,
-        "lowPrice": 8060
-      },
-      "url": "https://www.coupang.com/vp/products/9692275726",
-      "productKey": "9692275726",
-      "summary": "다봉산업 국내생산 마이핫 주머니난로 핫팩 90g 20개가 8,060원입니다. 1개당 403원으로 비교한 핫팩 7종 중 단위가격이 가장 낮고, 9일 평균 8,220원보다 약 2% 낮습니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 8,060원).",
-      "tips": [
-        "90g 주머니형이라 출퇴근·등하교 때 주머니에 넣고 쓰기 좋습니다."
-      ],
-      "cautions": [
-        "피부에 오래 직접 닿으면 저온화상 위험이 있어 주의하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 90g 20개 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "핫팩 7종 중 1개당 403원으로 가장 낮고, 다음으로 싼 핫팩은 1개당 429원입니다.",
-      "score": 83,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "atex-silicone-draft-tape-45mm-5m",
-      "name": "아텍스 실리콘 외풍차단 문풍지 테이프 반투명 45mm x 5m",
-      "spec": "문풍지 테이프 · 45mm x 5m",
-      "brand": "아텍스",
-      "category": "living-food",
-      "emoji": "🪟",
-      "price": 3000,
-      "originalPrice": 3810,
-      "discountRate": 21,
-      "priceNote": "로켓배송 · 19일 평균 3,810원 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1m당 600원",
-      "tags": [
-        "hot",
-        "todayPick",
-        "allTimeLow"
-      ],
-      "popularity": "겨울 외풍차단 문풍지 · 19일 기록 중 최저",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 21.3,
-        "note": "19일 기록 중 최저 3,000원 · 19일 평균 3,810원보다 810원(약 21%) ↓ · 1월 1일 5,000원에서 인하 후 유지 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 3,000원)",
-        "avgPrice": 3810,
-        "lowPrice": 3000
-      },
-      "productKey": "9287063502",
-      "summary": "아텍스 실리콘 외풍차단 문풍지 테이프 45mm x 5m가 3,000원입니다. 1m당 600원으로 19일 평균 3,810원보다 약 21% 낮고, 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 3,000원).",
-      "tips": [
-        "창문·문 틈새 외풍을 막는 겨울철 소모품이라, 붙일 길이부터 재고 주문하면 남는 양을 줄일 수 있습니다."
-      ],
-      "cautions": [
-        "붙일 면의 먼지와 물기를 닦은 뒤 붙여야 접착이 오래갑니다.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 45mm x 5m 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "19일 평균 가격 3,810원 대비 810원(약 21%) 저렴합니다.",
-      "score": 83,
-      "platform": "coupang",
-      "deadline": null,
-      "stock": "normal",
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00",
-      "url": "https://www.coupang.com/vp/products/9287063502"
-    },
-    {
-      "id": "snuggle-huggable-cotton-softener-4l",
-      "name": "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 본품 4L 1개",
-      "spec": "섬유유연제 · 4L · 1개",
-      "brand": "스너글",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧺",
-      "price": 12890,
-      "originalPrice": 16221,
-      "discountRate": 21,
-      "priceNote": "쿠팡 골드박스 · 와우회원가 12,890원(일반가 14,650원 표기) · 1/3 07:30까지 · 무료배송 표기",
-      "unitPrice": "100ml당 약 322원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": "2027-01-03T07:30:00+09:00",
-      "stock": "normal",
-      "popularity": "생활용품 골드박스 · 대용량 4L",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 20.5,
-        "note": "가격추적 평균가 16,221원보다 3,331원(약 21%) ↓ · 정가 24,900원 대비 48% 표기 · 역대최저 12,750원에 근접 · 가격 확인: 2027-01-02 19:10 (골드박스·핫딜 글 1/2 확인가 12,890원)",
-        "avgPrice": 16221,
-        "lowPrice": 12750
-      },
-      "url": "https://www.coupang.com/vp/products/1703093047",
-      "productKey": "1703093047",
-      "summary": "스너글 초고농축 섬유유연제 허거블 코튼 4L 1개가 골드박스 와우회원가 12,890원입니다. 100ml당 약 322원으로 가격추적 평균가 16,221원보다 약 21% 낮고, 역대최저 12,750원에 가깝습니다. 가격 확인: 2027-01-02 19:10 (골드박스·핫딜 글 1/2 확인가 12,890원).",
-      "tips": [
-        "4L 대용량이라 한 번 사면 오래 쓰고, 겨울철 실내 건조 빨래에 쓰기 좋습니다."
-      ],
-      "cautions": [
-        "골드박스 와우회원가입니다. 결제 화면에서 4L 1개 옵션과 최종 금액, 와우 적용 여부를 확인하세요.",
-        "용량·개수가 다른 옵션은 가격이 크게 다르니 옵션을 꼭 확인하세요."
-      ],
-      "compare": "가격추적 평균가 16,221원 대비 3,331원(약 21%) 저렴합니다.",
-      "score": 86,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "soonchang-spring-water-2l-12",
-      "name": "순창샘물 무라벨 생수 2L 12개",
-      "spec": "2L × 12개 · 총 24L · 무라벨",
-      "brand": "순창샘물",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "💧",
-      "price": 6790,
-      "originalPrice": 6800,
-      "discountRate": 0,
-      "priceNote": "로켓배송 · 쿠팡 생수 8종 중 1L당 가장 낮음 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1L당 약 282원 · 1병(2L)당 약 566원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "쿠팡 생수 단위가격 1위 (싸이렌 1/2 기준 8종 중)",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 0,
-        "note": "1/1~1/2 확인가 6,790원 유지 · 생수 8종 중 1L당 282원으로 가장 낮고 2위(408원/L)보다 약 31% 낮음 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 6,790원)",
-        "avgPrice": 6800,
-        "lowPrice": 6790
-      },
-      "url": "https://www.coupang.com/vp/products/8258156663",
-      "productKey": "8258156663",
-      "summary": "순창샘물 무라벨 생수 2L 12개(총 24L)가 6,790원입니다. 1L당 약 282원으로 쿠팡 생수 8종 중 가장 낮고, 2위 408원/L보다 약 31% 저렴합니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 6,790원).",
-      "tips": [
-        "2L 12개 묶음이라 1L당 단가가 낮아 집에서 마시는 물로 쟁여두기 좋습니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 2L 12개 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "생수 8종 중 1L당 282원으로 가장 낮습니다. 다음으로 싼 생수는 1L당 408원입니다.",
-      "score": 85,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "breezytok-sparkling-plain-500ml-20",
-      "name": "브리지톡 풀무원 스파클링 플레인 500ml 20개",
-      "spec": "500ml × 20개 · 총 10L · 플레인 탄산수",
-      "brand": "브리지톡",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🫧",
-      "price": 9500,
-      "originalPrice": 9900,
-      "discountRate": 4,
-      "priceNote": "로켓배송 · 평소 9,900원 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1L당 950원 · 1병(500ml)당 475원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "탄산수 3종 중 1L당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 4.0,
-        "note": "17일 기록 중 최저 9,500원 · 평소 9,900원보다 400원(약 4%) ↓ · 탄산수 3종 중 1L당 950원으로 가장 낮음 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 9,500원)",
-        "avgPrice": 10317,
-        "lowPrice": 9500
-      },
-      "url": "https://www.coupang.com/vp/products/6807232458",
-      "productKey": "6807232458",
-      "summary": "브리지톡 풀무원 스파클링 플레인 500ml 20개(총 10L)가 9,500원입니다. 1L당 950원으로 비교한 탄산수 3종 중 가장 낮고, 평소 9,900원보다 약 4% 낮아 17일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 9,500원).",
-      "tips": [
-        "500ml 20개 묶음이라 집·사무실에서 나눠 마시기 좋습니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 500ml 20개 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "탄산수 3종 중 1L당 950원으로 가장 낮습니다. 다음으로 싼 탄산수는 1L당 1,090원입니다.",
-      "score": 82,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "haneummiga-jeollami-rice-10kg",
-      "name": "한음미가 2026년산 햅쌀 전라미 쌀 상등급 10kg",
-      "spec": "2026년산 · 상등급 · 10kg · 1개",
-      "brand": "한음미가",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🍚",
-      "price": 31900,
-      "originalPrice": 32900,
-      "discountRate": 3,
-      "priceNote": "로켓배송 · 쌀 18종 중 1kg당 가장 낮음 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1kg당 3,190원 · 100g당 319원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "쌀 18종 중 1kg당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 3.0,
-        "note": "기록 중 최저 31,900원 · 최고 기록 32,900원보다 1,000원(약 3%) ↓ · 쌀 18종 중 1kg당 3,190원으로 가장 낮음 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 기준가 31,900원)",
-        "avgPrice": 32900,
-        "lowPrice": 31900
-      },
-      "url": "https://www.coupang.com/vp/products/8144516021",
-      "productKey": "8144516021",
-      "summary": "한음미가 2026년산 햅쌀 전라미 쌀 상등급 10kg가 31,900원입니다. 1kg당 3,190원으로 비교한 쌀 18종 중 가장 낮고, 2위 3,290원/kg보다 약 3% 저렴합니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 기준가 31,900원).",
-      "tips": [
-        "10kg 한 포라 밥을 자주 해 먹는 집에서 1kg당 단가를 낮춰 사기 좋습니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 2026년산·상등급·10kg 구성과 최종 금액, 와우·쿠폰 적용 여부를 확인하세요.",
-        "도정일과 보관 방법은 상품 표기를 확인하세요."
-      ],
-      "compare": "쌀 18종 중 1kg당 3,190원으로 가장 낮습니다. 다음으로 싼 쌀은 1kg당 3,290원입니다.",
-      "score": 85,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "domestic-albaegi-cabbage",
-      "name": "국내산 알배기",
-      "spec": "알배기배추 · 1개입",
-      "brand": "국내산",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🥬",
-      "price": 1960,
-      "originalPrice": 2480,
-      "discountRate": 21,
-      "priceNote": "로켓배송 · 평소 약 2,480원 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1개입 1,960원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "쿠팡 식품 베스트 상위권 (핫딜온 1/2 최고 3위)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 21,
-        "note": "22일 기록 중 최저 1,960원 · 평소 약 2,480원보다 약 21% ↓ · 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 09:35 확인가 1,960원, 싸이렌 1/2 확인가 1,960원)",
-        "avgPrice": 2480,
-        "lowPrice": 1960
-      },
-      "url": "https://www.coupang.com/vp/products/2233944989",
-      "productKey": "2233944989",
-      "summary": "국내산 알배기가 1,960원입니다. 평소 약 2,480원보다 약 21% 낮고 22일 기록 중 최저가이며, 쿠팡 식품 베스트 상위권에 오른 품목입니다. 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 09:35 확인가 1,960원).",
-      "compare": "평소 약 2,480원 대비 약 520원(약 21%) 저렴합니다.",
-      "score": 86,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00",
-      "tips": [
-        "쌈·겉절이·찜에 쓰기 좋은 알배기배추입니다."
-      ],
-      "cautions": [
-        "신선식품이라 중량·상태는 배송 상품 기준으로 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 구성과 최종 금액을 확인하세요."
-      ]
-    },
-    {
-      "id": "alchamcham-cho-egg-30",
-      "name": "알참참 무항생제 초란 계란 30구",
-      "spec": "초란 · 30구 · 1개",
-      "brand": "알참참",
-      "category": "living-food",
-      "emoji": "🥚",
-      "price": 8490,
-      "originalPrice": 9490,
-      "discountRate": 11,
-      "priceNote": "무료배송 · 평소 9,490원 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1구당 283원",
-      "tags": [
-        "hot",
-        "todayPick",
-        "allTimeLow"
-      ],
-      "popularity": "계란 11종 중 1구당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 10.5,
-        "note": "14일 기록 중 최저 8,490원 · 평소 9,490원보다 1,000원(약 11%) ↓ · 1월 1일 인하 후 유지 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 8,490원)",
-        "avgPrice": 9347,
-        "lowPrice": 8490
-      },
-      "productKey": "9534039401",
-      "summary": "알참참 무항생제 초란 계란 30구가 8,490원입니다. 1구당 283원으로 비교한 계란 11종 중 가장 낮고, 평소 9,490원보다 약 11% 낮아 14일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 8,490원).",
-      "tips": [
-        "초란이라 일반 특란보다 크기가 작으니, 크기보다 1구당 가격을 우선할 때 맞습니다."
-      ],
-      "cautions": [
-        "파손 보상 표기 상품입니다. 수령 후 파손 여부를 바로 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 30구 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "평소 가격 9,490원 대비 1,000원(약 11%) 저렴합니다. 다음으로 싼 계란은 1구당 305원입니다.",
-      "score": 85,
-      "platform": "coupang",
-      "deadline": null,
-      "stock": "normal",
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00",
-      "url": "https://www.coupang.com/vp/products/9534039401"
-    },
-    {
-      "id": "strawberry-castella-1kg",
-      "name": "부드럽고 촉촉한 한입 카스테라 빵 딸기맛 1박스 1kg",
-      "spec": "딸기맛 한입 카스테라 · 1박스 · 1kg",
-      "brand": "한입 카스테라",
-      "category": "living-food",
-      "emoji": "🍰",
-      "price": 12900,
-      "originalPrice": 19900,
-      "discountRate": 35,
-      "priceNote": "무료배송 · 평소 19,900원 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "100g당 1,290원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "popularity": "오늘 35% 인하 · 6일 기록 중 최저 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 35.2,
-        "note": "6일 기록 중 최저 12,900원 · 평소 19,900원보다 7,000원(약 35%) ↓ · 오늘 인하 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 12,900원)",
-        "avgPrice": 18933,
-        "lowPrice": 12900
-      },
-      "productKey": "8891676801",
-      "summary": "한입 카스테라 빵 딸기맛 1kg이 12,900원입니다. 100g당 1,290원으로 평소 19,900원보다 약 35% 낮고, 오늘 가격이 내려 6일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 12,900원).",
-      "tips": [
-        "1kg 대용량이라 나눠 먹기 좋고, 개봉 후에는 밀봉해 보관하세요."
-      ],
-      "cautions": [
-        "유통기한과 딸기맛 1kg 구성을 결제 화면에서 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 최종 금액을 확인하세요."
-      ],
-      "compare": "평소 가격 19,900원 대비 7,000원(약 35%) 저렴합니다.",
-      "score": 86,
-      "platform": "coupang",
-      "deadline": null,
-      "stock": "normal",
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00",
-      "url": "https://www.coupang.com/vp/products/8891676801"
-    },
-    {
-      "id": "samyang-fresh-gyoja-mandu-1350g",
-      "name": "삼양프레시교자만두 1350g",
-      "spec": "교자만두 · 1,350g",
-      "brand": "삼양",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🥟",
-      "price": 12170,
-      "originalPrice": 14440,
-      "discountRate": 16,
-      "priceNote": "평소 14,440원 · 오늘 인하 · 와우·쿠폰·배송 조건은 결제 화면에서 확인",
-      "unitPrice": "100g당 약 901원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "냉동만두 대용량 · 9일 기록 중 최저 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 16.0,
-        "note": "9일 기록 중 최저 12,170원 · 평소 14,440원보다 2,270원(약 16%) ↓ · 1/2 인하 · 가격 확인: 2027-01-02 19:10 (싸이렌 1/2 확인가 12,170원)",
-        "avgPrice": 14211,
-        "lowPrice": 12170
-      },
-      "url": "https://www.coupang.com/vp/products/8279397760",
-      "productKey": "8279397760",
-      "summary": "삼양프레시교자만두 1,350g이 12,170원입니다. 100g당 약 901원으로 평소 14,440원보다 약 16% 낮고, 오늘 가격이 내려 9일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 (싸이렌 1/2 확인가 12,170원).",
-      "tips": [
-        "1,350g 대용량이라 냉동실에 쟁여두고 한 끼씩 꺼내 먹기 좋습니다."
-      ],
-      "cautions": [
-        "냉동식품이라 배송 일정과 1,350g 구성을 결제 화면에서 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 최종 금액을 확인하세요."
-      ],
-      "compare": "평소 가격 14,440원 대비 2,270원(약 16%) 저렴합니다.",
-      "score": 85,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "sangwadeul-soonsugaon-nuts-30",
-      "name": "산과들에 순수가온 30입 하루견과류 선물세트",
-      "spec": "하루견과류 · 30입 선물세트",
-      "brand": "산과들에",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🥜",
-      "price": 25830,
-      "originalPrice": 30800,
-      "discountRate": 16,
-      "priceNote": "무료배송 표기 · 평소 30,800원 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1입당 861원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "설 선물 견과세트 · 12일 기록 중 최저 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 16.1,
-        "note": "12일 기록 중 최저 25,830원 · 평소 30,800원보다 4,970원(약 16%) ↓ · 1/2 인하 · 가격 확인: 2027-01-02 19:10 (싸이렌 1/2 확인가 25,830원)",
-        "avgPrice": 33160,
-        "lowPrice": 25830
-      },
-      "url": "https://www.coupang.com/vp/products/1355894135",
-      "productKey": "1355894135",
-      "summary": "산과들에 순수가온 하루견과류 30입 선물세트가 25,830원입니다. 1입당 861원으로 평소 30,800원보다 약 16% 낮고, 오늘 가격이 내려 12일 기록 중 최저가입니다. 설 선물로 미리 챙기기 좋은 가격입니다. 가격 확인: 2027-01-02 19:10 (싸이렌 1/2 확인가 25,830원).",
-      "tips": [
-        "30입 선물세트라 설 선물이나 사무실 간식으로 나눠 쓰기 좋습니다."
-      ],
-      "cautions": [
-        "견과류 알레르기가 있는 분은 구성 원재료를 결제 화면에서 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 30입 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "평소 가격 30,800원 대비 4,970원(약 16%) 저렴합니다.",
-      "score": 84,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "comet-original-baby-wipes-100x10",
-      "name": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩",
-      "spec": "100매 × 10팩 · 캡형 · 총 1,000매",
-      "brand": "코멧",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧻",
-      "price": 10890,
-      "originalPrice": 11265,
-      "discountRate": 3,
-      "priceNote": "무료배송",
-      "unitPrice": "1매당 약 11원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 3.3,
-        "note": "24일 평균가 11,265원 대비 375원 ↓ · 2027-01-02 19:10 재확인 10,890원 (24일 가격 기록 중 최저가와 같은 가격) · 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 08:35 확인가 10,890원)",
-        "avgPrice": 11265,
-        "lowPrice": 10890
-      },
-      "url": "https://www.coupang.com/vp/products/188227098",
-      "productKey": "188227098",
-      "summary": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩(총 1,000매)이 10,890원입니다. 1매당 약 11원으로, 24일 평균가 11,265원보다 375원(약 3%) 낮고 24일 가격 기록 중 최저가와 같은 가격입니다. 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 08:35 확인가 10,890원).",
-      "tips": [
-        "100매 캡형 10팩이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 11원으로 단위가격이 낮습니다."
-      ],
-      "cautions": [
-        "옵션에서 100매 10팩 구성이 맞는지 확인하세요."
-      ],
-      "compare": "24일 평균가 11,265원 대비 375원(약 3%) 저렴하고, 24일 기록 중 최저가와 같은 가격입니다.",
-      "score": 84,
-      "addedAt": "2027-01-01",
-      "shippingFee": 0,
-      "popularity": "쿠팡 출산/유아동 인기 13위 · 구매평 약 49만 건",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "thankyou-wet-wipes-100x20",
-      "name": "땡큐 물티슈 캡형 100매 20팩",
-      "spec": "100매 × 20팩 · 캡형 · 총 2,000매",
-      "brand": "땡큐",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧻",
-      "price": 13990,
-      "originalPrice": 13990,
-      "discountRate": 0,
-      "priceNote": "로켓배송 · 물티슈 단위가격 1위 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "100매당 699원 · 1매당 약 7원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "물티슈 14종 중 100매당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 0,
-        "note": "22일 기록 동안 13,990원 유지 · 물티슈 14종 중 100매당 699원으로 가장 낮고 2위(758원)보다 약 8% ↓ · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 13,990원)",
-        "avgPrice": 13990,
-        "lowPrice": 13990
-      },
-      "url": "https://www.coupang.com/vp/products/9151574357",
-      "productKey": "9151574357",
-      "summary": "땡큐 물티슈 캡형 100매 20팩(총 2,000매)이 13,990원입니다. 100매당 699원으로 비교한 물티슈 14종 중 단위가격이 가장 낮고, 2위 758원보다 약 8% 저렴합니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 13,990원).",
-      "tips": [
-        "20팩 대용량이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 7원으로 단위가격이 낮습니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 100매 20팩 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "물티슈 14종 중 100매당 699원으로 가장 낮습니다. 다음으로 싼 물티슈는 100매당 758원입니다.",
-      "score": 84,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "soom-signature-toilet-paper-30m-60",
-      "name": "숨 시그니처 화장지 4겹 30m 30개입 2개",
-      "spec": "4겹 · 30m × 60롤 · 총 1,800m",
-      "brand": "숨",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧻",
-      "price": 24990,
-      "originalPrice": 24990,
-      "discountRate": 0,
-      "priceNote": "무료배송 표기 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "10m당 138원 · 1롤당 약 417원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "화장지 6종 중 10m당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 0,
-        "note": "20일 동안 24,990원 유지 · 화장지 6종 중 10m당 138원으로 가장 낮음 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 24,990원)",
-        "avgPrice": 24990,
-        "lowPrice": 24990
-      },
-      "url": "https://www.coupang.com/vp/products/8962814859",
-      "productKey": "8962814859",
-      "summary": "숨 시그니처 화장지 4겹 30m 60롤(총 1,800m)이 24,990원입니다. 10m당 138원으로 비교한 화장지 6종 중 가장 낮습니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 24,990원).",
-      "compare": "화장지 6종 중 10m당 138원으로 가장 낮습니다.",
-      "score": 84,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00",
-      "tips": [
-        "60롤 대용량이라 자주 사기 번거로운 집에 좋습니다."
-      ],
-      "cautions": [
-        "겹수·길이가 다른 상품과 단위가격을 비교할 때는 4겹 30m 구성을 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 30개입 2개 구성과 최종 금액을 확인하세요."
-      ]
-    },
-    {
-      "id": "brondy-mini-facial-tissue-250x6",
-      "name": "브론디 미니 천연펄프 미용티슈 2겹 250매 6개",
-      "spec": "2겹 · 250매 × 6개 · 총 1,500매 · 미니 사이즈",
-      "brand": "브론디",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧻",
-      "price": 6070,
-      "originalPrice": 6070,
-      "discountRate": 0,
-      "priceNote": "로켓배송 · 미용티슈 3종 중 100매당 가장 낮음 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "100매당 약 404원 · 1개(250매)당 약 1,012원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "미용티슈 3종 중 100매당 가격 가장 낮음 (싸이렌 1/2 기준)",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 0,
-        "note": "확인 기록 동안 6,070원 유지 · 미용티슈 3종 중 100매당 404원으로 가장 낮고 2위(551원)보다 약 27% ↓ · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 기준가 6,070원)",
-        "avgPrice": 6070,
-        "lowPrice": 6070
-      },
-      "url": "https://www.coupang.com/vp/products/9609370913",
-      "productKey": "9609370913",
-      "summary": "브론디 미니 천연펄프 미용티슈 2겹 250매 6개(총 1,500매)가 6,070원입니다. 100매당 약 404원으로 비교한 미용티슈 3종 중 가장 낮고, 2위 551원보다 약 27% 저렴합니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 기준가 6,070원).",
-      "tips": [
-        "미니 사이즈라 책상·차량·화장대에 두고 쓰기 좋고, 100매당 단가가 낮습니다."
-      ],
-      "cautions": [
-        "일반 갑티슈보다 작은 미니 사이즈이니 크기를 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 250매 6개 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "미용티슈 3종 중 100매당 404원으로 가장 낮습니다. 다음으로 싼 미용티슈는 100매당 551원입니다.",
-      "score": 83,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "cleanlab-plus-clean-gloves-500",
-      "name": "크린랩 플러스 크린장갑 500개입",
-      "spec": "500개입 · 1개 · 일회용 위생장갑",
-      "brand": "크린랩",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧤",
-      "price": 10250,
-      "originalPrice": 13000,
-      "discountRate": 21,
-      "priceNote": "쿠팡 골드박스(1/2) · 로켓배송 · 어제 13,000원 대비 약 21% ↓ · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1개당 약 21원 · 100개당 2,050원",
-      "tags": [
-        "hot",
-        "todayPick",
-        "allTimeLow"
-      ],
-      "deadline": "2027-01-03T07:00:00+09:00",
-      "stock": "normal",
-      "popularity": "주방 소모품 대용량 500개입",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 21.2,
-        "note": "어제 13,000원보다 2,750원(약 21%) ↓ · 20일 기록 중 최저 10,250원 · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 10,250원)",
-        "avgPrice": 13000,
-        "lowPrice": 10250
-      },
-      "url": "https://www.coupang.com/vp/products/7871935374",
-      "productKey": "7871935374",
-      "summary": "크린랩 플러스 크린장갑 500개입이 10,250원입니다. 1개당 약 21원으로 어제 13,000원보다 2,750원(약 21%) 낮고, 20일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 확인가 10,250원).",
-      "tips": [
-        "500개입 대용량이라 요리·청소 때 자주 갈아 쓰기 좋습니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 500개입 구성과 최종 금액, 와우·쿠폰 적용 여부를 확인하세요.",
-        "개수가 다른 구성은 가격이 다르니 옵션을 확인하세요."
-      ],
-      "compare": "어제 가격 13,000원 대비 2,750원(약 21%) 저렴합니다.",
-      "score": 84,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "bullsone-compound-master-2set-150ml",
-      "name": "불스원 컴파운드 마스터 2종 150ml",
-      "spec": "굵은흠집 150ml + 미세흠집 150ml · 1세트",
-      "brand": "불스원",
-      "category": "fashion-life",
-      "platform": "coupang",
-      "emoji": "🚗",
-      "price": 6470,
-      "originalPrice": 7700,
-      "discountRate": 16,
-      "priceNote": "오늘 가격 인하 · 평소 7,700원 · 로켓배송",
-      "unitPrice": "1세트당 6,470원 · 100ml당 약 2,157원(총 300ml)",
-      "tags": [
-        "hot",
-        "todayPick",
-        "allTimeLow"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "쿠팡 자동차용품 인기 17위",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 16.0,
-        "note": "평소 7,700원보다 1,230원(약 16%) ↓ · 18일 평균 7,735원보다 약 16% 저렴 · 역대 최저 구간 · 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 04:35 확인가 6,470원)",
-        "avgPrice": 7735,
-        "lowPrice": 6470
-      },
-      "url": "https://www.coupang.com/vp/products/9092536150",
-      "productKey": "9092536150",
-      "summary": "불스원 컴파운드 마스터 2종(굵은흠집·미세흠집 각 150ml)이 6,470원입니다. 평소 7,700원보다 1,230원(약 16%) 낮고 역대 최저 구간입니다. 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 04:35 확인가 6,470원).",
-      "tips": [
-        "굵은흠집용과 미세흠집용이 각 150ml씩 들어 있어 차량 잔기스를 단계별로 관리하기 좋고, 자동차용품 인기 17위 상품입니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 2종 1세트 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "평소 가격 7,700원 대비 1,230원(약 16%) 저렴하고, 18일 평균 7,735원보다도 약 16% 낮습니다.",
-      "score": 84,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "evergrow-dog-petmilk-150ml-10",
-      "name": "에버그로 강아지 펫밀크 150ml 10개",
-      "spec": "150ml · 10개",
-      "brand": "에버그로",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🐶",
-      "price": 10600,
-      "originalPrice": 12500,
-      "discountRate": 15,
-      "priceNote": "오늘 가격 인하 · 평소 12,500원 · 로켓배송",
-      "unitPrice": "1개당 1,060원 · 100ml당 약 707원",
-      "tags": [
-        "hot",
-        "todayPick",
-        "allTimeLow"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "쿠팡 반려동물용품 인기 71위",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 15.2,
-        "note": "19일 기록 중 최저 10,600원 · 평소 12,500원보다 1,900원(약 15%) ↓ · 19일 평균 12,400원보다 약 15% 저렴 · 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 02:35 확인가 10,600원)",
-        "avgPrice": 12400,
-        "lowPrice": 10600
-      },
-      "url": "https://www.coupang.com/vp/products/8596155488",
-      "productKey": "8596155488",
-      "summary": "에버그로 강아지 펫밀크 150ml 10개가 10,600원입니다. 평소 12,500원보다 1,900원(약 15%) 낮고 1개당 1,060원이며, 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 02:35 확인가 10,600원).",
-      "tips": [
-        "150ml 10개 구성이라 1개당 1,060원으로 나눠 급여하기 좋고, 반려동물용품 인기 71위 상품입니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 10개 구성·맛 옵션과 최종 금액, 유통기한을 확인하세요."
-      ],
-      "compare": "평소 가격 12,500원 대비 1,900원(약 15%) 저렴하고, 19일 평균 12,400원보다도 약 15% 낮습니다.",
-      "score": 82,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "cuckoo-microwave-cmw-a201dw",
-      "name": "쿠쿠 전자레인지 다이얼식 20L CMW-A201DW",
-      "spec": "20L · 다이얼식 · 화이트",
-      "brand": "쿠쿠",
-      "category": "electronics",
-      "platform": "coupang",
-      "emoji": "🍚",
-      "price": 52820,
-      "originalPrice": 59900,
-      "discountRate": 12,
-      "priceNote": "상품가 기준",
-      "unitPrice": null,
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 11.8,
-        "note": "평소 판매가 59,900원 대비 7,080원 ↓ · 최근 20일 평소가 57,230원 대비 4,410원 ↓ · 2027-01-02 19:10 재확인 52,820원 (21일 기록 중 최저) · 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 07:35 확인가 52,820원)",
-        "avgPrice": 57977,
-        "lowPrice": 52820
-      },
-      "url": "https://www.coupang.com/vp/products/6784715012",
-      "productKey": "6784715012",
-      "summary": "자취·원룸에서 많이 쓰는 쿠쿠 20L 다이얼식 전자레인지가 52,820원으로 더 내려왔습니다. 평소가 59,900원 대비 약 12% 저렴하고, 최근 20일 평소가 57,230원보다도 4,410원 낮습니다. 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 07:35 확인가 52,820원).",
-      "tips": [
-        "다이얼식이라 버튼·디스플레이 고장 걱정이 적고 조작이 단순합니다.",
-        "설치 공간 가로·세로와 회전판 지름이 큰 접시와 맞는지 확인하세요."
-      ],
-      "cautions": [
-        "같은 날 더 낮은 가격 기록도 있어 가격이 자주 움직입니다. 결제 직전 금액을 다시 확인하세요.",
-        "대형 가전은 배송 후 초기 불량 확인 기한을 지키세요."
-      ],
-      "compare": "20L 다이얼식 전자레인지는 보통 6만 원 안팎입니다. 52,820원은 평소가 대비 약 12% 저렴한 구간입니다.",
-      "score": 82,
-      "addedAt": "2027-01-01",
-      "popularity": "한 달간 1만명 이상 구매",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "jambaekyi-just-creatine-1200g",
-      "name": "잠백이 저스트 크레아틴 모노 하이드레이트 1.2kg",
-      "spec": "1.2kg · 1개 · 하루 3g 기준 약 400일분",
-      "brand": "잠백이",
-      "category": "beauty-health",
-      "platform": "coupang",
-      "emoji": "💪",
-      "price": 24900,
-      "originalPrice": 29400,
-      "discountRate": 15,
-      "priceNote": "평소 29,400원 대비 약 15% ↓ · 로켓배송 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "100g당 2,075원 · 하루 3g 기준 1일분 약 62원",
-      "tags": [
-        "hot",
-        "todayPick",
-        "allTimeLow"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "쿠팡 기타 베스트 상위권 (핫딜온 1/2 최고 19위)",
-      "priceHistory": {
-        "direction": "down",
-        "changePct": 15.3,
-        "note": "평소 29,400원보다 4,500원(약 15%) ↓ · 27일 기록 중 최저 24,900원 · 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 09:35 확인가 24,900원)",
-        "avgPrice": 29400,
-        "lowPrice": 24900
-      },
-      "url": "https://www.coupang.com/vp/products/8474008747",
-      "productKey": "8474008747",
-      "summary": "잠백이 저스트 크레아틴 모노 하이드레이트 1.2kg가 24,900원입니다. 평소 29,400원보다 4,500원(약 15%) 낮고 100g당 2,075원이며, 27일 기록 중 최저가입니다. 가격 확인: 2027-01-02 19:10 재확인 (핫딜온 1/2 09:35 확인가 24,900원).",
-      "tips": [
-        "1.2kg 대용량이라 하루 3g 기준 약 400일분으로, 100g당 단가가 낮습니다."
-      ],
-      "cautions": [
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 1.2kg 구성과 최종 금액, 와우·쿠폰 적용 여부를 확인하세요.",
-        "건강기능식품 섭취 전 라벨의 섭취량과 주의사항을 확인하세요."
-      ],
-      "compare": "평소 가격 29,400원 대비 4,500원(약 15%) 저렴합니다.",
-      "score": 83,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    },
-    {
-      "id": "bubbleup-capsule-detergent-120",
-      "name": "버블업 딥 클린 초고농축 캡슐세탁세제 120개입",
-      "spec": "캡슐세제 · 120개입 · 1개",
-      "brand": "버블업",
-      "category": "living-food",
-      "platform": "coupang",
-      "emoji": "🧺",
-      "price": 6800,
-      "originalPrice": 6800,
-      "discountRate": 0,
-      "priceNote": "로켓배송 · 캡슐세제 단위가격 1위 · 와우·쿠폰 조건은 결제 화면에서 확인",
-      "unitPrice": "1개당 약 57원",
-      "tags": [
-        "hot",
-        "todayPick"
-      ],
-      "deadline": null,
-      "stock": "normal",
-      "popularity": "캡슐세제 7종 중 1개당 가격 가장 낮음 (싸이렌 1/2 기준) · 상품평 약 9,927건",
-      "priceHistory": {
-        "direction": "flat",
-        "changePct": 0,
-        "note": "10일 기록 동안 6,800원 유지 · 캡슐세제 7종 중 1개당 약 57원으로 가장 낮고 2위(87원)보다 약 35% ↓ · 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 기준가 6,800원)",
-        "avgPrice": 6800,
-        "lowPrice": 6800
-      },
-      "url": "https://www.coupang.com/vp/products/9522535018",
-      "productKey": "9522535018",
-      "summary": "버블업 딥 클린 초고농축 캡슐세탁세제 120개입이 6,800원입니다. 1개당 약 57원으로 비교한 캡슐세제 7종 중 가장 낮고, 2위 87원보다 약 35% 저렴합니다. 가격 확인: 2027-01-02 19:10 재확인 (싸이렌 1/2 기준가 6,800원).",
-      "tips": [
-        "120개입이라 한 번 사면 오래 쓰고, 캡슐형이라 세제 양을 재는 번거로움이 적습니다."
-      ],
-      "cautions": [
-        "섬유유연제 기능 포함 여부는 상품 표기를 확인하세요.",
-        "가격은 수시로 바뀔 수 있으니 결제 화면에서 120개입 구성과 최종 금액을 확인하세요."
-      ],
-      "compare": "캡슐세제 7종 중 1개당 약 57원으로 가장 낮습니다. 다음으로 싼 캡슐세제는 1개당 87원입니다.",
-      "score": 84,
-      "addedAt": "2027-01-02",
-      "checkedAt": "2027-01-02T19:10:00+09:00"
-    }
+ "meta": {
+  "site": "가격레이더",
+  "title": "오늘의 핫딜·최저가 스냅샷",
+  "updatedAt": "2027-01-02T20:05:00+09:00",
+  "dateLabel": "2027년 1월 2일 토요일",
+  "dataType": "snapshot",
+  "dataNotice": "모든 카드는 최근 갱신에서 가격을 다시 확인한 딜만 표시합니다. 각 카드에 가격 확인 시각과 와우·쿠폰·배송 조건을 함께 표시합니다. 쿠팡 딜은 파트너스 제휴 링크(구매 시 수수료 제공), 네이버 딜은 직링크(수수료 없음)로 연결됩니다. 가격은 판매처에서 달라질 수 있으니 구매 화면의 최종 금액을 확인하세요.",
+  "currency": "KRW",
+  "totalDeals": 21,
+  "sources": [
+   {
+    "name": "싼타임 핫딜 (네이버 최저가 비교)",
+    "url": "https://ssantime.com/"
+   },
+   {
+    "name": "폴센트 가격 추적",
+    "url": "https://fallcent.com/"
+   },
+   {
+    "name": "싸이렌 가격 추적",
+    "url": "https://ssairen.com/"
+   },
+   {
+    "name": "핫딜온 가격 추적",
+    "url": "https://hotdealon.co.kr/"
+   }
   ]
+ },
+ "categories": [
+  {
+   "id": "all",
+   "label": "전체",
+   "emoji": "📡"
+  },
+  {
+   "id": "electronics",
+   "label": "가전·디지털",
+   "emoji": "💻"
+  },
+  {
+   "id": "living-food",
+   "label": "생필품·식품",
+   "emoji": "🛒"
+  },
+  {
+   "id": "beauty-health",
+   "label": "뷰티·건강",
+   "emoji": "💚"
+  },
+  {
+   "id": "fashion-life",
+   "label": "패션·생활",
+   "emoji": "🧦"
+  }
+ ],
+ "platforms": [
+  {
+   "id": "all",
+   "label": "전체",
+   "short": "전체"
+  },
+  {
+   "id": "coupang",
+   "label": "쿠팡",
+   "short": "쿠팡"
+  },
+  {
+   "id": "naver",
+   "label": "네이버",
+   "short": "네이버"
+  }
+ ],
+ "deals": [
+  {
+   "id": "smile-mini-hotpack-40",
+   "name": "스마일 미니 핫팩 어린이 휴대용 귀여운 손난로 40개",
+   "spec": "미니 핫팩 · 40개",
+   "brand": "스마일",
+   "category": "fashion-life",
+   "platform": "coupang",
+   "emoji": "🔥",
+   "price": 12110,
+   "originalPrice": 13110,
+   "discountRate": 8,
+   "priceNote": "로켓배송 · 평소 13,110원",
+   "unitPrice": "1개당 약 303원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "겨울 핫팩 인기 상품",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 7.6,
+    "note": "20일 기록 중 최저 12,110원 · 평소 13,110원보다 1,000원(약 8%) ↓ · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 12,110원)",
+    "avgPrice": 13110,
+    "lowPrice": 12110
+   },
+   "url": "https://www.coupang.com/vp/products/8471556436",
+   "productKey": "8471556436",
+   "summary": "스마일 미니 핫팩 40개가 12,110원입니다. 1개당 약 303원으로 평소 13,110원보다 약 8% 낮고 20일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 12,110원).",
+   "tips": [
+    "아이 손에 맞는 미니 사이즈라 등하교·외출용으로 나눠 쓰기 좋습니다."
+   ],
+   "cautions": [
+    "피부에 오래 직접 닿으면 저온화상 위험이 있어 주의하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 40개 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "평소 가격 13,110원 대비 1,000원(약 8%) 저렴합니다.",
+   "score": 80,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "myhot-pocket-hotpack-90g-20",
+   "name": "다봉산업 국내생산 마이핫 주머니난로 핫팩 90g 20개",
+   "spec": "90g × 20개 · 주머니난로형",
+   "brand": "마이핫",
+   "category": "fashion-life",
+   "platform": "coupang",
+   "emoji": "🔥",
+   "price": 8060,
+   "originalPrice": 8220,
+   "discountRate": 2,
+   "priceNote": "로켓배송 · 핫팩 단위가격 1위 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1개당 403원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "핫팩 7종 중 1개당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 1.9,
+    "note": "9일 기록 중 최저 8,060원 · 9일 평균 8,220원보다 160원(약 2%) ↓ · 최고 기록 9,500원 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 8,060원)",
+    "avgPrice": 8220,
+    "lowPrice": 8060
+   },
+   "url": "https://www.coupang.com/vp/products/9692275726",
+   "productKey": "9692275726",
+   "summary": "다봉산업 국내생산 마이핫 주머니난로 핫팩 90g 20개가 8,060원입니다. 1개당 403원으로 비교한 핫팩 7종 중 단위가격이 가장 낮고, 9일 평균 8,220원보다 약 2% 낮습니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 8,060원).",
+   "tips": [
+    "90g 주머니형이라 출퇴근·등하교 때 주머니에 넣고 쓰기 좋습니다."
+   ],
+   "cautions": [
+    "피부에 오래 직접 닿으면 저온화상 위험이 있어 주의하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 90g 20개 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "핫팩 7종 중 1개당 403원으로 가장 낮고, 다음으로 싼 핫팩은 1개당 429원입니다.",
+   "score": 83,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "atex-silicone-draft-tape-45mm-5m",
+   "name": "아텍스 실리콘 외풍차단 문풍지 테이프 반투명 45mm x 5m",
+   "spec": "문풍지 테이프 · 45mm x 5m",
+   "brand": "아텍스",
+   "category": "living-food",
+   "emoji": "🪟",
+   "price": 3000,
+   "originalPrice": 3810,
+   "discountRate": 21,
+   "priceNote": "로켓배송 · 19일 평균 3,810원 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1m당 600원",
+   "tags": [
+    "hot",
+    "todayPick",
+    "allTimeLow"
+   ],
+   "popularity": "겨울 외풍차단 문풍지 · 19일 기록 중 최저",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 21.3,
+    "note": "19일 기록 중 최저 3,000원 · 19일 평균 3,810원보다 810원(약 21%) ↓ · 1월 1일 5,000원에서 인하 후 유지 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 3,000원)",
+    "avgPrice": 3810,
+    "lowPrice": 3000
+   },
+   "productKey": "9287063502",
+   "summary": "아텍스 실리콘 외풍차단 문풍지 테이프 45mm x 5m가 3,000원입니다. 1m당 600원으로 19일 평균 3,810원보다 약 21% 낮고, 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 3,000원).",
+   "tips": [
+    "창문·문 틈새 외풍을 막는 겨울철 소모품이라, 붙일 길이부터 재고 주문하면 남는 양을 줄일 수 있습니다."
+   ],
+   "cautions": [
+    "붙일 면의 먼지와 물기를 닦은 뒤 붙여야 접착이 오래갑니다.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 45mm x 5m 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "19일 평균 가격 3,810원 대비 810원(약 21%) 저렴합니다.",
+   "score": 83,
+   "platform": "coupang",
+   "deadline": null,
+   "stock": "normal",
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00",
+   "url": "https://www.coupang.com/vp/products/9287063502"
+  },
+  {
+   "id": "snuggle-huggable-cotton-softener-4l",
+   "name": "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 본품 4L 1개",
+   "spec": "섬유유연제 · 4L · 1개",
+   "brand": "스너글",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧺",
+   "price": 12890,
+   "originalPrice": 16221,
+   "discountRate": 21,
+   "priceNote": "쿠팡 골드박스 · 와우회원가 12,890원(일반가 14,650원 표기) · 1/3 07:30까지 · 무료배송 표기",
+   "unitPrice": "100ml당 약 322원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": "2027-01-03T07:30:00+09:00",
+   "stock": "normal",
+   "popularity": "생활용품 골드박스 · 대용량 4L",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 20.5,
+    "note": "가격추적 평균가 16,221원보다 3,331원(약 21%) ↓ · 정가 24,900원 대비 48% 표기 · 역대최저 12,750원에 근접 · 가격 확인: 2027-01-02 20:05 (골드박스·핫딜 글 1/2 확인가 12,890원)",
+    "avgPrice": 16221,
+    "lowPrice": 12750
+   },
+   "url": "https://www.coupang.com/vp/products/1703093047",
+   "productKey": "1703093047",
+   "summary": "스너글 초고농축 섬유유연제 허거블 코튼 4L 1개가 골드박스 와우회원가 12,890원입니다. 100ml당 약 322원으로 가격추적 평균가 16,221원보다 약 21% 낮고, 역대최저 12,750원에 가깝습니다. 가격 확인: 2027-01-02 20:05 (골드박스·핫딜 글 1/2 확인가 12,890원).",
+   "tips": [
+    "4L 대용량이라 한 번 사면 오래 쓰고, 겨울철 실내 건조 빨래에 쓰기 좋습니다."
+   ],
+   "cautions": [
+    "골드박스 와우회원가입니다. 결제 화면에서 4L 1개 옵션과 최종 금액, 와우 적용 여부를 확인하세요.",
+    "용량·개수가 다른 옵션은 가격이 크게 다르니 옵션을 꼭 확인하세요."
+   ],
+   "compare": "가격추적 평균가 16,221원 대비 3,331원(약 21%) 저렴합니다.",
+   "score": 86,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "soonchang-spring-water-2l-12",
+   "name": "순창샘물 무라벨 생수 2L 12개",
+   "spec": "2L × 12개 · 총 24L · 무라벨",
+   "brand": "순창샘물",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "💧",
+   "price": 6790,
+   "originalPrice": 6800,
+   "discountRate": 0,
+   "priceNote": "로켓배송 · 쿠팡 생수 8종 중 1L당 가장 낮음 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1L당 약 282원 · 1병(2L)당 약 566원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "쿠팡 생수 단위가격 1위 (싸이렌 1/2 기준 8종 중)",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 0,
+    "note": "1/1~1/2 확인가 6,790원 유지 · 생수 8종 중 1L당 282원으로 가장 낮고 2위(408원/L)보다 약 31% 낮음 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 6,790원)",
+    "avgPrice": 6800,
+    "lowPrice": 6790
+   },
+   "url": "https://www.coupang.com/vp/products/8258156663",
+   "productKey": "8258156663",
+   "summary": "순창샘물 무라벨 생수 2L 12개(총 24L)가 6,790원입니다. 1L당 약 282원으로 쿠팡 생수 8종 중 가장 낮고, 2위 408원/L보다 약 31% 저렴합니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 6,790원).",
+   "tips": [
+    "2L 12개 묶음이라 1L당 단가가 낮아 집에서 마시는 물로 쟁여두기 좋습니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 2L 12개 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "생수 8종 중 1L당 282원으로 가장 낮습니다. 다음으로 싼 생수는 1L당 408원입니다.",
+   "score": 85,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "breezytok-sparkling-plain-500ml-20",
+   "name": "브리지톡 풀무원 스파클링 플레인 500ml 20개",
+   "spec": "500ml × 20개 · 총 10L · 플레인 탄산수",
+   "brand": "브리지톡",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🫧",
+   "price": 9500,
+   "originalPrice": 9900,
+   "discountRate": 4,
+   "priceNote": "로켓배송 · 평소 9,900원 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1L당 950원 · 1병(500ml)당 475원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "탄산수 3종 중 1L당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 4.0,
+    "note": "17일 기록 중 최저 9,500원 · 평소 9,900원보다 400원(약 4%) ↓ · 탄산수 3종 중 1L당 950원으로 가장 낮음 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 9,500원)",
+    "avgPrice": 10317,
+    "lowPrice": 9500
+   },
+   "url": "https://www.coupang.com/vp/products/6807232458",
+   "productKey": "6807232458",
+   "summary": "브리지톡 풀무원 스파클링 플레인 500ml 20개(총 10L)가 9,500원입니다. 1L당 950원으로 비교한 탄산수 3종 중 가장 낮고, 평소 9,900원보다 약 4% 낮아 17일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 9,500원).",
+   "tips": [
+    "500ml 20개 묶음이라 집·사무실에서 나눠 마시기 좋습니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 500ml 20개 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "탄산수 3종 중 1L당 950원으로 가장 낮습니다. 다음으로 싼 탄산수는 1L당 1,090원입니다.",
+   "score": 82,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "haneummiga-jeollami-rice-10kg",
+   "name": "한음미가 2026년산 햅쌀 전라미 쌀 상등급 10kg",
+   "spec": "2026년산 · 상등급 · 10kg · 1개",
+   "brand": "한음미가",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🍚",
+   "price": 31900,
+   "originalPrice": 32900,
+   "discountRate": 3,
+   "priceNote": "로켓배송 · 쌀 18종 중 1kg당 가장 낮음 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1kg당 3,190원 · 100g당 319원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "쌀 18종 중 1kg당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 3.0,
+    "note": "기록 중 최저 31,900원 · 최고 기록 32,900원보다 1,000원(약 3%) ↓ · 쌀 18종 중 1kg당 3,190원으로 가장 낮음 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 기준가 31,900원)",
+    "avgPrice": 32900,
+    "lowPrice": 31900
+   },
+   "url": "https://www.coupang.com/vp/products/8144516021",
+   "productKey": "8144516021",
+   "summary": "한음미가 2026년산 햅쌀 전라미 쌀 상등급 10kg가 31,900원입니다. 1kg당 3,190원으로 비교한 쌀 18종 중 가장 낮고, 2위 3,290원/kg보다 약 3% 저렴합니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 기준가 31,900원).",
+   "tips": [
+    "10kg 한 포라 밥을 자주 해 먹는 집에서 1kg당 단가를 낮춰 사기 좋습니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 2026년산·상등급·10kg 구성과 최종 금액, 와우·쿠폰 적용 여부를 확인하세요.",
+    "도정일과 보관 방법은 상품 표기를 확인하세요."
+   ],
+   "compare": "쌀 18종 중 1kg당 3,190원으로 가장 낮습니다. 다음으로 싼 쌀은 1kg당 3,290원입니다.",
+   "score": 85,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "domestic-albaegi-cabbage",
+   "name": "국내산 알배기",
+   "spec": "알배기배추 · 1개입",
+   "brand": "국내산",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🥬",
+   "price": 1960,
+   "originalPrice": 2480,
+   "discountRate": 21,
+   "priceNote": "로켓배송 · 평소 약 2,480원 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1개입 1,960원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "쿠팡 식품 베스트 상위권 (핫딜온 1/2 최고 3위)",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 21,
+    "note": "22일 기록 중 최저 1,960원 · 평소 약 2,480원보다 약 21% ↓ · 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 09:35 확인가 1,960원, 싸이렌 1/2 확인가 1,960원)",
+    "avgPrice": 2480,
+    "lowPrice": 1960
+   },
+   "url": "https://www.coupang.com/vp/products/2233944989",
+   "productKey": "2233944989",
+   "summary": "국내산 알배기가 1,960원입니다. 평소 약 2,480원보다 약 21% 낮고 22일 기록 중 최저가이며, 쿠팡 식품 베스트 상위권에 오른 품목입니다. 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 09:35 확인가 1,960원).",
+   "compare": "평소 약 2,480원 대비 약 520원(약 21%) 저렴합니다.",
+   "score": 86,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00",
+   "tips": [
+    "쌈·겉절이·찜에 쓰기 좋은 알배기배추입니다."
+   ],
+   "cautions": [
+    "신선식품이라 중량·상태는 배송 상품 기준으로 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 구성과 최종 금액을 확인하세요."
+   ]
+  },
+  {
+   "id": "alchamcham-cho-egg-30",
+   "name": "알참참 무항생제 초란 계란 30구",
+   "spec": "초란 · 30구 · 1개",
+   "brand": "알참참",
+   "category": "living-food",
+   "emoji": "🥚",
+   "price": 8490,
+   "originalPrice": 9490,
+   "discountRate": 11,
+   "priceNote": "무료배송 · 평소 9,490원 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1구당 283원",
+   "tags": [
+    "hot",
+    "todayPick",
+    "allTimeLow"
+   ],
+   "popularity": "계란 11종 중 1구당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 10.5,
+    "note": "14일 기록 중 최저 8,490원 · 평소 9,490원보다 1,000원(약 11%) ↓ · 1월 1일 인하 후 유지 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 8,490원)",
+    "avgPrice": 9347,
+    "lowPrice": 8490
+   },
+   "productKey": "9534039401",
+   "summary": "알참참 무항생제 초란 계란 30구가 8,490원입니다. 1구당 283원으로 비교한 계란 11종 중 가장 낮고, 평소 9,490원보다 약 11% 낮아 14일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 8,490원).",
+   "tips": [
+    "초란이라 일반 특란보다 크기가 작으니, 크기보다 1구당 가격을 우선할 때 맞습니다."
+   ],
+   "cautions": [
+    "파손 보상 표기 상품입니다. 수령 후 파손 여부를 바로 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 30구 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "평소 가격 9,490원 대비 1,000원(약 11%) 저렴합니다. 다음으로 싼 계란은 1구당 305원입니다.",
+   "score": 85,
+   "platform": "coupang",
+   "deadline": null,
+   "stock": "normal",
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00",
+   "url": "https://www.coupang.com/vp/products/9534039401"
+  },
+  {
+   "id": "strawberry-castella-1kg",
+   "name": "부드럽고 촉촉한 한입 카스테라 빵 딸기맛 1박스 1kg",
+   "spec": "딸기맛 한입 카스테라 · 1박스 · 1kg",
+   "brand": "한입 카스테라",
+   "category": "living-food",
+   "emoji": "🍰",
+   "price": 12900,
+   "originalPrice": 19900,
+   "discountRate": 35,
+   "priceNote": "무료배송 · 평소 19,900원 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "100g당 1,290원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "popularity": "오늘 35% 인하 · 6일 기록 중 최저 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 35.2,
+    "note": "6일 기록 중 최저 12,900원 · 평소 19,900원보다 7,000원(약 35%) ↓ · 오늘 인하 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 12,900원)",
+    "avgPrice": 18933,
+    "lowPrice": 12900
+   },
+   "productKey": "8891676801",
+   "summary": "한입 카스테라 빵 딸기맛 1kg이 12,900원입니다. 100g당 1,290원으로 평소 19,900원보다 약 35% 낮고, 오늘 가격이 내려 6일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 12,900원).",
+   "tips": [
+    "1kg 대용량이라 나눠 먹기 좋고, 개봉 후에는 밀봉해 보관하세요."
+   ],
+   "cautions": [
+    "유통기한과 딸기맛 1kg 구성을 결제 화면에서 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 최종 금액을 확인하세요."
+   ],
+   "compare": "평소 가격 19,900원 대비 7,000원(약 35%) 저렴합니다.",
+   "score": 86,
+   "platform": "coupang",
+   "deadline": null,
+   "stock": "normal",
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00",
+   "url": "https://www.coupang.com/vp/products/8891676801"
+  },
+  {
+   "id": "sangwadeul-soonsugaon-nuts-30",
+   "name": "산과들에 순수가온 30입 하루견과류 선물세트",
+   "spec": "하루견과류 · 30입 선물세트",
+   "brand": "산과들에",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🥜",
+   "price": 25830,
+   "originalPrice": 30800,
+   "discountRate": 16,
+   "priceNote": "무료배송 표기 · 평소 30,800원 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1입당 861원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "설 선물 견과세트 · 12일 기록 중 최저 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 16.1,
+    "note": "12일 기록 중 최저 25,830원 · 평소 30,800원보다 4,970원(약 16%) ↓ · 1/2 인하 · 가격 확인: 2027-01-02 20:05 (싸이렌 1/2 확인가 25,830원)",
+    "avgPrice": 33160,
+    "lowPrice": 25830
+   },
+   "url": "https://www.coupang.com/vp/products/1355894135",
+   "productKey": "1355894135",
+   "summary": "산과들에 순수가온 하루견과류 30입 선물세트가 25,830원입니다. 1입당 861원으로 평소 30,800원보다 약 16% 낮고, 오늘 가격이 내려 12일 기록 중 최저가입니다. 설 선물로 미리 챙기기 좋은 가격입니다. 가격 확인: 2027-01-02 20:05 (싸이렌 1/2 확인가 25,830원).",
+   "tips": [
+    "30입 선물세트라 설 선물이나 사무실 간식으로 나눠 쓰기 좋습니다."
+   ],
+   "cautions": [
+    "견과류 알레르기가 있는 분은 구성 원재료를 결제 화면에서 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 30입 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "평소 가격 30,800원 대비 4,970원(약 16%) 저렴합니다.",
+   "score": 84,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "comet-original-baby-wipes-100x10",
+   "name": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩",
+   "spec": "100매 × 10팩 · 캡형 · 총 1,000매",
+   "brand": "코멧",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧻",
+   "price": 10890,
+   "originalPrice": 11265,
+   "discountRate": 3,
+   "priceNote": "무료배송",
+   "unitPrice": "1매당 약 11원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 3.3,
+    "note": "24일 평균가 11,265원 대비 375원 ↓ · 2027-01-02 20:05 재확인 10,890원 (24일 가격 기록 중 최저가와 같은 가격) · 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 08:35 확인가 10,890원)",
+    "avgPrice": 11265,
+    "lowPrice": 10890
+   },
+   "url": "https://www.coupang.com/vp/products/188227098",
+   "productKey": "188227098",
+   "summary": "코멧 오리지널 유아용 아기물티슈 캡형 100매 10팩(총 1,000매)이 10,890원입니다. 1매당 약 11원으로, 24일 평균가 11,265원보다 375원(약 3%) 낮고 24일 가격 기록 중 최저가와 같은 가격입니다. 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 08:35 확인가 10,890원).",
+   "tips": [
+    "100매 캡형 10팩이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 11원으로 단위가격이 낮습니다."
+   ],
+   "cautions": [
+    "옵션에서 100매 10팩 구성이 맞는지 확인하세요."
+   ],
+   "compare": "24일 평균가 11,265원 대비 375원(약 3%) 저렴하고, 24일 기록 중 최저가와 같은 가격입니다.",
+   "score": 84,
+   "addedAt": "2027-01-01",
+   "shippingFee": 0,
+   "popularity": "쿠팡 출산/유아동 인기 13위 · 구매평 약 49만 건",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "thankyou-wet-wipes-100x20",
+   "name": "땡큐 물티슈 캡형 100매 20팩",
+   "spec": "100매 × 20팩 · 캡형 · 총 2,000매",
+   "brand": "땡큐",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧻",
+   "price": 13990,
+   "originalPrice": 13990,
+   "discountRate": 0,
+   "priceNote": "로켓배송 · 물티슈 단위가격 1위 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "100매당 699원 · 1매당 약 7원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "물티슈 14종 중 100매당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 0,
+    "note": "22일 기록 동안 13,990원 유지 · 물티슈 14종 중 100매당 699원으로 가장 낮고 2위(758원)보다 약 8% ↓ · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 13,990원)",
+    "avgPrice": 13990,
+    "lowPrice": 13990
+   },
+   "url": "https://www.coupang.com/vp/products/9151574357",
+   "productKey": "9151574357",
+   "summary": "땡큐 물티슈 캡형 100매 20팩(총 2,000매)이 13,990원입니다. 100매당 699원으로 비교한 물티슈 14종 중 단위가격이 가장 낮고, 2위 758원보다 약 8% 저렴합니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 13,990원).",
+   "tips": [
+    "20팩 대용량이라 집안 곳곳에 두고 쓰기 좋고, 1매당 약 7원으로 단위가격이 낮습니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 100매 20팩 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "물티슈 14종 중 100매당 699원으로 가장 낮습니다. 다음으로 싼 물티슈는 100매당 758원입니다.",
+   "score": 84,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "soom-signature-toilet-paper-30m-60",
+   "name": "숨 시그니처 화장지 4겹 30m 30개입 2개",
+   "spec": "4겹 · 30m × 60롤 · 총 1,800m",
+   "brand": "숨",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧻",
+   "price": 24990,
+   "originalPrice": 24990,
+   "discountRate": 0,
+   "priceNote": "무료배송 표기 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "10m당 138원 · 1롤당 약 417원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "화장지 6종 중 10m당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 0,
+    "note": "20일 동안 24,990원 유지 · 화장지 6종 중 10m당 138원으로 가장 낮음 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 24,990원)",
+    "avgPrice": 24990,
+    "lowPrice": 24990
+   },
+   "url": "https://www.coupang.com/vp/products/8962814859",
+   "productKey": "8962814859",
+   "summary": "숨 시그니처 화장지 4겹 30m 60롤(총 1,800m)이 24,990원입니다. 10m당 138원으로 비교한 화장지 6종 중 가장 낮습니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 24,990원).",
+   "compare": "화장지 6종 중 10m당 138원으로 가장 낮습니다.",
+   "score": 84,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00",
+   "tips": [
+    "60롤 대용량이라 자주 사기 번거로운 집에 좋습니다."
+   ],
+   "cautions": [
+    "겹수·길이가 다른 상품과 단위가격을 비교할 때는 4겹 30m 구성을 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 30개입 2개 구성과 최종 금액을 확인하세요."
+   ]
+  },
+  {
+   "id": "brondy-mini-facial-tissue-250x6",
+   "name": "브론디 미니 천연펄프 미용티슈 2겹 250매 6개",
+   "spec": "2겹 · 250매 × 6개 · 총 1,500매 · 미니 사이즈",
+   "brand": "브론디",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧻",
+   "price": 6070,
+   "originalPrice": 6070,
+   "discountRate": 0,
+   "priceNote": "로켓배송 · 미용티슈 3종 중 100매당 가장 낮음 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "100매당 약 404원 · 1개(250매)당 약 1,012원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "미용티슈 3종 중 100매당 가격 가장 낮음 (싸이렌 1/2 기준)",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 0,
+    "note": "확인 기록 동안 6,070원 유지 · 미용티슈 3종 중 100매당 404원으로 가장 낮고 2위(551원)보다 약 27% ↓ · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 기준가 6,070원)",
+    "avgPrice": 6070,
+    "lowPrice": 6070
+   },
+   "url": "https://www.coupang.com/vp/products/9609370913",
+   "productKey": "9609370913",
+   "summary": "브론디 미니 천연펄프 미용티슈 2겹 250매 6개(총 1,500매)가 6,070원입니다. 100매당 약 404원으로 비교한 미용티슈 3종 중 가장 낮고, 2위 551원보다 약 27% 저렴합니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 기준가 6,070원).",
+   "tips": [
+    "미니 사이즈라 책상·차량·화장대에 두고 쓰기 좋고, 100매당 단가가 낮습니다."
+   ],
+   "cautions": [
+    "일반 갑티슈보다 작은 미니 사이즈이니 크기를 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 250매 6개 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "미용티슈 3종 중 100매당 404원으로 가장 낮습니다. 다음으로 싼 미용티슈는 100매당 551원입니다.",
+   "score": 83,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "cleanlab-plus-clean-gloves-500",
+   "name": "크린랩 플러스 크린장갑 500개입",
+   "spec": "500개입 · 1개 · 일회용 위생장갑",
+   "brand": "크린랩",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧤",
+   "price": 10250,
+   "originalPrice": 13000,
+   "discountRate": 21,
+   "priceNote": "쿠팡 골드박스(1/2) · 로켓배송 · 어제 13,000원 대비 약 21% ↓ · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1개당 약 21원 · 100개당 2,050원",
+   "tags": [
+    "hot",
+    "todayPick",
+    "allTimeLow"
+   ],
+   "deadline": "2027-01-03T07:00:00+09:00",
+   "stock": "normal",
+   "popularity": "주방 소모품 대용량 500개입",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 21.2,
+    "note": "어제 13,000원보다 2,750원(약 21%) ↓ · 20일 기록 중 최저 10,250원 · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 10,250원)",
+    "avgPrice": 13000,
+    "lowPrice": 10250
+   },
+   "url": "https://www.coupang.com/vp/products/7871935374",
+   "productKey": "7871935374",
+   "summary": "크린랩 플러스 크린장갑 500개입이 10,250원입니다. 1개당 약 21원으로 어제 13,000원보다 2,750원(약 21%) 낮고, 20일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 확인가 10,250원).",
+   "tips": [
+    "500개입 대용량이라 요리·청소 때 자주 갈아 쓰기 좋습니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 500개입 구성과 최종 금액, 와우·쿠폰 적용 여부를 확인하세요.",
+    "개수가 다른 구성은 가격이 다르니 옵션을 확인하세요."
+   ],
+   "compare": "어제 가격 13,000원 대비 2,750원(약 21%) 저렴합니다.",
+   "score": 84,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "bullsone-compound-master-2set-150ml",
+   "name": "불스원 컴파운드 마스터 2종 150ml",
+   "spec": "굵은흠집 150ml + 미세흠집 150ml · 1세트",
+   "brand": "불스원",
+   "category": "fashion-life",
+   "platform": "coupang",
+   "emoji": "🚗",
+   "price": 6470,
+   "originalPrice": 7700,
+   "discountRate": 16,
+   "priceNote": "오늘 가격 인하 · 평소 7,700원 · 로켓배송",
+   "unitPrice": "1세트당 6,470원 · 100ml당 약 2,157원(총 300ml)",
+   "tags": [
+    "hot",
+    "todayPick",
+    "allTimeLow"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "쿠팡 자동차용품 인기 17위",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 16.0,
+    "note": "평소 7,700원보다 1,230원(약 16%) ↓ · 18일 평균 7,735원보다 약 16% 저렴 · 역대 최저 구간 · 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 04:35 확인가 6,470원)",
+    "avgPrice": 7735,
+    "lowPrice": 6470
+   },
+   "url": "https://www.coupang.com/vp/products/9092536150",
+   "productKey": "9092536150",
+   "summary": "불스원 컴파운드 마스터 2종(굵은흠집·미세흠집 각 150ml)이 6,470원입니다. 평소 7,700원보다 1,230원(약 16%) 낮고 역대 최저 구간입니다. 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 04:35 확인가 6,470원).",
+   "tips": [
+    "굵은흠집용과 미세흠집용이 각 150ml씩 들어 있어 차량 잔기스를 단계별로 관리하기 좋고, 자동차용품 인기 17위 상품입니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 2종 1세트 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "평소 가격 7,700원 대비 1,230원(약 16%) 저렴하고, 18일 평균 7,735원보다도 약 16% 낮습니다.",
+   "score": 84,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "evergrow-dog-petmilk-150ml-10",
+   "name": "에버그로 강아지 펫밀크 150ml 10개",
+   "spec": "150ml · 10개",
+   "brand": "에버그로",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🐶",
+   "price": 10600,
+   "originalPrice": 12500,
+   "discountRate": 15,
+   "priceNote": "오늘 가격 인하 · 평소 12,500원 · 로켓배송",
+   "unitPrice": "1개당 1,060원 · 100ml당 약 707원",
+   "tags": [
+    "hot",
+    "todayPick",
+    "allTimeLow"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "쿠팡 반려동물용품 인기 71위",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 15.2,
+    "note": "19일 기록 중 최저 10,600원 · 평소 12,500원보다 1,900원(약 15%) ↓ · 19일 평균 12,400원보다 약 15% 저렴 · 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 02:35 확인가 10,600원)",
+    "avgPrice": 12400,
+    "lowPrice": 10600
+   },
+   "url": "https://www.coupang.com/vp/products/8596155488",
+   "productKey": "8596155488",
+   "summary": "에버그로 강아지 펫밀크 150ml 10개가 10,600원입니다. 평소 12,500원보다 1,900원(약 15%) 낮고 1개당 1,060원이며, 19일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 02:35 확인가 10,600원).",
+   "tips": [
+    "150ml 10개 구성이라 1개당 1,060원으로 나눠 급여하기 좋고, 반려동물용품 인기 71위 상품입니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 150ml 10개 구성·맛 옵션과 최종 금액, 유통기한을 확인하세요."
+   ],
+   "compare": "평소 가격 12,500원 대비 1,900원(약 15%) 저렴하고, 19일 평균 12,400원보다도 약 15% 낮습니다.",
+   "score": 82,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "cuckoo-microwave-cmw-a201dw",
+   "name": "쿠쿠 전자레인지 다이얼식 20L CMW-A201DW",
+   "spec": "20L · 다이얼식 · 화이트",
+   "brand": "쿠쿠",
+   "category": "electronics",
+   "platform": "coupang",
+   "emoji": "🍚",
+   "price": 52820,
+   "originalPrice": 59900,
+   "discountRate": 12,
+   "priceNote": "상품가 기준",
+   "unitPrice": null,
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 11.8,
+    "note": "평소 판매가 59,900원 대비 7,080원 ↓ · 최근 20일 평소가 57,230원 대비 4,410원 ↓ · 2027-01-02 20:05 재확인 52,820원 (21일 기록 중 최저) · 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 07:35 확인가 52,820원)",
+    "avgPrice": 57977,
+    "lowPrice": 52820
+   },
+   "url": "https://www.coupang.com/vp/products/6784715012",
+   "productKey": "6784715012",
+   "summary": "자취·원룸에서 많이 쓰는 쿠쿠 20L 다이얼식 전자레인지가 52,820원으로 더 내려왔습니다. 평소가 59,900원 대비 약 12% 저렴하고, 최근 20일 평소가 57,230원보다도 4,410원 낮습니다. 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 07:35 확인가 52,820원).",
+   "tips": [
+    "다이얼식이라 버튼·디스플레이 고장 걱정이 적고 조작이 단순합니다.",
+    "설치 공간 가로·세로와 회전판 지름이 큰 접시와 맞는지 확인하세요."
+   ],
+   "cautions": [
+    "같은 날 더 낮은 가격 기록도 있어 가격이 자주 움직입니다. 결제 직전 금액을 다시 확인하세요.",
+    "대형 가전은 배송 후 초기 불량 확인 기한을 지키세요."
+   ],
+   "compare": "20L 다이얼식 전자레인지는 보통 6만 원 안팎입니다. 52,820원은 평소가 대비 약 12% 저렴한 구간입니다.",
+   "score": 82,
+   "addedAt": "2027-01-01",
+   "popularity": "한 달간 1만명 이상 구매",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "jambaekyi-just-creatine-1200g",
+   "name": "잠백이 저스트 크레아틴 모노 하이드레이트 1.2kg",
+   "spec": "1.2kg · 1개 · 하루 3g 기준 약 400일분",
+   "brand": "잠백이",
+   "category": "beauty-health",
+   "platform": "coupang",
+   "emoji": "💪",
+   "price": 24900,
+   "originalPrice": 29400,
+   "discountRate": 15,
+   "priceNote": "평소 29,400원 대비 약 15% ↓ · 로켓배송 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "100g당 2,075원 · 하루 3g 기준 1일분 약 62원",
+   "tags": [
+    "hot",
+    "todayPick",
+    "allTimeLow"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "쿠팡 기타 베스트 상위권 (핫딜온 1/2 최고 19위)",
+   "priceHistory": {
+    "direction": "down",
+    "changePct": 15.3,
+    "note": "평소 29,400원보다 4,500원(약 15%) ↓ · 27일 기록 중 최저 24,900원 · 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 09:35 확인가 24,900원)",
+    "avgPrice": 29400,
+    "lowPrice": 24900
+   },
+   "url": "https://www.coupang.com/vp/products/8474008747",
+   "productKey": "8474008747",
+   "summary": "잠백이 저스트 크레아틴 모노 하이드레이트 1.2kg가 24,900원입니다. 평소 29,400원보다 4,500원(약 15%) 낮고 100g당 2,075원이며, 27일 기록 중 최저가입니다. 가격 확인: 2027-01-02 20:05 재확인 (핫딜온 1/2 09:35 확인가 24,900원).",
+   "tips": [
+    "1.2kg 대용량이라 하루 3g 기준 약 400일분으로, 100g당 단가가 낮습니다."
+   ],
+   "cautions": [
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 1.2kg 구성과 최종 금액, 와우·쿠폰 적용 여부를 확인하세요.",
+    "건강기능식품 섭취 전 라벨의 섭취량과 주의사항을 확인하세요."
+   ],
+   "compare": "평소 가격 29,400원 대비 4,500원(약 15%) 저렴합니다.",
+   "score": 83,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  },
+  {
+   "id": "bubbleup-capsule-detergent-120",
+   "name": "버블업 딥 클린 초고농축 캡슐세탁세제 120개입",
+   "spec": "캡슐세제 · 120개입 · 1개",
+   "brand": "버블업",
+   "category": "living-food",
+   "platform": "coupang",
+   "emoji": "🧺",
+   "price": 6800,
+   "originalPrice": 6800,
+   "discountRate": 0,
+   "priceNote": "로켓배송 · 캡슐세제 단위가격 1위 · 와우·쿠폰 조건은 결제 화면에서 확인",
+   "unitPrice": "1개당 약 57원",
+   "tags": [
+    "hot",
+    "todayPick"
+   ],
+   "deadline": null,
+   "stock": "normal",
+   "popularity": "캡슐세제 7종 중 1개당 가격 가장 낮음 (싸이렌 1/2 기준) · 상품평 약 9,927건",
+   "priceHistory": {
+    "direction": "flat",
+    "changePct": 0,
+    "note": "10일 기록 동안 6,800원 유지 · 캡슐세제 7종 중 1개당 약 57원으로 가장 낮고 2위(87원)보다 약 35% ↓ · 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 기준가 6,800원)",
+    "avgPrice": 6800,
+    "lowPrice": 6800
+   },
+   "url": "https://www.coupang.com/vp/products/9522535018",
+   "productKey": "9522535018",
+   "summary": "버블업 딥 클린 초고농축 캡슐세탁세제 120개입이 6,800원입니다. 1개당 약 57원으로 비교한 캡슐세제 7종 중 가장 낮고, 2위 87원보다 약 35% 저렴합니다. 가격 확인: 2027-01-02 20:05 재확인 (싸이렌 1/2 기준가 6,800원).",
+   "tips": [
+    "120개입이라 한 번 사면 오래 쓰고, 캡슐형이라 세제 양을 재는 번거로움이 적습니다."
+   ],
+   "cautions": [
+    "섬유유연제 기능 포함 여부는 상품 표기를 확인하세요.",
+    "가격은 수시로 바뀔 수 있으니 결제 화면에서 120개입 구성과 최종 금액을 확인하세요."
+   ],
+   "compare": "캡슐세제 7종 중 1개당 약 57원으로 가장 낮습니다. 다음으로 싼 캡슐세제는 1개당 87원입니다.",
+   "score": 84,
+   "addedAt": "2027-01-02",
+   "checkedAt": "2027-01-02T20:05:00+09:00"
+  }
+ ]
 }
